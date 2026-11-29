@@ -2,6 +2,12 @@
 
 Bailando++ policy/reward exploration and RL replication for 10-703.
 
+- [Cross-track synthesis and next steps](reports/SYNTHESIS_AND_NEXT_STEPS.md): master comparison across `bc_pilot`, Track A (`study1`/`study2`), and Track B (`AIST++` + `FineDance-12`), compute ledger, and teammate handoff.
+- [Track B: Calibrated Temporal Actor-Critic, AWR, and Quality-Gated Online DPO](reports/track_b/REPORT.md): Pareto frontier on AIST++ (`dpo_gated`, `dpo_curated_demos`) and zero-shot FineDance-12 transfer (`awr_expanded`).
+- [Track A: Critic-Free RLOO/PPO Studies (`study1` & `study2`)](reports/track_a/REPORT.md) and [Study2 detailed report](reports/track_a/study2/REPORT.md).
+- [Four-way behavior-cloning pilot](reports/bc_pilot/REPORT.md) with fixed-endpoint timing, movement diversity, validation imitation loss, and synchronized clips.
+- [Behavior-cloning exploration](reports/bc_exploration/REPORT.md) with AIST++ and FineDance reconstruction clips, a G1 replay, and the proposed pilot split.
+- [Longer-training follow-up (100 rounds)](reports/longer_beats/REPORT.md): extended bin vs. Gaussian BAS comparison.
 - [Current midpoint execution plan](docs/MIDPOINT_BEAT_OBJECTIVE_PLAN.md): bounded bin-versus-BAS RL comparison, evaluation, and report.
 - [New-agent kickoff prompt](docs/MIDPOINT_BEAT_AGENT_PROMPT.md): copyable implementation handoff.
 
