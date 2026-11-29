@@ -1,0 +1,208 @@
+{
+  "status": "Track B expanded AIST++ adaptation pool, strictly disjoint from validation and reserved_test.",
+  "source_split_sha256": "e8fdac75a389c85a45dc202cb01b6208ab38cdd79c39e4afff1dd1ed86a9c074",
+  "danceba_url": "https://huggingface.co/datasets/fancongyi/danceba/resolve/ba83c6c92b0ea914a26d2ef88b9c077f900f9b11/data.rar",
+  "songs": 38,
+  "rl_eligible_songs": 38,
+  "records": 105,
+  "total_targets": 25294,
+  "by_genre": {
+    "gBR": 10,
+    "gHO": 11,
+    "gJB": 11,
+    "gJS": 10,
+    "gKR": 10,
+    "gLH": 10,
+    "gLO": 11,
+    "gMH": 10,
+    "gPO": 12,
+    "gWA": 10
+  },
+  "by_situation": {
+    "sBM": 16,
+    "sFM": 89
+  },
+  "records_by_song": {
+    "mBR1": [
+      "gBR_sFM_cAll_d04_mBR1_ch02",
+      "gBR_sFM_cAll_d05_mBR1_ch08"
+    ],
+    "mBR2": [
+      "gBR_sFM_cAll_d04_mBR2_ch03",
+      "gBR_sFM_cAll_d05_mBR2_ch09"
+    ],
+    "mBR3": [
+      "gBR_sFM_cAll_d04_mBR3_ch04",
+      "gBR_sFM_cAll_d05_mBR3_ch10"
+    ],
+    "mBR4": [
+      "gBR_sFM_cAll_d04_mBR4_ch05",
+      "gBR_sFM_cAll_d04_mBR4_ch07"
+    ],
+    "mBR5": [
+      "gBR_sFM_cAll_d04_mBR5_ch06",
+      "gBR_sFM_cAll_d05_mBR5_ch12"
+    ],
+    "mHO0": [
+      "gHO_sBM_cAll_d19_mHO0_ch03",
+      "gHO_sBM_cAll_d20_mHO0_ch03",
+      "gHO_sFM_cAll_d19_mHO0_ch01",
+      "gHO_sFM_cAll_d20_mHO0_ch08",
+      "gHO_sFM_cAll_d21_mHO0_ch15"
+    ],
+    "mHO3": [
+      "gHO_sBM_cAll_d19_mHO3_ch03",
+      "gHO_sBM_cAll_d21_mHO3_ch03",
+      "gHO_sFM_cAll_d19_mHO3_ch04",
+      "gHO_sFM_cAll_d20_mHO3_ch11",
+      "gHO_sFM_cAll_d20_mHO3_ch14",
+      "gHO_sFM_cAll_d21_mHO3_ch18"
+    ],
+    "mJB1": [
+      "gJB_sBM_cAll_d07_mJB1_ch03",
+      "gJB_sBM_cAll_d08_mJB1_ch03",
+      "gJB_sFM_cAll_d07_mJB1_ch02",
+      "gJB_sFM_cAll_d08_mJB1_ch09",
+      "gJB_sFM_cAll_d09_mJB1_ch16",
+      "gJB_sFM_cAll_d09_mJB1_ch21"
+    ],
+    "mJB4": [
+      "gJB_sBM_cAll_d08_mJB4_ch03",
+      "gJB_sBM_cAll_d09_mJB4_ch03",
+      "gJB_sFM_cAll_d07_mJB4_ch05",
+      "gJB_sFM_cAll_d08_mJB4_ch12",
+      "gJB_sFM_cAll_d09_mJB4_ch19"
+    ],
+    "mJS0": [
+      "gJS_sFM_cAll_d01_mJS0_ch01",
+      "gJS_sFM_cAll_d02_mJS0_ch08"
+    ],
+    "mJS1": [
+      "gJS_sFM_cAll_d01_mJS1_ch02",
+      "gJS_sFM_cAll_d01_mJS1_ch07"
+    ],
+    "mJS2": [
+      "gJS_sFM_cAll_d01_mJS2_ch03",
+      "gJS_sFM_cAll_d02_mJS2_ch03"
+    ],
+    "mJS4": [
+      "gJS_sFM_cAll_d01_mJS4_ch05",
+      "gJS_sFM_cAll_d02_mJS4_ch09"
+    ],
+    "mJS5": [
+      "gJS_sFM_cAll_d01_mJS5_ch06",
+      "gJS_sFM_cAll_d02_mJS5_ch10"
+    ],
+    "mKR0": [
+      "gKR_sFM_cAll_d28_mKR0_ch01",
+      "gKR_sFM_cAll_d29_mKR0_ch08"
+    ],
+    "mKR1": [
+      "gKR_sFM_cAll_d28_mKR1_ch02",
+      "gKR_sFM_cAll_d29_mKR1_ch09"
+    ],
+    "mKR3": [
+      "gKR_sFM_cAll_d28_mKR3_ch04",
+      "gKR_sFM_cAll_d28_mKR3_ch07"
+    ],
+    "mKR4": [
+      "gKR_sFM_cAll_d28_mKR4_ch05",
+      "gKR_sFM_cAll_d29_mKR4_ch12"
+    ],
+    "mKR5": [
+      "gKR_sFM_cAll_d28_mKR5_ch06",
+      "gKR_sFM_cAll_d29_mKR5_ch13"
+    ],
+    "mLH0": [
+      "gLH_sFM_cAll_d16_mLH0_ch01",
+      "gLH_sFM_cAll_d17_mLH0_ch08"
+    ],
+    "mLH1": [
+      "gLH_sFM_cAll_d16_mLH1_ch02",
+      "gLH_sFM_cAll_d17_mLH1_ch09"
+    ],
+    "mLH2": [
+      "gLH_sFM_cAll_d16_mLH2_ch03",
+      "gLH_sFM_cAll_d17_mLH2_ch10"
+    ],
+    "mLH3": [
+      "gLH_sFM_cAll_d16_mLH3_ch04",
+      "gLH_sFM_cAll_d16_mLH3_ch07"
+    ],
+    "mLH5": [
+      "gLH_sFM_cAll_d16_mLH5_ch06",
+      "gLH_sFM_cAll_d17_mLH5_ch13"
+    ],
+    "mLO1": [
+      "gLO_sBM_cAll_d13_mLO1_ch03",
+      "gLO_sBM_cAll_d14_mLO1_ch03",
+      "gLO_sFM_cAll_d13_mLO1_ch02",
+      "gLO_sFM_cAll_d14_mLO1_ch09",
+      "gLO_sFM_cAll_d15_mLO1_ch16"
+    ],
+    "mLO4": [
+      "gLO_sBM_cAll_d14_mLO4_ch03",
+      "gLO_sBM_cAll_d15_mLO4_ch03",
+      "gLO_sFM_cAll_d13_mLO4_ch05",
+      "gLO_sFM_cAll_d13_mLO4_ch07",
+      "gLO_sFM_cAll_d14_mLO4_ch12",
+      "gLO_sFM_cAll_d15_mLO4_ch19"
+    ],
+    "mMH0": [
+      "gMH_sFM_cAll_d22_mMH0_ch01",
+      "gMH_sFM_cAll_d23_mMH0_ch08"
+    ],
+    "mMH1": [
+      "gMH_sFM_cAll_d22_mMH1_ch02",
+      "gMH_sFM_cAll_d22_mMH1_ch07"
+    ],
+    "mMH2": [
+      "gMH_sFM_cAll_d22_mMH2_ch03",
+      "gMH_sFM_cAll_d23_mMH2_ch10"
+    ],
+    "mMH4": [
+      "gMH_sFM_cAll_d22_mMH4_ch05",
+      "gMH_sFM_cAll_d23_mMH4_ch12"
+    ],
+    "mMH5": [
+      "gMH_sFM_cAll_d22_mMH5_ch06",
+      "gMH_sFM_cAll_d23_mMH5_ch13"
+    ],
+    "mPO2": [
+      "gPO_sBM_cAll_d10_mPO2_ch03",
+      "gPO_sBM_cAll_d12_mPO2_ch03",
+      "gPO_sFM_cAll_d10_mPO2_ch03",
+      "gPO_sFM_cAll_d11_mPO2_ch10",
+      "gPO_sFM_cAll_d11_mPO2_ch14",
+      "gPO_sFM_cAll_d12_mPO2_ch17"
+    ],
+    "mPO5": [
+      "gPO_sBM_cAll_d11_mPO5_ch03",
+      "gPO_sBM_cAll_d12_mPO5_ch03",
+      "gPO_sFM_cAll_d10_mPO5_ch06",
+      "gPO_sFM_cAll_d11_mPO5_ch13",
+      "gPO_sFM_cAll_d12_mPO5_ch20",
+      "gPO_sFM_cAll_d12_mPO5_ch21"
+    ],
+    "mWA1": [
+      "gWA_sFM_cAll_d25_mWA1_ch02",
+      "gWA_sFM_cAll_d26_mWA1_ch09"
+    ],
+    "mWA2": [
+      "gWA_sFM_cAll_d25_mWA2_ch03",
+      "gWA_sFM_cAll_d26_mWA2_ch10"
+    ],
+    "mWA3": [
+      "gWA_sFM_cAll_d25_mWA3_ch04",
+      "gWA_sFM_cAll_d26_mWA3_ch11"
+    ],
+    "mWA4": [
+      "gWA_sFM_cAll_d25_mWA4_ch05",
+      "gWA_sFM_cAll_d26_mWA4_ch12"
+    ],
+    "mWA5": [
+      "gWA_sFM_cAll_d25_mWA5_ch06",
+      "gWA_sFM_cAll_d25_mWA5_ch07"
+    ]
+  }
+}

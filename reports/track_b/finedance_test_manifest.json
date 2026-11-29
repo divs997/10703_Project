@@ -1,0 +1,204 @@
+{
+  "release": "c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726",
+  "disjoint_from_train_pids": true,
+  "unique_audio_hashes": 12,
+  "songs": 12,
+  "scored_frames": [
+    8,
+    712
+  ],
+  "records": [
+    {
+      "song": "fd_012",
+      "pid": "012",
+      "slice_key": "finedance_012_slice_0",
+      "genre": "Street, Jazz",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 33,
+      "wav_artifact": "data/track_b/finedance_test/012_slice_0.wav",
+      "wav_sha256": "4b3e1be3a72e6c8e47f3cae5b8e0e36a149d89f0e7fc52ec56431cb0e139d5b8",
+      "artifact": "data/track_b/finedance_test/012_slice_0.npz",
+      "sha256": "e68baa4b3589b83dde68eb63eaad5e0b5394b23801f59b8d183756df2a1d98ea"
+    },
+    {
+      "song": "fd_036",
+      "pid": "036",
+      "slice_key": "finedance_036_slice_0",
+      "genre": "Classic, HanTang",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 21,
+      "wav_artifact": "data/track_b/finedance_test/036_slice_0.wav",
+      "wav_sha256": "e578904240ef6e2e82145c6bfeb8d756677d5ca3bb62a47e3b568d334bae4de8",
+      "artifact": "data/track_b/finedance_test/036_slice_0.npz",
+      "sha256": "11c427e3328d55eddd0e0bab7859ecbb23353d1a0231e0767f2904686ce1c62a"
+    },
+    {
+      "song": "fd_037",
+      "pid": "037",
+      "slice_key": "finedance_037_slice_0",
+      "genre": "Classic, ShenYun",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 21,
+      "wav_artifact": "data/track_b/finedance_test/037_slice_0.wav",
+      "wav_sha256": "9fd1796bd5b8ea5117fff13ae0552da031b0877abc077d93b64a9def50eb876b",
+      "artifact": "data/track_b/finedance_test/037_slice_0.npz",
+      "sha256": "4af3a603344828a17404ad0492ec918eb66649e2c057f3230c1c586a2f5fdfbd"
+    },
+    {
+      "song": "fd_063",
+      "pid": "063",
+      "slice_key": "finedance_063_slice_0",
+      "genre": "Street, Breaking",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 27,
+      "wav_artifact": "data/track_b/finedance_test/063_slice_0.wav",
+      "wav_sha256": "60c837b38db3ffbdab8357c441c43f33af05a9f788f66e079549fc1da623d3d5",
+      "artifact": "data/track_b/finedance_test/063_slice_0.npz",
+      "sha256": "cbe5504f02f8267eb6a78c527230acd805172d3b51d0f66a64b9a78a73595765"
+    },
+    {
+      "song": "fd_065",
+      "pid": "065",
+      "slice_key": "finedance_065_slice_0",
+      "genre": "Street, Locking",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 24,
+      "wav_artifact": "data/track_b/finedance_test/065_slice_0.wav",
+      "wav_sha256": "d4826ad651b2d8d0c2c80f0322183550c378879269f40c3c47eac1b5c5a07d82",
+      "artifact": "data/track_b/finedance_test/065_slice_0.npz",
+      "sha256": "fca29b86aac9c6980750a9931c86777ce1224eb01f098afe11df830da79ff61d"
+    },
+    {
+      "song": "fd_092",
+      "pid": "092",
+      "slice_key": "finedance_092_slice_0",
+      "genre": "Street, Popping",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 21,
+      "wav_artifact": "data/track_b/finedance_test/092_slice_0.wav",
+      "wav_sha256": "2f776fe330edce19eb76d9a39a2d5076222183a2b50b9d5d1899e91a07cc658e",
+      "artifact": "data/track_b/finedance_test/092_slice_0.npz",
+      "sha256": "0a22d45ade7f302416bb6ff4620d21bc6142c9816daf161d247fc298f2984e3d"
+    },
+    {
+      "song": "fd_098",
+      "pid": "098",
+      "slice_key": "finedance_098_slice_0",
+      "genre": "Street, Hiphop",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 19,
+      "wav_artifact": "data/track_b/finedance_test/098_slice_0.wav",
+      "wav_sha256": "68d98d7f86c11959155ba1012d0d138b8d9470351dd29fbc48e4c6a587b03c74",
+      "artifact": "data/track_b/finedance_test/098_slice_0.npz",
+      "sha256": "fd85c26fb96ad0e79d85e142c264cfd3860e048045a9fdafd5ea516e41474234"
+    },
+    {
+      "song": "fd_130",
+      "pid": "130",
+      "slice_key": "finedance_130_slice_0",
+      "genre": "jiewu, jazz",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 23,
+      "wav_artifact": "data/track_b/finedance_test/130_slice_0.wav",
+      "wav_sha256": "86242b779bcad07ccdea7deb990926bec5a4f88fd15a6484925b4a173036ae5e",
+      "artifact": "data/track_b/finedance_test/130_slice_0.npz",
+      "sha256": "5a8ac567adfe724aa1b3dc65e68bde5fbe203375160dda8d8db8addbb21bac5d"
+    },
+    {
+      "song": "fd_132",
+      "pid": "132",
+      "slice_key": "finedance_132_slice_0",
+      "genre": "Mix, Choreography",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 25,
+      "wav_artifact": "data/track_b/finedance_test/132_slice_0.wav",
+      "wav_sha256": "363e4917eb1f10346012781e073c3a699de594eb1527b07a860227612da62dde",
+      "artifact": "data/track_b/finedance_test/132_slice_0.npz",
+      "sha256": "322e115762495ad91549ee81702fdcc345a263dc55097f7d7669668c00913303"
+    },
+    {
+      "song": "fd_137",
+      "pid": "137",
+      "slice_key": "finedance_137_slice_0",
+      "genre": "Folk, Miao",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 24,
+      "wav_artifact": "data/track_b/finedance_test/137_slice_0.wav",
+      "wav_sha256": "f7045033904cdbba59e1e8dac302b7a3629443898a9b472d65de18bf9e90854c",
+      "artifact": "data/track_b/finedance_test/137_slice_0.npz",
+      "sha256": "12cdb43081f4d7a3d8026a38bd7bca6afe46a1050ffbfe1b5501a5dd235c827c"
+    },
+    {
+      "song": "fd_143",
+      "pid": "143",
+      "slice_key": "finedance_143_slice_0",
+      "genre": "Folk, Dai",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 17,
+      "wav_artifact": "data/track_b/finedance_test/143_slice_0.wav",
+      "wav_sha256": "474b1359956918915bf8b114ca06a564bf4029010839de3eb0490bdda8873426",
+      "artifact": "data/track_b/finedance_test/143_slice_0.npz",
+      "sha256": "725d4f94dcb8ea4db5225c66acb7a9249b4207365dd6b6d941090517241454f7"
+    },
+    {
+      "song": "fd_179",
+      "pid": "179",
+      "slice_key": "finedance_179_slice_0",
+      "genre": "Mix, Korean",
+      "frames": 720,
+      "scored_frames": [
+        8,
+        712
+      ],
+      "beats_in_interval": 18,
+      "wav_artifact": "data/track_b/finedance_test/179_slice_0.wav",
+      "wav_sha256": "7cce30390abda1bb78beaea5d3ffc49ec89949ed3cec6ee395b896a5ceab0de2",
+      "artifact": "data/track_b/finedance_test/179_slice_0.npz",
+      "sha256": "00f079c769a62c3dcc4bf277ffd35ac88e00c7bd76e2309ae9e7b682f2cfe038"
+    }
+  ]
+}

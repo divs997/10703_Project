@@ -1,0 +1,47 @@
+[
+  {
+    "song": "mHO2",
+    "panel": "reserved_test",
+    "video": "reports/track_b/mHO2_comparison.mp4",
+    "labels": [
+      "Frozen",
+      "BC only",
+      "Track B (dpo_gated)"
+    ],
+    "audio_sha256": "036eea7ab134f5ba3eb0fb23c02c0ebe40c47760c5f76f375084cf34042c0fa1"
+  },
+  {
+    "song": "mJB0",
+    "panel": "reserved_test",
+    "video": "reports/track_b/mJB0_comparison.mp4",
+    "labels": [
+      "Frozen",
+      "BC only",
+      "Track B (dpo_gated)"
+    ],
+    "audio_sha256": "9b78122c3c8cb169bdff8b0e5af341f86617150f967d05462ddbe7c62b3008be"
+  },
+  {
+    "song": "mJB3",
+    "panel": "reserved_test",
+    "video": "reports/track_b/mJB3_comparison.mp4",
+    "labels": [
+      "Frozen",
+      "BC only",
+      "Track B (dpo_gated)"
+    ],
+    "audio_sha256": "d1eb68a33c519d928d88cb46508a26766d89b9b3a73b7255df4c32049122463c"
+  },
+  {
+    "song": "fd_012",
+    "panel": "finedance_test",
+    "video": "reports/track_b/fd_012_comparison.mp4",
+    "labels": [
+      "Frozen",
+      "BC only",
+      "Track B (dpo_gated)",
+      "Track B (awr_expanded)"
+    ],
+    "audio_sha256": "4b3e1be3a72e6c8e47f3cae5b8e0e36a149d89f0e7fc52ec56431cb0e139d5b8"
+  }
+]

@@ -1,0 +1,41 @@
+{
+  "study": "track_b_smoke",
+  "allow_test": false,
+  "rounds": 2,
+  "seeds": [42],
+  "critic_seed": 42,
+  "batch": 16,
+  "eval_batch": 16,
+  "starts": [[436, 289], [179, 387]],
+  "scored_frames": [8, 1208],
+  "temperature": 1.0,
+  "draws": 3,
+  "evaluation_seed": 10703,
+  "arms": {
+    "awr_smoke": {
+      "algo": "awr_expanded",
+      "rounds": 2,
+      "reward_mode": "causal_local",
+      "rl_song_pool": "expanded38",
+      "demo_pool": "expanded",
+      "gamma": 0.995,
+      "gae_lambda": 0.97,
+      "warmup_batches": 1,
+      "warmup_epochs": 5,
+      "warmup_chunk_steps": 50,
+      "critic_warmup_lr": 0.00015,
+      "critic_lr": 0.0001,
+      "actor_lr": 0.00002,
+      "awr_beta": 0.8,
+      "awr_max_weight": 10.0,
+      "online_weight": 1.0,
+      "demo_weight": 0.5,
+      "demo_pairs": 128,
+      "demo_strategy": "genre_balanced",
+      "demo_quality_tau": 0.15,
+      "kl_beta": 0.4,
+      "kl_direction": "forward",
+      "max_grad_norm": 1.0
+    }
+  }
+}
