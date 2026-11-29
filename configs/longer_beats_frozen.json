@@ -1,0 +1,66 @@
+{
+  "status": "frozen",
+  "parent_run": "midbeats-20261117T213957703365Z",
+  "parent_round": 25,
+  "protocol_sha256": "228eb6ef57d19d12f2c2730646a0c47b8759f1bc07cfdda9c2a6a43988a2e9a3",
+  "split_sha256": "fe059d48019c45e9ae5f1a68b821da2e957d7ab59c6fe803eb2d34197f78717f",
+  "parents": {
+    "bin-42": "c4e5d858c413d9f9dd47ca24ab25230e7c59f9f0f87fb5c435b6b5c518fb715f",
+    "bin-43": "c552a9a0e8950fe2a262f243c0e7c7182cb218906ffae3bf88751a66d23d9781",
+    "bas-42": "3d48c7ea3253d2adaf7a7a9d48f490261c002c60fc442db0bd04eefd8dd7cf40",
+    "bas-43": "c5c3b2cf977523dc03710d73d2a102ed58639d3cc60eac284b7766fea768fa20"
+  },
+  "validation_rounds": [
+    50,
+    75,
+    100
+  ],
+  "primary_round": 100,
+  "validation_draws": 8,
+  "test_follow_up": true,
+  "repetition_window_steps": [
+    2,
+    4,
+    8
+  ],
+  "clip_conditions": [
+    [
+      "mBR0",
+      0,
+      0
+    ],
+    [
+      "mJS3",
+      1,
+      0
+    ]
+  ],
+  "checkpoint_interval": 5,
+  "resume_check": {
+    "arm": "bin-42",
+    "trajectories_per_branch": 2,
+    "steps": 12
+  },
+  "budget": {
+    "reference_rate_usd_per_worker_hour": 0.7486,
+    "compute_cap_usd": 4.9,
+    "worker_startup_timeout_seconds": 60,
+    "worker_idle_timeout_seconds": 2,
+    "overnight_window_seconds": 28800,
+    "reference_timeout_seconds": 540,
+    "training_stage_timeout_seconds": 1640,
+    "follow_up_timeout_seconds": 360,
+    "maximum_manual_recoveries": 1
+  },
+  "midpoint_source_sha256": {
+    "scripts/midpoint_actor_critic.py": "dd1082202d9f2b90e32b2e71c265e43b5edcb2096827f2e2883bb7ca6f466e13",
+    "scripts/run_midpoint_beats_gpu.py": "87fc2fc7c977dafbe02604b61b1062a8b4d07be002cb126d5799263b2296013a",
+    "scripts/beat_metrics.py": "b92d6df209ec206efed03196ab9ae16bfa2573a9601b6b9c32ab16cdf13c5ff6",
+    "scripts/benchmark_cycle_gpu.py": "f3c0f6b71548e8d998682385dc5289423b6f507f91ef6bad5e9b3f19e8b6646e",
+    "scripts/smoke_infer.py": "a2bb73b2400eab23af3c615e4379a35c65be78ac45c2667bfbb583a28ef27094",
+    "configs/baseline_assets.json": "72c7651f53cb7c52cdb9a7be3a95988ac72afd6c8d8144c24e3c4b59621306e4",
+    "infra/compat/released_test_loader.py": "e6412886f9c1479c0a2c2d5ad2b8680461b5a1959fb2a2a9391ad6ef2dc195bf",
+    "infra/compat/overlay.py": "72bd1cda62e708b5315f7331f2d28032cb519ff9601db42212331deb41353844"
+  },
+  "upstream_commit": "cc90b98bff81c9709570db413c9610c2562e27ca"
+}

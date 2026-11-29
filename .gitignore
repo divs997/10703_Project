@@ -18,6 +18,8 @@ runs/
 *.pt
 *.pth
 *.ckpt
+*.mp4
+*.docx
 
 # Local credentials
 .env
