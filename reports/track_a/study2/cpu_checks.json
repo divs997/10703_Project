@@ -1,0 +1,44 @@
+{
+  "decoder_frames_per_token": 8.0,
+  "measured_receptive_frames": [
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198,
+    198
+  ],
+  "configured_receptive_frames": 198,
+  "decomposition_max_abs_error": 5.551115123125783e-17,
+  "causal_mutation_checks": 20,
+  "advantage_checks": "passed",
+  "ppo_gradient_checks": "passed",
+  "schedule": {
+    "42": {
+      "songs": 38,
+      "conditions": 76,
+      "max_visits": 6
+    },
+    "43": {
+      "songs": 38,
+      "conditions": 76,
+      "max_visits": 6
+    }
+  },
+  "pool_songs": 38,
+  "heldout_overlap": 0
+}

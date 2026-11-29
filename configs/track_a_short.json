@@ -1,0 +1,10 @@
+{
+  "decision": "Before looking at any endpoint, add the action-budget-matched short-horizon screen if no long-horizon arm passes the ordinary validation quality guards and exceeds frozen F1-100 by 0.010, F1-50 and BAS by 0.005 each, and reaches frozen speed distance on seed 42.",
+  "thresholds": {"f1_100ms": 0.010, "f1_50ms": 0.005, "bas": 0.005},
+  "training_steps": 36,
+  "rounds": 100,
+  "parent_arm": "spread",
+  "arms": {"short_fixed": "origin", "short_offset": "uniform_grid"},
+  "selection": "If triggered, apply the original selection score and eligibility rule over all six seed-42 validation endpoints. Keep seed 43 for replication.",
+  "external_test_policy": "The same two starts, 3 draws and [8,1208) scoring interval apply to all arms, including short-horizon training arms."
+}

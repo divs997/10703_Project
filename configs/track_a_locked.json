@@ -1,0 +1,162 @@
+{
+  "arm": "spread",
+  "scaled": true,
+  "short_config_sha256": "d81bea9b56a83b425fe88a5f717105c40d9835303e48f46f958d07394c9792e4",
+  "training_rounds": 24,
+  "config_sha256": "d8ddbc3982bc821b39c8b11127299b2ad57370555e05747cd99b66c824c3d8c7",
+  "validation_stages": {
+    "raw": "e84806e113289815c40a47140f11ba66e9986a71550013cc89fa8e157e784063",
+    "norm": "4a937b899c7fdc3df358a582ada4a70832d848367d7f3f8b250297ba9b9b3adf",
+    "anchor": "51f2e981c7676b6b28f22ee8d0a5b59bef98a177290c382e0ad814d68a5021f8",
+    "spread": "107bd549a263baea575d11e69c1b9d57692a6bcf83bf212e16e1019215bd1f7e",
+    "short_fixed": "cc745574c711b2750fc5a943dfade66974157742d0160a0294cb8868e38a76cd",
+    "short_offset": "b815ae01fcbcf9a435ae464206ce699207d5fa4a823c572bd477949fdbbc7616"
+  },
+  "selected_actor_sha256": "bdef2efaa3d833bca01601dcd1fe9d601e65b0074756a90b2141fde0ff955a16",
+  "evaluation_protocol_sha256": "d4a691cc2901e4e9446cce617cbfb075c95627ecc71146012fc99a09be81c089",
+  "split_sha256": "e8fdac75a389c85a45dc202cb01b6208ab38cdd79c39e4afff1dd1ed86a9c074",
+  "frozen_validation": {
+    "f1_100ms": 0.4004821381314351,
+    "f1_50ms": 0.20821244029477645,
+    "bas": 0.21691686499417195,
+    "rms_jerk": 423.0583461810077,
+    "stationary_fraction": 0.0013900472616068945,
+    "root_travel": 8.774560322364172,
+    "motion_events_per_s": 1.6666666666666667,
+    "speed_distance": 2.27615040952941,
+    "duplicate_pairs": 0,
+    "pairs": 24
+  },
+  "validation_results": {
+    "raw": {
+      "eligible": true,
+      "score": 0.29524935801203395,
+      "alignment": 0.29524935801203395,
+      "f1_100ms": 0.3829298864586477,
+      "f1_50ms": 0.22409681188335803,
+      "bas": 0.22280746216254035,
+      "rms_jerk": 451.1865256483725,
+      "stationary_fraction": 0.0011120378092855157,
+      "root_travel": 9.246349106232325,
+      "motion_events_per_s": 1.7062499999999998,
+      "token_entropy": 3.6853330238238677,
+      "unique_4gram_ratio": 0.9175170068027211,
+      "speed_distance": 2.3628421791593803,
+      "duplicate_pairs": 0,
+      "pairs": 24
+    },
+    "norm": {
+      "eligible": true,
+      "score": 0.3011545123016904,
+      "alignment": 0.3011545123016904,
+      "f1_100ms": 0.4047553660597921,
+      "f1_50ms": 0.21248446845386773,
+      "bas": 0.22107702815449443,
+      "rms_jerk": 445.792032369405,
+      "stationary_fraction": 0.0,
+      "root_travel": 9.723341594139736,
+      "motion_events_per_s": 1.7354166666666668,
+      "token_entropy": 3.673940466700644,
+      "unique_4gram_ratio": 0.9299886621315192,
+      "speed_distance": 2.585310201240099,
+      "duplicate_pairs": 0,
+      "pairs": 24
+    },
+    "anchor": {
+      "eligible": false,
+      "score": 0.2530493164078573,
+      "alignment": 0.30264973398299566,
+      "f1_100ms": 0.39708913622969216,
+      "f1_50ms": 0.2231693648139864,
+      "bas": 0.22803525294175303,
+      "rms_jerk": 438.67747432661105,
+      "stationary_fraction": 0.00027800945232137893,
+      "root_travel": 9.588703850905102,
+      "motion_events_per_s": 1.6791666666666665,
+      "token_entropy": 3.787817647272448,
+      "unique_4gram_ratio": 0.9418934240362812,
+      "speed_distance": 2.0494448782764585,
+      "duplicate_pairs": 0,
+      "pairs": 24
+    },
+    "spread": {
+      "eligible": true,
+      "score": 0.3252276231789922,
+      "alignment": 0.3252276231789922,
+      "f1_100ms": 0.4324516625014786,
+      "f1_50ms": 0.23587458150453977,
+      "bas": 0.2394480024078595,
+      "rms_jerk": 434.1880629537319,
+      "stationary_fraction": 0.00027800945232137893,
+      "root_travel": 9.437041689952215,
+      "motion_events_per_s": 1.6958333333333333,
+      "token_entropy": 3.6865645364160966,
+      "unique_4gram_ratio": 0.923469387755102,
+      "speed_distance": 2.2675235424589255,
+      "duplicate_pairs": 0,
+      "pairs": 24
+    },
+    "short_fixed": {
+      "eligible": false,
+      "score": 0.15513591040975988,
+      "alignment": 0.2834774709686478,
+      "f1_100ms": 0.3806233056413089,
+      "f1_50ms": 0.20079694485390853,
+      "bas": 0.20783159989554498,
+      "rms_jerk": 435.7962316152946,
+      "stationary_fraction": 0.0004865165415624131,
+      "root_travel": 9.36534105738004,
+      "motion_events_per_s": 1.6854166666666663,
+      "token_entropy": 3.9058012101975144,
+      "unique_4gram_ratio": 0.9759070294784581,
+      "speed_distance": 1.8702181934271829,
+      "duplicate_pairs": 0,
+      "pairs": 24
+    },
+    "short_offset": {
+      "eligible": false,
+      "score": -0.0431131294548317,
+      "alignment": 0.2980700788861821,
+      "f1_100ms": 0.3893724734925994,
+      "f1_50ms": 0.21669831921001872,
+      "bas": 0.23137188020602695,
+      "rms_jerk": 450.17493129341227,
+      "stationary_fraction": 0.00024325827078120656,
+      "root_travel": 9.737446377674738,
+      "motion_events_per_s": 1.76875,
+      "token_entropy": 4.024501059323672,
+      "unique_4gram_ratio": 0.9571995464852608,
+      "speed_distance": 1.3857585896629827,
+      "duplicate_pairs": 0,
+      "pairs": 24
+    }
+  },
+  "seeds": [
+    42,
+    43
+  ],
+  "external": {
+    "performance_ids": [
+      "012",
+      "036",
+      "037",
+      "063"
+    ],
+    "first_slice": 0,
+    "source_release": "c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726"
+  },
+  "external_manifest_sha256": "0dde9069b080e8fb8dfc9ce27fcfc1c7a6a4a7b0215189467dd11b9b41386c18",
+  "code_sha256": {
+    "track_a_objective.py": "d7f9148c3a77cd46b2e551e29b4214a887044c6eb7e52633d3e6ba9d46890bdf",
+    "track_a_protocol.py": "934d1060b1b451a5e03e0cb06d5f0d0b1e4bec8f3d3c8208ea5a6035cb5e2aac",
+    "track_a_run.py": "6ad1837a1959ea35579ef485122226fcb059f16b38ff2e70d9022320ebf4aeb9",
+    "run_bc_pilot.py": "96dd94086b3aec75c373a140603ea8acfb2d663fdcad2b6b7ba2ca72a4717e9d",
+    "midpoint_actor_critic.py": "63c5da5b60e898b208f69e094aa5e0d8f6ff86b627e91a6835e5b930cf64c21b",
+    "beat_metrics.py": "b92d6df209ec206efed03196ab9ae16bfa2573a9601b6b9c32ab16cdf13c5ff6",
+    "run_midpoint_beats_gpu.py": "87fc2fc7c977dafbe02604b61b1062a8b4d07be002cb126d5799263b2296013a"
+  },
+  "review_songs": [
+    "mHO2",
+    "mJB0"
+  ]
+}

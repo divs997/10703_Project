@@ -1,0 +1,19 @@
+{
+  "study": "head-rloo-v1",
+  "pilot_protocol_sha256": "d4a691cc2901e4e9446cce617cbfb075c95627ecc71146012fc99a09be81c089",
+  "pilot_run": "bc-pilot-20261128T204458712468Z",
+  "group_size": 4, "groups_per_round": 4, "rounds": 24,
+  "learning_rate": 0.000025, "adam_betas": [0.5, 0.999],
+  "seeds": [42, 43], "screen_seed": 42,
+  "alignment_weights": {"f1_100ms": 0.45, "f1_50ms": 0.30, "bas": 0.25},
+  "jerk_limit": 550, "jerk_weight": 0.15, "stationary_limit": 0.03, "stationary_weight": 0.8,
+  "arms": {
+    "raw": {"normalize": false, "forward_kl": 0, "entropy": 0},
+    "norm": {"normalize": true, "forward_kl": 0, "entropy": 0},
+    "anchor": {"normalize": true, "forward_kl": 0.12, "entropy": 0},
+    "spread": {"normalize": true, "forward_kl": 0.12, "entropy": 0.025}
+  },
+  "selection": "On seed 42 validation prefer endpoints with speed_distance >= 0.95*frozen, rms_jerk <= 1.10*frozen, stationary_fraction <= frozen+0.02 and zero duplicates. Within eligible (or all if none), maximize weighted alignment minus relative diversity shortfall below 0.95 and relative jerk excess above 1.10 and stationarity excess above tolerance.",
+  "finedance": {"performance_ids": ["012","036","037","063"], "first_slice": 0, "source_release": "c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726"},
+  "review_songs": ["mHO2", "mJB0"]
+}

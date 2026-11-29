@@ -1,0 +1,96 @@
+{
+  "study": "track-a-study2-grpo-ppo",
+  "pilot_protocol_sha256": "d4a691cc2901e4e9446cce617cbfb075c95627ecc71146012fc99a09be81c089",
+  "study1_lock_sha256_note": "runs/track_a/study1 is archived read-only; study2 reuses only the frozen checkpoint, the bc_pilot evaluation protocol and the Track B staged data manifests.",
+  "pilot_run": "bc-pilot-20261128T204458712468Z",
+  "training_pool": {
+    "manifest": "reports/track_b/aist_expanded_tokens.json",
+    "split": "configs/track_b_expanded_split.json",
+    "song_rule": "first rl_eligible record per song in sorted record order with at least 1210 native frames",
+    "songs": 38,
+    "genres": 10,
+    "condition_sampler": "each round draws one song from each of conditions_per_round distinct genres (genre order and song choice from a seeded permutation that cycles through every song of a genre before repeating) and an alternating start index; audio offset is the track origin, matching evaluation"
+  },
+  "group_size": 8,
+  "conditions_per_round": 8,
+  "rounds": 24,
+  "learning_rate": 2e-05,
+  "adam_betas": [
+    0.9,
+    0.999
+  ],
+  "max_grad_norm": 1.0,
+  "ppo": {
+    "epochs": 3,
+    "minibatches": 4,
+    "clip": 0.2,
+    "target_kl": 0.03,
+    "chunk_sequences": 160
+  },
+  "advantage_floor": 0.01,
+  "seeds": [
+    42,
+    43
+  ],
+  "alignment_weights": {
+    "f1_100ms": 0.45,
+    "f1_50ms": 0.3,
+    "bas": 0.25
+  },
+  "jerk_limit": 550,
+  "jerk_weight": 0.15,
+  "stationary_limit": 0.03,
+  "stationary_weight": 0.8,
+  "bas_horizon_frames": 30,
+  "event_context_frames": 22,
+  "arms": {
+    "ppo_terminal": {
+      "credit": "terminal",
+      "forward_kl": 0.12,
+      "entropy": 0.025
+    },
+    "ppo_causal": {
+      "credit": "causal",
+      "forward_kl": 0.12,
+      "entropy": 0.025
+    },
+    "ppo_causal_kl3": {
+      "credit": "causal",
+      "forward_kl": 0.3,
+      "entropy": 0.025
+    }
+  },
+  "validation_panels": {
+    "validation": 10703,
+    "validation_alt": 20703
+  },
+  "selection": "Validation only, both seeds. For each arm and seed average the two validation panels (standard seed 10703 and alternate seed 20703; 4 songs x 2 starts x 3 draws each). An arm is eligible only if BOTH seeds satisfy speed_distance >= 0.95*frozen, rms_jerk <= 1.10*frozen, stationary_fraction <= frozen+0.02 and zero duplicate pairs. Rank eligible arms first, then by the mean over seeds of (weighted alignment minus the study1 proportional violation cost). The locked arm's two seed endpoints are evaluated once on reserved_test, the 4-track Track A FineDance panel and the 12-track Track B FineDance panel.",
+  "finedance": {
+    "performance_ids": [
+      "012",
+      "036",
+      "037",
+      "063"
+    ],
+    "first_slice": 0,
+    "source_release": "c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726"
+  },
+  "finedance12_manifest": "reports/track_b/finedance_test_manifest.json",
+  "review_songs": [
+    "mHO2",
+    "mJB0"
+  ],
+  "finedance_review_songs": [
+    "fd_012"
+  ],
+  "budget_usd": 12.0,
+  "decoder_receptive_frames": 198,
+  "smoke_rounds": 2,
+  "cpu_conditions": 1,
+  "timeouts": {
+    "smoke": 1500,
+    "screen": 6900,
+    "locked": 2400
+  },
+  "design_note": "Fixed after the 2-round GPU smoke (213-271 s/round, 8.1 GB) and before any study2 endpoint: 24 rounds per run so that 3 arms x 2 seeds fit the $12 reservation cap; ppo_causal_kl3 is the causal arm with the Track B anchor strength (forward KL 0.3) as a diversity-protection contrast."
+}

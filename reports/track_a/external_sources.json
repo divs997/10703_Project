@@ -1,0 +1,142 @@
+{
+  "012": {
+    "slices": [
+      {
+        "key": "finedance_012_slice_0",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/012_slice_0.wav",
+        "sha256": "4b3e1be3a72e6c8e47f3cae5b8e0e36a149d89f0e7fc52ec56431cb0e139d5b8",
+        "samples": 576000
+      },
+      {
+        "key": "finedance_012_slice_1",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/012_slice_1.wav",
+        "sha256": "b34716b04961d50dd81d4128cf67a148adaf27b96198481cacafdb92f8c3d28b",
+        "samples": 576000
+      },
+      {
+        "key": "finedance_012_slice_2",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/012_slice_2.wav",
+        "sha256": "eb6f4ce5e3a191e2d345ee398712ee1a20890cdf61c1ac175f3a1a6d0da02f58",
+        "samples": 576000
+      }
+    ],
+    "overlap_samples": [
+      288000,
+      288000
+    ],
+    "source_release": "c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726",
+    "feature_sha256": "65e9424ce8074f8653f1c343e00334faed4716cb20dfda94f7cb7d5b019b3326",
+    "shape": [
+      1441,
+      55
+    ],
+    "sample_rate": 48000,
+    "assembled_samples": 1152000,
+    "genre": "Street, Jazz"
+  },
+  "036": {
+    "slices": [
+      {
+        "key": "finedance_036_slice_0",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/036_slice_0.wav",
+        "sha256": "e578904240ef6e2e82145c6bfeb8d756677d5ca3bb62a47e3b568d334bae4de8",
+        "samples": 576000
+      },
+      {
+        "key": "finedance_036_slice_1",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/036_slice_1.wav",
+        "sha256": "656bd6c6dbdef8dff8f88a6bb7b8eb8400bfb54c037fd54b8e6587d0a9d13b48",
+        "samples": 576000
+      },
+      {
+        "key": "finedance_036_slice_2",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/036_slice_2.wav",
+        "sha256": "6cb88dbbdad12ce4213a0ba67244c13a181023e278aad5ae4a43dc6a50ad424f",
+        "samples": 576000
+      }
+    ],
+    "overlap_samples": [
+      288000,
+      288000
+    ],
+    "source_release": "c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726",
+    "feature_sha256": "e51c1449e9c42d6bbdc73a8e42f25968b49de2ace887a87827ac3e6cfdf1e6de",
+    "shape": [
+      1441,
+      55
+    ],
+    "sample_rate": 48000,
+    "assembled_samples": 1152000,
+    "genre": "Classic, HanTang"
+  },
+  "037": {
+    "slices": [
+      {
+        "key": "finedance_037_slice_0",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/037_slice_0.wav",
+        "sha256": "9fd1796bd5b8ea5117fff13ae0552da031b0877abc077d93b64a9def50eb876b",
+        "samples": 576000
+      },
+      {
+        "key": "finedance_037_slice_1",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/037_slice_1.wav",
+        "sha256": "110f8ff498bdaaa4e305f847f8480846aa0320c492c94563e651ba6e19f5daa1",
+        "samples": 576000
+      },
+      {
+        "key": "finedance_037_slice_2",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/037_slice_2.wav",
+        "sha256": "c38dbf81e5d48cfcc4358b46cd69396484aca0639ab35648de785287c645c5ad",
+        "samples": 576000
+      }
+    ],
+    "overlap_samples": [
+      288000,
+      288000
+    ],
+    "source_release": "c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726",
+    "feature_sha256": "0a085516ce90858e04516593368c65d420f6f3703b978bf4a308a27eb7980748",
+    "shape": [
+      1441,
+      55
+    ],
+    "sample_rate": 48000,
+    "assembled_samples": 1152000,
+    "genre": "Classic, ShenYun"
+  },
+  "063": {
+    "slices": [
+      {
+        "key": "finedance_063_slice_0",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/063_slice_0.wav",
+        "sha256": "60c837b38db3ffbdab8357c441c43f33af05a9f788f66e079549fc1da623d3d5",
+        "samples": 576000
+      },
+      {
+        "key": "finedance_063_slice_1",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/063_slice_1.wav",
+        "sha256": "9137fbabe8b2de59317b0e091cc46403d1d47f2d7907058fd17550f371a5a6e3",
+        "samples": 576000
+      },
+      {
+        "key": "finedance_063_slice_2",
+        "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/063_slice_2.wav",
+        "sha256": "3aab4b104e0162f023c75c066b4f9216d4f927d98f5a554fb9b712486391ce03",
+        "samples": 576000
+      }
+    ],
+    "overlap_samples": [
+      288000,
+      288000
+    ],
+    "source_release": "c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726",
+    "feature_sha256": "3ad014d6cd3c8bb44ea8d14373fe1abbf1e81b4beefcf06786e46189262048b0",
+    "shape": [
+      1441,
+      55
+    ],
+    "sample_rate": 48000,
+    "assembled_samples": 1152000,
+    "genre": "Street, Breaking"
+  }
+}
