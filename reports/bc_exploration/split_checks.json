@@ -1,0 +1,56 @@
+{
+  "split_sha256": "e8fdac75a389c85a45dc202cb01b6208ab38cdd79c39e4afff1dd1ed86a9c074",
+  "panels": {
+    "adaptation": {
+      "songs": 8,
+      "performances": 16,
+      "min_seconds": 29.516666666666666,
+      "max_seconds": 42.63333333333333,
+      "complete_target_pairs": 4214,
+      "max_abs_camera_motion_ms": 7.416333333331693,
+      "min_zero_offset_correlation": 0.9996477940555814
+    },
+    "validation": {
+      "songs": 4,
+      "performances": 4,
+      "min_seconds": 29.516666666666666,
+      "max_seconds": 38.36666666666667,
+      "complete_target_pairs": 1015,
+      "max_abs_camera_motion_ms": 5.00033333333505,
+      "min_zero_offset_correlation": 0.9996361290248043
+    },
+    "reserved_test": {
+      "songs": 8,
+      "performances": 8,
+      "min_seconds": 29.516666666666666,
+      "max_seconds": 47.96666666666667,
+      "complete_target_pairs": 2290,
+      "max_abs_camera_motion_ms": 3.8206666666660283,
+      "min_zero_offset_correlation": 0.9995729829493362
+    }
+  },
+  "cross_panel_overlap_counts": {
+    "adaptation / validation": {
+      "songs": 0,
+      "records": 0,
+      "choreographies": 0,
+      "wav_hashes": 0,
+      "token_paths": 0
+    },
+    "adaptation / reserved_test": {
+      "songs": 0,
+      "records": 0,
+      "choreographies": 0,
+      "wav_hashes": 0,
+      "token_paths": 0
+    },
+    "validation / reserved_test": {
+      "songs": 0,
+      "records": 0,
+      "choreographies": 0,
+      "wav_hashes": 0,
+      "token_paths": 0
+    }
+  },
+  "prior_project_music_id_overlap": 0
+}

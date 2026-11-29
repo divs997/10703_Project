@@ -1,0 +1,26 @@
+[
+  {
+    "song": "mHO2",
+    "start": 0,
+    "draw": 0,
+    "audio_sha256": "036eea7ab134f5ba3eb0fb23c02c0ebe40c47760c5f76f375084cf34042c0fa1",
+    "panels": {
+      "A": "rl_plus_bc-42",
+      "B": "frozen",
+      "C": "rl-42",
+      "D": "bc-42"
+    }
+  },
+  {
+    "song": "mJB0",
+    "start": 0,
+    "draw": 0,
+    "audio_sha256": "9b78122c3c8cb169bdff8b0e5af341f86617150f967d05462ddbe7c62b3008be",
+    "panels": {
+      "A": "rl-42",
+      "B": "frozen",
+      "C": "bc-42",
+      "D": "rl_plus_bc-42"
+    }
+  }
+]

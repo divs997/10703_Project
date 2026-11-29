@@ -1,0 +1,36 @@
+{
+  "aist": {
+    "aistpp_train_wav": {
+      "records": 952,
+      "music_ids": 50,
+      "situations": {
+        "sBM": 783,
+        "sFM": 169
+      }
+    },
+    "aistpp_test_full_wav": {
+      "records": 40,
+      "music_ids": 10,
+      "situations": {
+        "sBM": 40
+      }
+    },
+    "music_id_overlap": []
+  },
+  "finedance": {
+    "release": "c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726",
+    "manifests": {
+      "train": {
+        "slices": 3953,
+        "performance_ids": 184,
+        "sha256": "f2b5803a617e41744e59145c503392888bcf26def86f2bd39b44e923569b6f4b"
+      },
+      "test": {
+        "slices": 284,
+        "performance_ids": 19,
+        "sha256": "2a8accbeb8c85e62f5bd7dce8aac939f7c42a71f95c80b82aaed0cb3748599d1"
+      }
+    },
+    "performance_id_overlap": []
+  }
+}

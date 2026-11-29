@@ -1,0 +1,81 @@
+{
+  "status": "Prospective AIST++ BC pilot. Constructed from the archive index before training or evaluation.",
+  "source": "reports/batch01/preprocessed_data_index.json",
+  "filters": "Advanced sFM performances only. Exclude upstream ignore list. Within each named song take the first two sorted eligible records for adaptation, first one for evaluation. Across panels check genre/situation/choreography keys. No previous project music IDs. Official training partition may overlap supervised pretraining.",
+  "records_by_song": {
+    "adaptation": {
+      "mHO0": [
+        "gHO_sFM_cAll_d19_mHO0_ch01",
+        "gHO_sFM_cAll_d20_mHO0_ch08"
+      ],
+      "mHO3": [
+        "gHO_sFM_cAll_d19_mHO3_ch04",
+        "gHO_sFM_cAll_d20_mHO3_ch11"
+      ],
+      "mJB1": [
+        "gJB_sFM_cAll_d07_mJB1_ch02",
+        "gJB_sFM_cAll_d08_mJB1_ch09"
+      ],
+      "mJB4": [
+        "gJB_sFM_cAll_d07_mJB4_ch05",
+        "gJB_sFM_cAll_d08_mJB4_ch12"
+      ],
+      "mLO1": [
+        "gLO_sFM_cAll_d13_mLO1_ch02",
+        "gLO_sFM_cAll_d14_mLO1_ch09"
+      ],
+      "mLO4": [
+        "gLO_sFM_cAll_d13_mLO4_ch05",
+        "gLO_sFM_cAll_d13_mLO4_ch07"
+      ],
+      "mPO2": [
+        "gPO_sFM_cAll_d10_mPO2_ch03",
+        "gPO_sFM_cAll_d11_mPO2_ch10"
+      ],
+      "mPO5": [
+        "gPO_sFM_cAll_d10_mPO5_ch06",
+        "gPO_sFM_cAll_d11_mPO5_ch13"
+      ]
+    },
+    "validation": {
+      "mHO1": [
+        "gHO_sFM_cAll_d19_mHO1_ch02"
+      ],
+      "mJB2": [
+        "gJB_sFM_cAll_d07_mJB2_ch03"
+      ],
+      "mLO5": [
+        "gLO_sFM_cAll_d13_mLO5_ch06"
+      ],
+      "mPO3": [
+        "gPO_sFM_cAll_d10_mPO3_ch07"
+      ]
+    },
+    "reserved_test": {
+      "mHO2": [
+        "gHO_sFM_cAll_d19_mHO2_ch03"
+      ],
+      "mHO4": [
+        "gHO_sFM_cAll_d19_mHO4_ch05"
+      ],
+      "mJB0": [
+        "gJB_sFM_cAll_d07_mJB0_ch01"
+      ],
+      "mJB3": [
+        "gJB_sFM_cAll_d07_mJB3_ch04"
+      ],
+      "mLO0": [
+        "gLO_sFM_cAll_d13_mLO0_ch01"
+      ],
+      "mLO3": [
+        "gLO_sFM_cAll_d13_mLO3_ch04"
+      ],
+      "mPO0": [
+        "gPO_sFM_cAll_d10_mPO0_ch01"
+      ],
+      "mPO4": [
+        "gPO_sFM_cAll_d10_mPO4_ch05"
+      ]
+    }
+  }
+}

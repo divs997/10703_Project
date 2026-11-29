@@ -1,0 +1,8 @@
+{
+  "frames": 125,
+  "fps": 50.0,
+  "bodies": 30,
+  "joint_angles": 29,
+  "max_position_difference_m": 3.489618892030833e-07,
+  "mujoco": "3.5.0"
+}

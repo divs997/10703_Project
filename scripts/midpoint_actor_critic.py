@@ -72,8 +72,49 @@ def grad_norm(module):
     return norm
 
 
-def update(policy, reference, collection, returns, actor_opt, critic_opt, temperature, audit=False):
+def add_demonstration_gradient(actor, batches, weight, rl_norm):
+    """Combine the separately normalized supervised and on-policy gradients before Adam."""
+    params = list(actor.parameters())
+    rl_grads = [p.grad for p in params]
+    for p in params:
+        p.grad = None
+    pairs = 0
+    loss_sum = 0.0
+    for state, target in batches:
+        logits = last_logits(actor, state.detach())
+        loss = F.cross_entropy(logits.flatten(0, 1), target.flatten(), reduction='sum')
+        loss.backward()
+        pairs += len(target)
+        loss_sum += loss.item()
+    if not pairs or not np.isfinite(loss_sum):
+        raise ValueError('Empty or nonfinite demonstration batch')
+    bc_norm = grad_norm(actor) / pairs
+    inner = 0.0
+    for p, rl_grad in zip(params, rl_grads):
+        bc_grad = p.grad
+        if bc_grad is None:
+            p.grad = rl_grad
+            continue
+        bc_grad.div_(pairs)
+        if rl_grad is None:
+            p.grad = bc_grad.mul_(weight)
+        else:
+            inner += torch.dot(rl_grad.flatten(), bc_grad.flatten()).item()
+            p.grad = rl_grad.add_(bc_grad, alpha=weight)
+    combined = grad_norm(actor)
+    expected = rl_norm**2 + 2*weight*inner + (weight*bc_norm)**2
+    if not np.isclose(combined**2, expected, rtol=1e-4):
+        raise ValueError('Combined actor gradient failed the norm identity')
+    return dict(bc_target_pairs=pairs, bc_mean_pair_nll=loss_sum/pairs,
+                bc_grad_norm=bc_norm, rl_grad_norm=rl_norm, bc_weight=weight,
+                gradient_cosine=inner/(rl_norm*bc_norm), combined_grad_norm=combined)
+
+
+def update(policy, reference, collection, returns, actor_opt, critic_opt, temperature, audit=False,
+           *, demo_batches=None, bc_weight=0.0):
     """Accumulate one update across exact generation states, without replay reuse."""
+    if not np.isfinite(bc_weight) or bc_weight < 0 or ((demo_batches is None) != (bc_weight == 0)):
+        raise ValueError('A demonstration batch requires a positive finite BC weight')
     actor, critic = policy.gpt_head, policy.critic_net
     if not collection.states or not torch.isfinite(returns).all():
         raise ValueError('Missing behavior states or invalid returns')
@@ -104,6 +145,10 @@ def update(policy, reference, collection, returns, actor_opt, critic_opt, temper
     if not np.isfinite(rows).all():
         raise ValueError('Nonfinite update diagnostics')
     actor_norm, critic_norm = grad_norm(actor), grad_norm(critic)
+    bc = {}
+    if demo_batches is not None:
+        bc = add_demonstration_gradient(actor, demo_batches, bc_weight, actor_norm)
+        actor_norm = bc['combined_grad_norm']
     if audit:
         from scripts.benchmark_cycle_gpu import fingerprint
 
@@ -123,4 +168,4 @@ def update(policy, reference, collection, returns, actor_opt, critic_opt, temper
                 entropy=float(values[:, 2].mean()), reference_kl=float(values[:, 3].mean()),
                 likelihood_max_error=float(values[:, 4].max()), actor_grad_norm=actor_norm,
                 critic_grad_norm=critic_norm, advantage_mean=advantages.mean().item(),
-                advantage_std=advantages.std(unbiased=False).item())
+                advantage_std=advantages.std(unbiased=False).item(), **bc)

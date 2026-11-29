@@ -1,0 +1,468 @@
+{
+  "records": [
+    {
+      "source": "Danceba",
+      "path": "data/bc_exploration/danceba/gHO_sFM_cAll_d19_mHO2_ch03.json",
+      "archive_member": "data/aistpp_train_wav/gHO_sFM_cAll_d19_mHO2_ch03.json",
+      "record": "gHO_sFM_cAll_d19_mHO2_ch03",
+      "sha256": "7a345e5c89d99fa10a636cd88dc774a674446c24ed9c9c4c13eaca489fab46c4",
+      "motion_shape": [
+        1919,
+        72
+      ],
+      "native_features_shape": [
+        1919,
+        438
+      ],
+      "complete_next_token_targets": 238,
+      "seconds": 31.983333333333334,
+      "song": "mHO2",
+      "video_frames": 1917,
+      "camera_url": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/2M/gHO_sFM_c02_d19_mHO2_ch03.mp4",
+      "camera_sha256": "4ecda8038a764ad9dbf414524d379975ecf2e8bd9d8b39bedaf491df30fccb25",
+      "wav_sha256": "036eea7ab134f5ba3eb0fb23c02c0ebe40c47760c5f76f375084cf34042c0fa1",
+      "matches": [
+        {
+          "start_s": 0.25,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.999722969248027,
+          "zero_offset_correlation": 0.999722969248027
+        },
+        {
+          "start_s": 7.9954955,
+          "offset_samples_at_8khz": 64000,
+          "correlation": 0.9997186183016432,
+          "zero_offset_correlation": 0.9997183609158894
+        },
+        {
+          "start_s": 15.990991,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997117712553121,
+          "zero_offset_correlation": 0.9997117712553121
+        },
+        {
+          "start_s": 29.981982,
+          "offset_samples_at_8khz": -192000,
+          "correlation": 0.9997334084753451,
+          "zero_offset_correlation": 0.9997291286724206
+        }
+      ],
+      "video_seconds": 31.981982,
+      "passes_audio_origin": true,
+      "duration_difference_seconds": -0.0013513333333357025,
+      "passes_short_window_check": false,
+      "full_track": {
+        "overlap_seconds": 31.97875,
+        "peak_lag_samples_at_8khz": 0,
+        "peak_correlation": 0.9996603322254983,
+        "zero_offset_correlation": 0.9996603322254983
+      }
+    },
+    {
+      "source": "Danceba",
+      "path": "data/bc_exploration/danceba/gHO_sFM_cAll_d19_mHO4_ch05.json",
+      "archive_member": "data/aistpp_train_wav/gHO_sFM_cAll_d19_mHO4_ch05.json",
+      "record": "gHO_sFM_cAll_d19_mHO4_ch05",
+      "sha256": "0dd889ba814bfdb3a267565a638e82c1d293b781878eb33a3df9cbe04856d645",
+      "motion_shape": [
+        1771,
+        72
+      ],
+      "native_features_shape": [
+        1771,
+        438
+      ],
+      "complete_next_token_targets": 220,
+      "seconds": 29.516666666666666,
+      "song": "mHO4",
+      "video_frames": 1769,
+      "camera_url": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/2M/gHO_sFM_c02_d19_mHO4_ch05.mp4",
+      "camera_sha256": "7e2c752c606d7da79c9420b4d2d7d59593a8d999fbb9767f4a27b745feadca99",
+      "wav_sha256": "a5b234f97eb60f7e459c4613b92cc574d410895781c75288858c62ccdcddcb74",
+      "matches": [
+        {
+          "start_s": 0.25,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997350896112882,
+          "zero_offset_correlation": 0.9997350896112882
+        },
+        {
+          "start_s": 7.3782115,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997067062709388,
+          "zero_offset_correlation": 0.9997067062709388
+        },
+        {
+          "start_s": 14.756423,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997712559101658,
+          "zero_offset_correlation": 0.9997712559101658
+        },
+        {
+          "start_s": 27.512846,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997585285810825,
+          "zero_offset_correlation": 0.9997585285810825
+        }
+      ],
+      "video_seconds": 29.512846,
+      "passes_audio_origin": true,
+      "duration_difference_seconds": -0.0038206666666660283,
+      "passes_short_window_check": true,
+      "full_track": {
+        "overlap_seconds": 29.525375,
+        "peak_lag_samples_at_8khz": 0,
+        "peak_correlation": 0.9997327975175995,
+        "zero_offset_correlation": 0.9997327975175995
+      }
+    },
+    {
+      "source": "Danceba",
+      "path": "data/bc_exploration/danceba/gJB_sFM_cAll_d07_mJB0_ch01.json",
+      "archive_member": "data/aistpp_train_wav/gJB_sFM_cAll_d07_mJB0_ch01.json",
+      "record": "gJB_sFM_cAll_d07_mJB0_ch01",
+      "sha256": "39784ed99cfcda2801296ab5041fd7cefb7c22b6183da1b348feaf7238710137",
+      "motion_shape": [
+        2878,
+        72
+      ],
+      "native_features_shape": [
+        2878,
+        438
+      ],
+      "complete_next_token_targets": 358,
+      "seconds": 47.96666666666667,
+      "song": "mJB0",
+      "video_frames": 2875,
+      "camera_url": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/2M/gJB_sFM_c02_d07_mJB0_ch01.mp4",
+      "camera_sha256": "e95eb0c353d8016b8d3b08ece6475836623c507ab0b9a20b7fa740792fc273de",
+      "wav_sha256": "9b78122c3c8cb169bdff8b0e5af341f86617150f967d05462ddbe7c62b3008be",
+      "matches": [
+        {
+          "start_s": 0.25,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9999972689152172,
+          "zero_offset_correlation": 0.9999972689152172
+        },
+        {
+          "start_s": 11.99114575,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9999978189906634,
+          "zero_offset_correlation": 0.9999978189906634
+        },
+        {
+          "start_s": 23.9822915,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9999981978966107,
+          "zero_offset_correlation": 0.9999981978966107
+        },
+        {
+          "start_s": 45.964583,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9999990481461819,
+          "zero_offset_correlation": 0.9999990481461819
+        }
+      ],
+      "video_seconds": 47.964583,
+      "passes_audio_origin": true,
+      "duration_difference_seconds": -0.0020836666666710357,
+      "passes_short_window_check": true,
+      "full_track": {
+        "overlap_seconds": 47.957375,
+        "peak_lag_samples_at_8khz": 0,
+        "peak_correlation": 0.9999526984140572,
+        "zero_offset_correlation": 0.9999526984140572
+      }
+    },
+    {
+      "source": "Danceba",
+      "path": "data/bc_exploration/danceba/gJB_sFM_cAll_d07_mJB3_ch04.json",
+      "archive_member": "data/aistpp_train_wav/gJB_sFM_cAll_d07_mJB3_ch04.json",
+      "record": "gJB_sFM_cAll_d07_mJB3_ch04",
+      "sha256": "de7384a40ff556a88eb22c2efbd0e534b97d97335454d4708c53c8ed4bd6f11a",
+      "motion_shape": [
+        2093,
+        72
+      ],
+      "native_features_shape": [
+        2093,
+        438
+      ],
+      "complete_next_token_targets": 260,
+      "seconds": 34.88333333333333,
+      "song": "mJB3",
+      "video_frames": 2091,
+      "camera_url": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/2M/gJB_sFM_c02_d07_mJB3_ch04.mp4",
+      "camera_sha256": "36481d003e1c85138f47be5953a52042a9446efbf366320f800087014608b9ee",
+      "wav_sha256": "d1eb68a33c519d928d88cb46508a26766d89b9b3a73b7255df4c32049122463c",
+      "matches": [
+        {
+          "start_s": 0.25,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9999971612592141,
+          "zero_offset_correlation": 0.9999971612592141
+        },
+        {
+          "start_s": 8.720833333333333,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9999996964402748,
+          "zero_offset_correlation": 0.9999996964402748
+        },
+        {
+          "start_s": 17.441666666666666,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9999997368152456,
+          "zero_offset_correlation": 0.9999997368152456
+        },
+        {
+          "start_s": 32.88333333333333,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.999999808706472,
+          "zero_offset_correlation": 0.999999808706472
+        }
+      ],
+      "video_seconds": 34.88485,
+      "passes_audio_origin": true,
+      "duration_difference_seconds": 0.0015166666666672768,
+      "passes_short_window_check": true,
+      "full_track": {
+        "overlap_seconds": 34.901375,
+        "peak_lag_samples_at_8khz": 0,
+        "peak_correlation": 0.9999986136223887,
+        "zero_offset_correlation": 0.9999986136223887
+      }
+    },
+    {
+      "source": "Danceba",
+      "path": "data/bc_exploration/danceba/gLO_sFM_cAll_d13_mLO0_ch01.json",
+      "archive_member": "data/aistpp_train_wav/gLO_sFM_cAll_d13_mLO0_ch01.json",
+      "record": "gLO_sFM_cAll_d13_mLO0_ch01",
+      "sha256": "4a69217f2689a930136d4570fa1324d9e4044397d4928843ed3293937c04598c",
+      "motion_shape": [
+        2878,
+        72
+      ],
+      "native_features_shape": [
+        2878,
+        438
+      ],
+      "complete_next_token_targets": 358,
+      "seconds": 47.96666666666667,
+      "song": "mLO0",
+      "video_frames": 2875,
+      "camera_url": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/2M/gLO_sFM_c02_d13_mLO0_ch01.mp4",
+      "camera_sha256": "9f58ade79c5ec914ba11dc9fd22281a974d1f8d3f09b8abbbbc499ebd6449954",
+      "wav_sha256": "6bd0add6619d94e7fc3ed0287d7a75844d64be1eca0b2cae165381e4068002ff",
+      "matches": [
+        {
+          "start_s": 0.25,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997405532763897,
+          "zero_offset_correlation": 0.9997405532763897
+        },
+        {
+          "start_s": 11.99114575,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9996957888549608,
+          "zero_offset_correlation": 0.9996957888549608
+        },
+        {
+          "start_s": 23.9822915,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997104115073027,
+          "zero_offset_correlation": 0.9997104115073027
+        },
+        {
+          "start_s": 45.964583,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997874688892181,
+          "zero_offset_correlation": 0.9997874688892181
+        }
+      ],
+      "video_seconds": 47.964583,
+      "passes_audio_origin": true,
+      "duration_difference_seconds": -0.0020836666666710357,
+      "passes_short_window_check": true,
+      "full_track": {
+        "overlap_seconds": 47.957375,
+        "peak_lag_samples_at_8khz": 0,
+        "peak_correlation": 0.9997282207701843,
+        "zero_offset_correlation": 0.9997282207701843
+      }
+    },
+    {
+      "source": "Danceba",
+      "path": "data/bc_exploration/danceba/gLO_sFM_cAll_d13_mLO3_ch04.json",
+      "archive_member": "data/aistpp_train_wav/gLO_sFM_cAll_d13_mLO3_ch04.json",
+      "record": "gLO_sFM_cAll_d13_mLO3_ch04",
+      "sha256": "ccbd52eba77bd92bc4160a231dab37cd84add561de2b373e1e7b10d90cee873a",
+      "motion_shape": [
+        2093,
+        72
+      ],
+      "native_features_shape": [
+        2093,
+        438
+      ],
+      "complete_next_token_targets": 260,
+      "seconds": 34.88333333333333,
+      "song": "mLO3",
+      "video_frames": 2091,
+      "camera_url": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/2M/gLO_sFM_c02_d13_mLO3_ch04.mp4",
+      "camera_sha256": "674c63deeaf57a9d953f57fd30f38ce82a936b70eacb85ba504ee5c525b89315",
+      "wav_sha256": "b43ed83719692d0ff413133a26ff3df0d8401de562abcf516ad06bf1a8661c01",
+      "matches": [
+        {
+          "start_s": 0.25,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9996991056224286,
+          "zero_offset_correlation": 0.9996991056224286
+        },
+        {
+          "start_s": 8.720833333333333,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997130433835302,
+          "zero_offset_correlation": 0.9997130433835302
+        },
+        {
+          "start_s": 17.441666666666666,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.999698107084173,
+          "zero_offset_correlation": 0.999698107084173
+        },
+        {
+          "start_s": 32.88333333333333,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9996998322364986,
+          "zero_offset_correlation": 0.9996998322364986
+        }
+      ],
+      "video_seconds": 34.88485,
+      "passes_audio_origin": true,
+      "duration_difference_seconds": 0.0015166666666672768,
+      "passes_short_window_check": true,
+      "full_track": {
+        "overlap_seconds": 34.901375,
+        "peak_lag_samples_at_8khz": 0,
+        "peak_correlation": 0.9993315977508936,
+        "zero_offset_correlation": 0.9993315977508936
+      }
+    },
+    {
+      "source": "Danceba",
+      "path": "data/bc_exploration/danceba/gPO_sFM_cAll_d10_mPO0_ch01.json",
+      "archive_member": "data/aistpp_train_wav/gPO_sFM_cAll_d10_mPO0_ch01.json",
+      "record": "gPO_sFM_cAll_d10_mPO0_ch01",
+      "sha256": "36c2364f410ef76e81d5bbccc3c51f9a840e0787748ae2abad96dca84b17df79",
+      "motion_shape": [
+        2878,
+        72
+      ],
+      "native_features_shape": [
+        2878,
+        438
+      ],
+      "complete_next_token_targets": 358,
+      "seconds": 47.96666666666667,
+      "song": "mPO0",
+      "video_frames": 2875,
+      "camera_url": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/2M/gPO_sFM_c02_d10_mPO0_ch01.mp4",
+      "camera_sha256": "4c8a26d42d867088c581c8f60e94b363ad5596b7143423a4eb4d526116281843",
+      "wav_sha256": "8e7351741d47cc6bef9e2e6617263ea1b2b23b553e0690be9750f34d9eb61a8c",
+      "matches": [
+        {
+          "start_s": 0.25,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997562645967989,
+          "zero_offset_correlation": 0.9997562645967989
+        },
+        {
+          "start_s": 11.99115775,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997509864676692,
+          "zero_offset_correlation": 0.9997509864676692
+        },
+        {
+          "start_s": 23.9823155,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997721899410045,
+          "zero_offset_correlation": 0.9997721899410045
+        },
+        {
+          "start_s": 45.964631,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9999765051807931,
+          "zero_offset_correlation": 0.9999765051807931
+        }
+      ],
+      "video_seconds": 47.964631,
+      "passes_audio_origin": true,
+      "duration_difference_seconds": -0.002035666666671432,
+      "passes_short_window_check": true,
+      "full_track": {
+        "overlap_seconds": 47.957375,
+        "peak_lag_samples_at_8khz": 0,
+        "peak_correlation": 0.9997167589396576,
+        "zero_offset_correlation": 0.9997167589396576
+      }
+    },
+    {
+      "source": "Danceba",
+      "path": "data/bc_exploration/danceba/gPO_sFM_cAll_d10_mPO4_ch05.json",
+      "archive_member": "data/aistpp_train_wav/gPO_sFM_cAll_d10_mPO4_ch05.json",
+      "record": "gPO_sFM_cAll_d10_mPO4_ch05",
+      "sha256": "b17516d4bd6853ff120254a3d706549988623190ede7fe8158cf9d0fdf88c20d",
+      "motion_shape": [
+        1919,
+        72
+      ],
+      "native_features_shape": [
+        1919,
+        438
+      ],
+      "complete_next_token_targets": 238,
+      "seconds": 31.983333333333334,
+      "song": "mPO4",
+      "video_frames": 1917,
+      "camera_url": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/2M/gPO_sFM_c02_d10_mPO4_ch05.mp4",
+      "camera_sha256": "9e61bc8cd0e35f26e2a147d94a0799a96c3da14bcdc17ed60d28681f3e1bd415",
+      "wav_sha256": "2c6d617060eb5eac3a5663e6c1fb593748fd544f248e649e4f6deaf44aaaa07f",
+      "matches": [
+        {
+          "start_s": 0.25,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9995729829493362,
+          "zero_offset_correlation": 0.9995729829493362
+        },
+        {
+          "start_s": 7.9954955,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997315099620968,
+          "zero_offset_correlation": 0.9997315099620968
+        },
+        {
+          "start_s": 15.990991,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9996857066993425,
+          "zero_offset_correlation": 0.9996857066993425
+        },
+        {
+          "start_s": 29.981982,
+          "offset_samples_at_8khz": 0,
+          "correlation": 0.9997166903959055,
+          "zero_offset_correlation": 0.9997166903959055
+        }
+      ],
+      "video_seconds": 31.981982,
+      "passes_audio_origin": true,
+      "duration_difference_seconds": -0.0013513333333357025,
+      "passes_short_window_check": true,
+      "full_track": {
+        "overlap_seconds": 31.97875,
+        "peak_lag_samples_at_8khz": 0,
+        "peak_correlation": 0.9996469820582538,
+        "zero_offset_correlation": 0.9996469820582538
+      }
+    }
+  ]
+}

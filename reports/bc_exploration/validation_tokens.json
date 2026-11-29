@@ -1,0 +1,38 @@
+{
+  "songs": 4,
+  "records": [
+    {
+      "song": "mHO1",
+      "record": "gHO_sFM_cAll_d19_mHO1_ch02",
+      "targets": 249,
+      "frames": 2002,
+      "artifact": "data/bc_exploration/validation/gHO_sFM_cAll_d19_mHO1_ch02.npz",
+      "sha256": "0dd318d462859672e2f9f89f5d2ca3a56d55439eac990b6c0bf1c4161005e43c"
+    },
+    {
+      "song": "mJB2",
+      "record": "gJB_sFM_cAll_d07_mJB2_ch03",
+      "targets": 286,
+      "frames": 2302,
+      "artifact": "data/bc_exploration/validation/gJB_sFM_cAll_d07_mJB2_ch03.npz",
+      "sha256": "aa03fe1e1dbc2e89e07f59ecf13d32d996b4300fb4c779207c62bf05d769e01a"
+    },
+    {
+      "song": "mLO5",
+      "record": "gLO_sFM_cAll_d13_mLO5_ch06",
+      "targets": 220,
+      "frames": 1771,
+      "artifact": "data/bc_exploration/validation/gLO_sFM_cAll_d13_mLO5_ch06.npz",
+      "sha256": "839fbf7c1c66f72978b0fcd597946cf5a1585f8caac1c9ab4ecbd37fb01e5d1e"
+    },
+    {
+      "song": "mPO3",
+      "record": "gPO_sFM_cAll_d10_mPO3_ch07",
+      "targets": 260,
+      "frames": 2093,
+      "artifact": "data/bc_exploration/validation/gPO_sFM_cAll_d10_mPO3_ch07.npz",
+      "sha256": "d2532659d35315d9ce3c08aba80509f72cff9d07056437dba1dc33631f1956ea"
+    }
+  ],
+  "total_demonstrated_targets": 1015
+}

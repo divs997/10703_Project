@@ -1,0 +1,18 @@
+{
+  "rounds": 25,
+  "seeds": [42, 43],
+  "arms": ["bc", "rl", "rl_plus_bc"],
+  "critic_seed": 42,
+  "batch": 16,
+  "demo_pairs": 256,
+  "bc_weight": 0.01,
+  "learning_rate": 0.00001,
+  "adam_betas": [0.5, 0.999],
+  "starts": [[436, 289], [179, 387]],
+  "scored_frames": [8, 1208],
+  "temperature": 1.0,
+  "draws": 3,
+  "evaluation_seed": 10703,
+  "review_songs": ["mHO2", "mJB0"],
+  "split_sha256": "e8fdac75a389c85a45dc202cb01b6208ab38cdd79c39e4afff1dd1ed86a9c074"
+}

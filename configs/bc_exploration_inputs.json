@@ -1,0 +1,26 @@
+{
+  "001_slice_0.npz": {
+    "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/smplh_52/001_slice_0.npz",
+    "sha256": "9fee8d87f61b3a78f4418a5b544e083f458e62132f96eea051b39c4a9a70c72f"
+  },
+  "001_slice_0.wav": {
+    "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/finedance/audio_slices/001_slice_0.wav",
+    "sha256": "573b896b27f7f0e920c8edc2e680e0b1bc637d24cbd95bac080cebf02cd8e7b3"
+  },
+  "train_dance.json": {
+    "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/annotations/subsets/finedance/train_dance.json",
+    "sha256": "f2b5803a617e41744e59145c503392888bcf26def86f2bd39b44e923569b6f4b"
+  },
+  "test_dance.json": {
+    "url": "https://huggingface.co/datasets/ZeyuLing/MotionHub/resolve/c3f6c8eb8a4ba9e5ca521cdc0af9264756b66726/annotations/subsets/finedance/test_dance.json",
+    "sha256": "2a8accbeb8c85e62f5bd7dce8aac939f7c42a71f95c80b82aaed0cb3748599d1"
+  },
+  "edge_vis.py": {
+    "url": "https://raw.githubusercontent.com/Stanford-TML/EDGE/main/vis.py",
+    "sha256": "87f4bbe16ab29dba27e1feea067187949a181ad83888402b9dd8f9b578b4a3db"
+  },
+  "gHO_sBM_c02_d20_mHO5_ch01.mp4": {
+    "url": "https://aistdancedb.ongaaccel.jp/v1.0.0/video/10M/gHO_sBM_c02_d20_mHO5_ch01.mp4",
+    "sha256": "6e737641a03e7c9d7174430b6b53a7a3e62a53ff4ac9ff6373508341a6436551"
+  }
+}

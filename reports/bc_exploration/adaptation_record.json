@@ -1,0 +1,15 @@
+{
+  "record": "gHO_sFM_cAll_d19_mHO0_ch01",
+  "archive_member": "data/aistpp_train_wav/gHO_sFM_cAll_d19_mHO0_ch01.json",
+  "sha256": "64c95d507e6bc6a8dc0d70b888bcc1d514492d8f86c619be15026c16a28494b0",
+  "motion_shape": [
+    2093,
+    72
+  ],
+  "native_features_shape": [
+    2093,
+    438
+  ],
+  "complete_next_token_targets": 260,
+  "seconds": 34.88333333333333
+}

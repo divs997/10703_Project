@@ -1,0 +1,39 @@
+{
+  "librosa": "0.11.0",
+  "native_frames": 1920,
+  "modern_frames": 1921,
+  "channels": {
+    "mfcc": {
+      "mae": 3.5816826835772795,
+      "max_abs": 30.5421142578125
+    },
+    "delta": {
+      "mae": 0.4816419573268407,
+      "max_abs": 17.263290405273438
+    },
+    "chroma": {
+      "mae": 0.005020305456370503,
+      "max_abs": 0.4618726968765259
+    },
+    "onset": {
+      "mae": 0.19203739123768174,
+      "max_abs": 4.596822738647461
+    },
+    "beat": {
+      "mae": 0.0005208333333333333,
+      "max_abs": 1.0
+    },
+    "tempogram_lag0": {
+      "mae": 0.0,
+      "max_abs": 0.0
+    }
+  },
+  "native_beats": 49,
+  "modern_beats": 50,
+  "exact_shared_beat_frames": 49,
+  "external_shape": [
+    720,
+    55
+  ],
+  "external_beats": 20
+}

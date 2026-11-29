@@ -1,0 +1,70 @@
+{
+  "songs": 8,
+  "records": [
+    {
+      "song": "mHO2",
+      "record": "gHO_sFM_cAll_d19_mHO2_ch03",
+      "targets": 238,
+      "frames": 1919,
+      "artifact": "data/bc_exploration/reserved_test/gHO_sFM_cAll_d19_mHO2_ch03.npz",
+      "sha256": "47d350224e2a3dbf2d543dfcf7f5012b409cce0c18f2cf526b9d498bd138aece"
+    },
+    {
+      "song": "mHO4",
+      "record": "gHO_sFM_cAll_d19_mHO4_ch05",
+      "targets": 220,
+      "frames": 1771,
+      "artifact": "data/bc_exploration/reserved_test/gHO_sFM_cAll_d19_mHO4_ch05.npz",
+      "sha256": "8078f234a7a56c6034adbcb5d7c74d8670e28488f364b41cc791e8b0e41119e1"
+    },
+    {
+      "song": "mJB0",
+      "record": "gJB_sFM_cAll_d07_mJB0_ch01",
+      "targets": 358,
+      "frames": 2878,
+      "artifact": "data/bc_exploration/reserved_test/gJB_sFM_cAll_d07_mJB0_ch01.npz",
+      "sha256": "11d6223312ee625beb2a915619aa48874452e39fa2ec31e2f4ad024405ffab6e"
+    },
+    {
+      "song": "mJB3",
+      "record": "gJB_sFM_cAll_d07_mJB3_ch04",
+      "targets": 260,
+      "frames": 2093,
+      "artifact": "data/bc_exploration/reserved_test/gJB_sFM_cAll_d07_mJB3_ch04.npz",
+      "sha256": "cb80e3ecb639eecd9d0a355f3cd803c0201a9eb568a5319e5084b81980d6770e"
+    },
+    {
+      "song": "mLO0",
+      "record": "gLO_sFM_cAll_d13_mLO0_ch01",
+      "targets": 358,
+      "frames": 2878,
+      "artifact": "data/bc_exploration/reserved_test/gLO_sFM_cAll_d13_mLO0_ch01.npz",
+      "sha256": "75de1e8bd8f9650c199285ca4f36b31f972c20b6eb714eb20ae06bb1b8fb5aa0"
+    },
+    {
+      "song": "mLO3",
+      "record": "gLO_sFM_cAll_d13_mLO3_ch04",
+      "targets": 260,
+      "frames": 2093,
+      "artifact": "data/bc_exploration/reserved_test/gLO_sFM_cAll_d13_mLO3_ch04.npz",
+      "sha256": "43bc74d14671e4cdefcc25c07237d895e59987db7319b86a9f8973bca605a0de"
+    },
+    {
+      "song": "mPO0",
+      "record": "gPO_sFM_cAll_d10_mPO0_ch01",
+      "targets": 358,
+      "frames": 2878,
+      "artifact": "data/bc_exploration/reserved_test/gPO_sFM_cAll_d10_mPO0_ch01.npz",
+      "sha256": "488a3026c86b74ce6f4276b6e9f8cea0c9f348f0e4ac329725822a1d67289634"
+    },
+    {
+      "song": "mPO4",
+      "record": "gPO_sFM_cAll_d10_mPO4_ch05",
+      "targets": 238,
+      "frames": 1919,
+      "artifact": "data/bc_exploration/reserved_test/gPO_sFM_cAll_d10_mPO4_ch05.npz",
+      "sha256": "8dbf2a16a6f337c332e0dc9b51a7bb1378e6f9c7bc28a4a02ec813cd0f234bb9"
+    }
+  ],
+  "total_demonstrated_targets": 2290
+}

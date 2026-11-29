@@ -1,0 +1,98 @@
+{
+  "input_sha256": {
+    "001_slice_0.npz": "9fee8d87f61b3a78f4418a5b544e083f458e62132f96eea051b39c4a9a70c72f",
+    "001_slice_0.wav": "573b896b27f7f0e920c8edc2e680e0b1bc637d24cbd95bac080cebf02cd8e7b3",
+    "edge_vis.py": "87f4bbe16ab29dba27e1feea067187949a181ad83888402b9dd8f9b578b4a3db",
+    "gHO_sBM_c02_d20_mHO5_ch01.mp4": "6e737641a03e7c9d7174430b6b53a7a3e62a53ff4ac9ff6373508341a6436551"
+  },
+  "camera_matches": [
+    {
+      "start_s": 0.25,
+      "offset_samples_at_8khz": 0,
+      "correlation": 0.9996936489929471
+    },
+    {
+      "start_s": 1.5,
+      "offset_samples_at_8khz": 0,
+      "correlation": 0.9996826585751066
+    },
+    {
+      "start_s": 3.0,
+      "offset_samples_at_8khz": 0,
+      "correlation": 0.9997144747612784
+    },
+    {
+      "start_s": 5.0,
+      "offset_samples_at_8khz": 0,
+      "correlation": 0.9997510677016505
+    }
+  ],
+  "mHO5": {
+    "frames": 426,
+    "seconds": 7.1,
+    "complete_tokens": 53,
+    "bc": {
+      "target_pairs": 52,
+      "mean_nll_upper_lower": [
+        19.602527618408203,
+        19.252727508544922
+      ],
+      "top1_upper_lower": [
+        0.038461538461538464,
+        0.038461538461538464
+      ],
+      "first_prefix": [
+        436,
+        289
+      ],
+      "first_target": [
+        195,
+        62
+      ],
+      "last_target": [
+        354,
+        375
+      ]
+    },
+    "root_mean_m": 0.2839297354221344,
+    "root_final_m": 0.4263230264186859,
+    "global_mpjpe_m": 0.2934582829475403,
+    "pelvis_relative_mpjpe_m": 0.05660034716129303,
+    "relative_wrists_m": 0.09989117830991745,
+    "relative_ankles_m": 0.07376398891210556
+  },
+  "FineDance_001": {
+    "frames": 719,
+    "seconds": 11.983333333333333,
+    "complete_tokens": 89,
+    "bc": {
+      "target_pairs": 88,
+      "mean_nll_upper_lower": [
+        17.89137077331543,
+        16.97050666809082
+      ],
+      "top1_upper_lower": [
+        0.045454545454545456,
+        0.09090909090909091
+      ],
+      "first_prefix": [
+        124,
+        5
+      ],
+      "first_target": [
+        420,
+        5
+      ],
+      "last_target": [
+        47,
+        375
+      ]
+    },
+    "root_mean_m": 0.1652926355600357,
+    "root_final_m": 0.3266279697418213,
+    "global_mpjpe_m": 0.18361876904964447,
+    "pelvis_relative_mpjpe_m": 0.060047514736652374,
+    "relative_wrists_m": 0.11974146962165833,
+    "relative_ankles_m": 0.05205952003598213
+  }
+}
