@@ -1,0 +1,127 @@
+{
+  "study": "music_rl_confirm",
+  "allow_test": false,
+  "rounds": 40,
+  "seeds": [
+    43
+  ],
+  "critic_seed": 42,
+  "batch": 16,
+  "starts": [
+    [
+      436,
+      289
+    ],
+    [
+      179,
+      387
+    ]
+  ],
+  "scored_frames": [
+    8,
+    1208
+  ],
+  "temperature": 1.0,
+  "musicality": {
+    "accent_audio": "onset_flux",
+    "accent_kin": "speed",
+    "accent_sigma": 0.05,
+    "accent_lag": 0,
+    "accent_sign": -1.0,
+    "plv_kin": "speed_abs",
+    "w_beat": 1.0,
+    "w_accent": 1.0,
+    "w_plv": 0.5,
+    "beat_scale": 0.07,
+    "accent_scale": 0.068,
+    "plv_scale": 0.046,
+    "calibration": "within-(song,start) std of Frozen diag CRN rollouts on reserved_test (runs/musicality_rl/phase1/audit.json); weights pre-registered before any training"
+  },
+  "eval": {
+    "noise_base": "diag-v1",
+    "draws_per_start": 8,
+    "batch": 32,
+    "conditions": [
+      "matched",
+      "swap"
+    ],
+    "derangements": {
+      "validation": {
+        "mHO1": "mJB2",
+        "mJB2": "mLO5",
+        "mLO5": "mPO3",
+        "mPO3": "mHO1"
+      },
+      "val_ext": {
+        "mBR2": "mJS2",
+        "mJS2": "mKR1",
+        "mKR1": "mLH2",
+        "mLH2": "mMH0",
+        "mMH0": "mWA4",
+        "mWA4": "mJB4",
+        "mJB4": "mPO2",
+        "mPO2": "mBR2"
+      },
+      "reserved_test": {
+        "mHO2": "mJB3",
+        "mHO4": "mJB0",
+        "mJB0": "mHO4",
+        "mJB3": "mPO4",
+        "mLO0": "mPO0",
+        "mLO3": "mHO2",
+        "mPO0": "mLO3",
+        "mPO4": "mLO0"
+      },
+      "finedance_test": {
+        "fd_012": "fd_036",
+        "fd_036": "fd_037",
+        "fd_037": "fd_063",
+        "fd_063": "fd_065",
+        "fd_065": "fd_092",
+        "fd_092": "fd_098",
+        "fd_098": "fd_130",
+        "fd_130": "fd_132",
+        "fd_132": "fd_137",
+        "fd_137": "fd_143",
+        "fd_143": "fd_179",
+        "fd_179": "fd_012"
+      }
+    }
+  },
+  "arms": {
+    "head_beat_dpo": {
+      "adapt": "head",
+      "score": "beat",
+      "grouped_draws": 4,
+      "dpo_beta": 5.0,
+      "winner_nll_weight": 0.15,
+      "actor_lr": 2.5e-05,
+      "kl_beta": 0.3,
+      "max_grad_norm": 1.0,
+      "rounds": 30
+    },
+    "mt_mus_demo": {
+      "score": "musicality",
+      "grouped_draws": 4,
+      "dpo_beta": 5.0,
+      "winner_nll_weight": 0.15,
+      "actor_lr": 2.5e-05,
+      "kl_beta": 0.3,
+      "max_grad_norm": 1.0,
+      "pair_kwargs": {
+        "min_score_margin": 0.75,
+        "max_beat_drop": 0.015,
+        "min_speed_ratio": 0.9
+      },
+      "adapt": "music_trans",
+      "rep_lr": 1e-05,
+      "update_chunk": 4,
+      "demo_weight": 0.5,
+      "demo_pairs": 256,
+      "min_demo_accent": 0.0919,
+      "rounds": 40
+    }
+  },
+  "selection_rule": "Pre-registered before screen2 training: rank seed-42 arms (screen1+screen2) by val12 paired delta accent vs Frozen; eligible only if val12 delta F1@100 >= -0.01, delta rms_jerk <= +15, delta stationary <= +0.01, pose_l2 >= 90% Frozen. Top 2 eligible arms go to seed 43; test panels untouched until the final config is locked.",
+  "selection_note": "Top-2 by the pre-registered screen2 rule (val12 delta accent, seed 42): mt_mus_demo (+0.0053), head_beat_dpo (+0.0034). Confirmed at seed 43 on validation only."
+}

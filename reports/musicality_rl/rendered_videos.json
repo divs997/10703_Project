@@ -1,0 +1,66 @@
+[
+  {
+    "song": "mHO2",
+    "panel": "reserved_test",
+    "video": "reports/musicality_rl/mHO2_musicality_comparison.mp4",
+    "labels": [
+      "Frozen  acc=-0.02 F1=0.49",
+      "Track B dpo_gated  acc=-0.01 F1=0.41",
+      "head beat DPO  acc=-0.06 F1=0.46",
+      "music_trans + musicality DPO + demos  acc=+0.22 F1=0.42"
+    ],
+    "crn_slot": {
+      "start": 0,
+      "draw": 0
+    },
+    "audio_sha256": "036eea7ab134f5ba3eb0fb23c02c0ebe40c47760c5f76f375084cf34042c0fa1"
+  },
+  {
+    "song": "mJB0",
+    "panel": "reserved_test",
+    "video": "reports/musicality_rl/mJB0_musicality_comparison.mp4",
+    "labels": [
+      "Frozen  acc=-0.09 F1=0.46",
+      "Track B dpo_gated  acc=-0.15 F1=0.40",
+      "head beat DPO  acc=-0.07 F1=0.43",
+      "music_trans + musicality DPO + demos  acc=-0.11 F1=0.39"
+    ],
+    "crn_slot": {
+      "start": 0,
+      "draw": 0
+    },
+    "audio_sha256": "9b78122c3c8cb169bdff8b0e5af341f86617150f967d05462ddbe7c62b3008be"
+  },
+  {
+    "song": "mJB3",
+    "panel": "reserved_test",
+    "video": "reports/musicality_rl/mJB3_musicality_comparison.mp4",
+    "labels": [
+      "Frozen  acc=+0.01 F1=0.44",
+      "Track B dpo_gated  acc=-0.02 F1=0.40",
+      "head beat DPO  acc=-0.05 F1=0.44",
+      "music_trans + musicality DPO + demos  acc=-0.02 F1=0.37"
+    ],
+    "crn_slot": {
+      "start": 0,
+      "draw": 0
+    },
+    "audio_sha256": "d1eb68a33c519d928d88cb46508a26766d89b9b3a73b7255df4c32049122463c"
+  },
+  {
+    "song": "fd_012",
+    "panel": "finedance_test",
+    "video": "reports/musicality_rl/fd_012_musicality_comparison.mp4",
+    "labels": [
+      "Frozen  acc=-0.14 F1=0.38",
+      "Track B dpo_gated  acc=-0.19 F1=0.37",
+      "head beat DPO  acc=+0.05 F1=0.50",
+      "music_trans + musicality DPO + demos  acc=+0.10 F1=0.49"
+    ],
+    "crn_slot": {
+      "start": 0,
+      "draw": 0
+    },
+    "audio_sha256": "4b3e1be3a72e6c8e47f3cae5b8e0e36a149d89f0e7fc52ec56431cb0e139d5b8"
+  }
+]

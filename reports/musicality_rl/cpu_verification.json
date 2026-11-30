@@ -1,0 +1,57 @@
+{
+  "steps": 32,
+  "torch": "2.15.0",
+  "results": [
+    {
+      "mode": "head",
+      "pass1_max_abs": 0.0,
+      "grad_max_abs_diff": 7.152557373046875e-07,
+      "grad_max_abs": 3.606135606765747,
+      "grad_rel": 1.9834410440992331e-07,
+      "rep_grad_norm": 0.0,
+      "grad_norm": 31.2681941986084,
+      "frozen_no_grad": true,
+      "ref_head_unchanged": true,
+      "decoder_unchanged": true,
+      "critic_unchanged": true,
+      "ok": true
+    },
+    {
+      "mode": "music_trans",
+      "pass1_max_abs": 0.0,
+      "grad_max_abs_diff": 0.00025328248739242554,
+      "grad_max_abs": 4.093662738800049,
+      "grad_rel": 6.187185011402985e-05,
+      "rep_grad_norm": 3.55631947517395,
+      "grad_norm": 30.558700561523438,
+      "frozen_no_grad": true,
+      "ref_head_unchanged": true,
+      "decoder_unchanged": true,
+      "critic_unchanged": true,
+      "ref_mt_differs_from_trained": true,
+      "ok": true
+    },
+    {
+      "mode": "lora_base",
+      "lora_identity": {
+        "max_abs_lora_vs_base": 0.0,
+        "max_abs_split_vs_full": 0.0,
+        "ok": true
+      },
+      "pass1_max_abs": 0.0,
+      "grad_max_abs_diff": 8.246302604675293e-05,
+      "grad_max_abs": 5.261192321777344,
+      "grad_rel": 1.5673828479034796e-05,
+      "rep_grad_norm": 0.7592365741729736,
+      "grad_norm": 31.26352310180664,
+      "frozen_no_grad": true,
+      "base_linear_no_grad": true,
+      "lower_blocks_no_grad": true,
+      "ref_head_unchanged": true,
+      "decoder_unchanged": true,
+      "critic_unchanged": true,
+      "ok": true
+    }
+  ],
+  "all_ok": true
+}
