@@ -1,0 +1,7 @@
+x,y,n,spearman_rho,p
+kl_rev_seq_nats,d_f1_aist,12,-0.202797,0.527302
+kl_rev_seq_nats,d_f1_fd,10,-0.030303,0.933773
+human_dnll_test,d_f1_aist,12,0.538462,0.0708943
+human_dnll_test,d_f1_fd,10,-0.757576,0.0111434
+delta_entropy,d_f1_aist,12,-0.48951,0.106252
+delta_entropy,d_f1_fd,10,0.672727,0.0330412

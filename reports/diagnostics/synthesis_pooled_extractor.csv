@@ -1,0 +1,2 @@
+contrast,metric,delta,ci_lo,ci_hi,p_signflip,n_units,n_positive,frozen_native_to_librosa
+pooled fine-tuned: advantage(librosa) - advantage(native),f1_100ms,0.0137238,-0.00594591,0.0349873,0.289062,8,5,-0.00639537
