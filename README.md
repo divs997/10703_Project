@@ -2,8 +2,12 @@
 
 Bailando++ policy/reward exploration and RL replication for 10-703.
 
-- [Cross-track synthesis and next steps](reports/SYNTHESIS_AND_NEXT_STEPS.md): master comparison across `bc_pilot`, Track A (`study1`/`study2`), and Track B (`AIST++` + `FineDance-12`), compute ledger, and teammate handoff.
-- [Track B: Calibrated Temporal Actor-Critic, AWR, and Quality-Gated Online DPO](reports/track_b/REPORT.md): Pareto frontier on AIST++ (`dpo_gated`, `dpo_curated_demos`) and zero-shot FineDance-12 transfer (`awr_expanded`).
+- [Project synthesis and final report roadmap](reports/SYNTHESIS_AND_NEXT_STEPS.md): authoritative 16-draw CRN comparison across all 10 phases (`$49.26/$50`), systematic hypothesis elimination, and final write-up roadmap.
+- [Test-Time Verifier-Guided Search (Best-of-N & Causal SMC)](reports/test_time_search/REPORT.md): zero-training Causal SMC-8 raises F1@100 from `0.417 -> 0.632` (AIST++, 8/8) and `0.408 -> 0.649` (FineDance-12, 12/12), preserving diversity, faster than real time.
+- [Causal & Mechanistic Diagnostics (16-draw CRN)](reports/diagnostics/REPORT.md): human/VQ ceiling, phase nulls, causal music interventions, FineDance feature-shift decomposition, diversity paradox resolution, and KL anatomy.
+- [Expert Iteration (`SMC-8` Distillation & Representation Ablation)](reports/expert_iteration/REPORT.md): `gpt_head` vs. unfrozen `music_trans` + `gpt_base` LoRA distillation proving seen-song causal phase-locking (`+0.050/+0.051`) vs. null unseen transfer.
+- [Musicality RL (Accent Coupling & Unfrozen `music_trans`)](reports/musicality_rl/REPORT.md): validated short-timescale onset-accent coupling (`d=1.25` held-out humans) and Holm-corrected FineDance OOD gain (`+0.022`, `p=0.005`) with demo-only attribution.
+- [Track B: Calibrated Temporal Actor-Critic, AWR, and Quality-Gated Online DPO](reports/track_b/REPORT.md): 198-frame causal reward proof and initial 3-draw locked study.
 - [Track A: Critic-Free RLOO/PPO Studies (`study1` & `study2`)](reports/track_a/REPORT.md) and [Study2 detailed report](reports/track_a/study2/REPORT.md).
 - [Four-way behavior-cloning pilot](reports/bc_pilot/REPORT.md) with fixed-endpoint timing, movement diversity, validation imitation loss, and synchronized clips.
 - [Behavior-cloning exploration](reports/bc_exploration/REPORT.md) with AIST++ and FineDance reconstruction clips, a G1 replay, and the proposed pilot split.
