@@ -1,0 +1,52 @@
+[
+ {
+  "objective": 0.5541170557511939,
+  "method": "smc8_look40_ess_H5_eta60",
+  "constraints_ok": true
+ },
+ {
+  "objective": 0.5443709505551761,
+  "method": "smc8_look80_ess_H10_eta60",
+  "constraints_ok": true
+ },
+ {
+  "objective": 0.5348838620458229,
+  "method": "smc8_look80_ess_H10_eta120",
+  "constraints_ok": true
+ },
+ {
+  "objective": 0.5196557075937824,
+  "method": "smc8_look80_ess_H10",
+  "constraints_ok": true
+ },
+ {
+  "objective": 0.5138727494573443,
+  "method": "smc8_look80_sys_H10",
+  "constraints_ok": true
+ },
+ {
+  "objective": 0.5013787035616114,
+  "method": "smc8_look120_ess_H10_eta60",
+  "constraints_ok": true
+ },
+ {
+  "objective": 0.49576614763152493,
+  "method": "smc8_look80_div_H10_eta60",
+  "constraints_ok": true
+ },
+ {
+  "objective": 0.4835386564233693,
+  "method": "smc8_causal_sys_H25",
+  "constraints_ok": true
+ },
+ {
+  "objective": 0.4765479257759508,
+  "method": "smc8_causal_ess_H10",
+  "constraints_ok": true
+ },
+ {
+  "objective": 0.4753600494286697,
+  "method": "smc8_look80_div_H10",
+  "constraints_ok": true
+ }
+]

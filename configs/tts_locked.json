@@ -1,0 +1,218 @@
+{
+  "critic_seed": 42,
+  "starts": [
+    [
+      436,
+      289
+    ],
+    [
+      179,
+      387
+    ]
+  ],
+  "scored_frames": [
+    8,
+    1208
+  ],
+  "temperature": 1.0,
+  "max_rows": 512,
+  "study": "tts_locked",
+  "allow_test": true,
+  "base_seed": 51703,
+  "locked_from": "reports/test_time_search/validation/selection.json (rule in configs/tts_val.json: selection_rule)",
+  "verifier": "select argmax 0.7*F1@100 + 0.3*BAS among candidates passing track_b passes_quality_gate (jerk/stationary/root/event-rate vs pool medians); held out: F1@50, F1@150, normalized_bin, alt end-effector detector, diversity",
+  "policies": {
+    "frozen": {},
+    "dpo_gated-42": {
+      "path": "runs/track_b/track_b_final_locked-20261128T235729Z/dpo_gated-42/actor.pt"
+    },
+    "dpo_gated-43": {
+      "path": "runs/track_b/track_b_final_locked-20261128T235729Z/dpo_gated-43/actor.pt"
+    },
+    "awr_expanded-42": {
+      "path": "runs/track_b/track_b_final_locked-20261128T235729Z/awr_expanded-42/actor.pt"
+    },
+    "awr_expanded-43": {
+      "path": "runs/track_b/track_b_final_locked-20261128T235729Z/awr_expanded-43/actor.pt"
+    }
+  },
+  "stages": {
+    "lock_frozen_a": {
+      "panels": [
+        "reserved_test",
+        "finedance_test"
+      ],
+      "runs": 3,
+      "review_songs": [
+        "mHO2",
+        "mJB0",
+        "mJB3",
+        "fd_012"
+      ],
+      "methods": [
+        {
+          "name": "bon16",
+          "kind": "bon",
+          "K": 16,
+          "bon_ns": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ]
+        },
+        {
+          "name": "smc4",
+          "kind": "smc",
+          "K": 4,
+          "H": 5,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 40,
+          "resample": "ess",
+          "ess_frac": 0.5
+        },
+        {
+          "name": "smc8",
+          "kind": "smc",
+          "K": 8,
+          "H": 5,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 40,
+          "resample": "ess",
+          "ess_frac": 0.5
+        }
+      ]
+    },
+    "lock_frozen_b": {
+      "panels": [
+        "reserved_test",
+        "finedance_test"
+      ],
+      "runs": 3,
+      "review_songs": [
+        "mHO2",
+        "mJB0",
+        "mJB3",
+        "fd_012"
+      ],
+      "methods": [
+        {
+          "name": "smc16",
+          "kind": "smc",
+          "K": 16,
+          "H": 5,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 40,
+          "resample": "ess",
+          "ess_frac": 0.5
+        },
+        {
+          "name": "smc8_div",
+          "kind": "smc",
+          "K": 8,
+          "H": 5,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 40,
+          "resample": "ess",
+          "ess_frac": 0.5,
+          "cap_frac": 0.25,
+          "rep_lambda": 1.0
+        },
+        {
+          "name": "smc8_causal_sys_H25",
+          "kind": "smc",
+          "K": 8,
+          "H": 25,
+          "eta": 30.0,
+          "potential": "causal",
+          "margin": 220,
+          "resample": "always",
+          "ess_frac": 0.5
+        }
+      ]
+    },
+    "lock_comp": {
+      "panels": [
+        "reserved_test",
+        "finedance_test"
+      ],
+      "runs": 3,
+      "review_songs": [
+        "mHO2",
+        "mJB0",
+        "mJB3",
+        "fd_012"
+      ],
+      "methods": [
+        {
+          "name": "bon8",
+          "kind": "bon",
+          "K": 8,
+          "bon_ns": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "name": "smc4",
+          "kind": "smc",
+          "K": 4,
+          "H": 5,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 40,
+          "resample": "ess",
+          "ess_frac": 0.5
+        },
+        {
+          "name": "smc8",
+          "kind": "smc",
+          "K": 8,
+          "H": 5,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 40,
+          "resample": "ess",
+          "ess_frac": 0.5
+        }
+      ]
+    },
+    "lock_comp_small": {
+      "panels": [
+        "reserved_test",
+        "finedance_test"
+      ],
+      "runs": 3,
+      "methods": [
+        {
+          "name": "bon4",
+          "kind": "bon",
+          "K": 4,
+          "bon_ns": [
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "name": "smc4",
+          "kind": "smc",
+          "K": 4,
+          "H": 5,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 40,
+          "resample": "ess",
+          "ess_frac": 0.5
+        }
+      ]
+    }
+  }
+}

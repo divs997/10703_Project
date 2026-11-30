@@ -1,0 +1,200 @@
+{
+  "critic_seed": 42,
+  "starts": [
+    [
+      436,
+      289
+    ],
+    [
+      179,
+      387
+    ]
+  ],
+  "scored_frames": [
+    8,
+    1208
+  ],
+  "temperature": 1.0,
+  "max_rows": 512,
+  "study": "tts_val",
+  "allow_test": false,
+  "base_seed": 41703,
+  "notes": "Validation-first tuning on Frozen only. Panels: AIST++ validation (4 songs) + bc_pilot adaptation songs (8, training-side, disjoint from val/test) for statistical power. No test panels.",
+  "policies": {
+    "frozen": {}
+  },
+  "stages": {
+    "va_bon": {
+      "panels": [
+        "validation",
+        "adaptation"
+      ],
+      "runs": 3,
+      "methods": [
+        {
+          "name": "bon16",
+          "kind": "bon",
+          "K": 16,
+          "bon_ns": [
+            1,
+            2,
+            4,
+            8,
+            16
+          ]
+        }
+      ]
+    },
+    "va_smc1": {
+      "panels": [
+        "validation",
+        "adaptation"
+      ],
+      "runs": 3,
+      "methods": [
+        {
+          "name": "smc8_causal_sys_H25",
+          "kind": "smc",
+          "K": 8,
+          "H": 25,
+          "eta": 30.0,
+          "potential": "causal",
+          "margin": 80,
+          "resample": "always",
+          "ess_frac": 0.5
+        },
+        {
+          "name": "smc8_causal_ess_H10",
+          "kind": "smc",
+          "K": 8,
+          "H": 10,
+          "eta": 30.0,
+          "potential": "causal",
+          "margin": 80,
+          "resample": "ess",
+          "ess_frac": 0.5
+        },
+        {
+          "name": "smc8_look80_sys_H10",
+          "kind": "smc",
+          "K": 8,
+          "H": 10,
+          "eta": 30.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "always",
+          "ess_frac": 0.5
+        }
+      ]
+    },
+    "va_smc2": {
+      "panels": [
+        "validation",
+        "adaptation"
+      ],
+      "runs": 3,
+      "methods": [
+        {
+          "name": "smc8_look80_ess_H10",
+          "kind": "smc",
+          "K": 8,
+          "H": 10,
+          "eta": 30.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "ess",
+          "ess_frac": 0.5
+        },
+        {
+          "name": "smc8_look80_ess_H10_eta60",
+          "kind": "smc",
+          "K": 8,
+          "H": 10,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "ess",
+          "ess_frac": 0.5
+        },
+        {
+          "name": "smc8_look80_div_H10",
+          "kind": "smc",
+          "K": 8,
+          "H": 10,
+          "eta": 30.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "ess",
+          "ess_frac": 0.5,
+          "cap_frac": 0.25,
+          "rep_lambda": 1.0
+        }
+      ]
+    },
+    "va_r2a": {
+      "panels": [
+        "validation",
+        "adaptation"
+      ],
+      "runs": 3,
+      "methods": [
+        {
+          "name": "smc8_look80_ess_H10_eta120",
+          "kind": "smc",
+          "K": 8,
+          "H": 10,
+          "eta": 120.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "ess",
+          "ess_frac": 0.5
+        },
+        {
+          "name": "smc8_look40_ess_H5_eta60",
+          "kind": "smc",
+          "K": 8,
+          "H": 5,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 40,
+          "resample": "ess",
+          "ess_frac": 0.5
+        }
+      ]
+    },
+    "va_r2b": {
+      "panels": [
+        "validation",
+        "adaptation"
+      ],
+      "runs": 3,
+      "methods": [
+        {
+          "name": "smc8_look120_ess_H10_eta60",
+          "kind": "smc",
+          "K": 8,
+          "H": 10,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 120,
+          "resample": "ess",
+          "ess_frac": 0.5
+        },
+        {
+          "name": "smc8_look80_div_H10_eta60",
+          "kind": "smc",
+          "K": 8,
+          "H": 10,
+          "eta": 60.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "ess",
+          "ess_frac": 0.5,
+          "cap_frac": 0.25,
+          "rep_lambda": 1.0
+        }
+      ]
+    }
+  },
+  "selection_rule": "Lock the SMC config maximizing mean(0.7*F1@100 + 0.3*BAS) over validation and adaptation panels, subject to rms_jerk <= 1.10 x N=1 and stationary_fraction <= 0.01 on both; the diversity-aware variant is carried to test as a secondary arm at the locked eta/H/margin."
+}

@@ -1,0 +1,299 @@
+panel,a,b,metric,mean,lo,hi,wins,n
+reserved_test,Frozen SMC-8,Frozen BoN-8,f1_100ms,0.11408,0.08500,0.14360,8,8
+reserved_test,Frozen SMC-8,Frozen BoN-8,f1_50ms,0.06499,0.02951,0.09829,6,8
+reserved_test,Frozen SMC-8,Frozen BoN-8,bas,0.07511,0.04217,0.10560,8,8
+reserved_test,Frozen SMC-8,Frozen BoN-8,alt_f1_100ms,0.07265,0.05912,0.08729,8,8
+reserved_test,Frozen SMC-8,Frozen BoN-8,speed_distance,0.85094,0.42513,1.29009,7,8
+reserved_test,Frozen SMC-8,Frozen BoN-8,pose_distance,-0.00886,-0.02280,0.00675,2,8
+reserved_test,Frozen SMC-8,Frozen BoN-8,rms_jerk,-9.54621,-35.82548,21.79079,2,8
+reserved_test,Frozen SMC-4,Frozen BoN-4,f1_100ms,0.05174,0.02296,0.08074,6,8
+reserved_test,Frozen SMC-4,Frozen BoN-4,f1_50ms,0.03318,0.00860,0.05651,6,8
+reserved_test,Frozen SMC-4,Frozen BoN-4,bas,0.03888,0.01238,0.06422,6,8
+reserved_test,Frozen SMC-4,Frozen BoN-4,alt_f1_100ms,0.02811,0.01420,0.04030,6,8
+reserved_test,Frozen SMC-4,Frozen BoN-4,speed_distance,0.27449,-0.10822,0.71961,5,8
+reserved_test,Frozen SMC-4,Frozen BoN-4,pose_distance,-0.00113,-0.02030,0.01703,5,8
+reserved_test,Frozen SMC-4,Frozen BoN-4,rms_jerk,-12.37152,-35.52149,14.40906,2,8
+reserved_test,Frozen SMC-16,Frozen BoN-16,f1_100ms,0.13822,0.10695,0.17491,8,8
+reserved_test,Frozen SMC-16,Frozen BoN-16,f1_50ms,0.08837,0.05803,0.12592,8,8
+reserved_test,Frozen SMC-16,Frozen BoN-16,bas,0.08823,0.06157,0.12093,8,8
+reserved_test,Frozen SMC-16,Frozen BoN-16,alt_f1_100ms,0.09119,0.05652,0.12336,8,8
+reserved_test,Frozen SMC-16,Frozen BoN-16,speed_distance,-0.19231,-0.64554,0.29243,2,8
+reserved_test,Frozen SMC-16,Frozen BoN-16,pose_distance,0.00750,-0.00808,0.02540,4,8
+reserved_test,Frozen SMC-16,Frozen BoN-16,rms_jerk,9.08891,-11.33246,32.06400,5,8
+reserved_test,Frozen SMC-8,Frozen SMC-8 strict-causal,f1_100ms,0.06533,0.04264,0.08526,8,8
+reserved_test,Frozen SMC-8,Frozen SMC-8 strict-causal,f1_50ms,0.05251,0.03640,0.06654,8,8
+reserved_test,Frozen SMC-8,Frozen SMC-8 strict-causal,bas,0.05044,0.03646,0.06486,8,8
+reserved_test,Frozen SMC-8,Frozen SMC-8 strict-causal,alt_f1_100ms,0.03924,0.02041,0.05888,7,8
+reserved_test,Frozen SMC-8,Frozen SMC-8 strict-causal,speed_distance,0.10826,-0.32654,0.55464,4,8
+reserved_test,Frozen SMC-8,Frozen SMC-8 strict-causal,pose_distance,-0.00324,-0.01737,0.01243,3,8
+reserved_test,Frozen SMC-8,Frozen SMC-8 strict-causal,rms_jerk,-16.03180,-37.29053,5.26124,2,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,f1_100ms,-0.04094,-0.07080,-0.00657,1,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,f1_50ms,-0.02279,-0.05700,0.01601,2,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,bas,-0.03269,-0.05698,-0.00653,2,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,alt_f1_100ms,-0.03532,-0.07012,0.00033,2,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,speed_distance,-0.55015,-1.03594,-0.04586,3,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,pose_distance,0.02821,0.00451,0.04745,7,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,rms_jerk,28.18575,11.80452,43.23791,7,8
+reserved_test,dpo_gated SMC-4,Frozen SMC-4,f1_100ms,0.02843,0.01355,0.04944,8,8
+reserved_test,dpo_gated SMC-4,Frozen SMC-4,f1_50ms,0.02754,0.01145,0.04093,7,8
+reserved_test,dpo_gated SMC-4,Frozen SMC-4,bas,0.02569,0.01419,0.03808,8,8
+reserved_test,dpo_gated SMC-4,Frozen SMC-4,alt_f1_100ms,0.01964,-0.00043,0.03996,6,8
+reserved_test,dpo_gated SMC-4,Frozen SMC-4,speed_distance,-0.07418,-0.26317,0.06746,3,8
+reserved_test,dpo_gated SMC-4,Frozen SMC-4,pose_distance,-0.00032,-0.01586,0.01477,4,8
+reserved_test,dpo_gated SMC-4,Frozen SMC-4,rms_jerk,4.85445,-12.42160,24.49679,4,8
+reserved_test,dpo_gated SMC-8,Frozen SMC-8,f1_100ms,-0.00418,-0.01781,0.01198,2,8
+reserved_test,dpo_gated SMC-8,Frozen SMC-8,f1_50ms,0.01051,-0.00574,0.02863,5,8
+reserved_test,dpo_gated SMC-8,Frozen SMC-8,bas,0.00263,-0.01374,0.01809,3,8
+reserved_test,dpo_gated SMC-8,Frozen SMC-8,alt_f1_100ms,-0.01446,-0.04035,0.01054,4,8
+reserved_test,dpo_gated SMC-8,Frozen SMC-8,speed_distance,-0.62450,-1.04757,-0.24021,1,8
+reserved_test,dpo_gated SMC-8,Frozen SMC-8,pose_distance,0.00163,-0.01353,0.01300,6,8
+reserved_test,dpo_gated SMC-8,Frozen SMC-8,rms_jerk,-4.01925,-29.04041,16.74576,5,8
+reserved_test,dpo_gated BoN-4,Frozen BoN-4,f1_100ms,-0.02154,-0.03781,-0.00306,2,8
+reserved_test,dpo_gated BoN-4,Frozen BoN-4,f1_50ms,-0.00239,-0.01440,0.00897,3,8
+reserved_test,dpo_gated BoN-4,Frozen BoN-4,bas,-0.00413,-0.02044,0.01234,4,8
+reserved_test,dpo_gated BoN-4,Frozen BoN-4,alt_f1_100ms,-0.00987,-0.02245,0.00320,3,8
+reserved_test,dpo_gated BoN-4,Frozen BoN-4,speed_distance,0.06875,-0.34896,0.57978,4,8
+reserved_test,dpo_gated BoN-4,Frozen BoN-4,pose_distance,0.01000,-0.01759,0.03414,6,8
+reserved_test,dpo_gated BoN-4,Frozen BoN-4,rms_jerk,-10.70406,-36.50813,18.52973,2,8
+reserved_test,dpo_gated N=1,Frozen N=1,f1_100ms,-0.01174,-0.02778,0.00341,2,8
+reserved_test,dpo_gated N=1,Frozen N=1,f1_50ms,0.00208,-0.01588,0.01780,5,8
+reserved_test,dpo_gated N=1,Frozen N=1,bas,0.00181,-0.02307,0.02021,5,8
+reserved_test,dpo_gated N=1,Frozen N=1,alt_f1_100ms,0.00140,-0.02004,0.02407,3,8
+reserved_test,dpo_gated N=1,Frozen N=1,speed_distance,0.13606,-0.20691,0.55836,4,8
+reserved_test,dpo_gated N=1,Frozen N=1,pose_distance,-0.00362,-0.01764,0.01016,4,8
+reserved_test,dpo_gated N=1,Frozen N=1,rms_jerk,-12.47625,-39.31636,18.47422,2,8
+reserved_test,awr_expanded N=1,Frozen N=1,f1_100ms,-0.01268,-0.04566,0.03139,2,8
+reserved_test,awr_expanded N=1,Frozen N=1,f1_50ms,0.00228,-0.03818,0.04841,4,8
+reserved_test,awr_expanded N=1,Frozen N=1,bas,-0.00009,-0.03662,0.03802,4,8
+reserved_test,awr_expanded N=1,Frozen N=1,alt_f1_100ms,-0.00214,-0.03021,0.02616,4,8
+reserved_test,awr_expanded N=1,Frozen N=1,speed_distance,0.13537,-0.16183,0.40042,5,8
+reserved_test,awr_expanded N=1,Frozen N=1,pose_distance,-0.01936,-0.03712,-0.00081,2,8
+reserved_test,awr_expanded N=1,Frozen N=1,rms_jerk,-22.57803,-49.95304,6.81201,3,8
+reserved_test,awr_expanded SMC-4,Frozen SMC-4,f1_100ms,0.02318,0.00179,0.04870,6,8
+reserved_test,awr_expanded SMC-4,Frozen SMC-4,f1_50ms,0.01936,-0.00612,0.04103,6,8
+reserved_test,awr_expanded SMC-4,Frozen SMC-4,bas,0.01845,-0.00372,0.04131,6,8
+reserved_test,awr_expanded SMC-4,Frozen SMC-4,alt_f1_100ms,0.01665,0.00030,0.03301,6,8
+reserved_test,awr_expanded SMC-4,Frozen SMC-4,speed_distance,0.05888,-0.36072,0.54314,3,8
+reserved_test,awr_expanded SMC-4,Frozen SMC-4,pose_distance,-0.00465,-0.01857,0.01159,4,8
+reserved_test,awr_expanded SMC-4,Frozen SMC-4,rms_jerk,-17.19889,-40.48978,7.41117,2,8
+reserved_test,Frozen BoN-2,Frozen N=1,f1_100ms,0.04186,0.02923,0.05953,8,8
+reserved_test,Frozen BoN-2,Frozen N=1,f1_50ms,0.01594,0.00244,0.02918,6,8
+reserved_test,Frozen BoN-2,Frozen N=1,alt_f1_100ms,0.03213,0.00873,0.05867,6,8
+reserved_test,Frozen BoN-2,Frozen N=1,speed_distance,0.18275,-0.10910,0.49635,5,8
+reserved_test,Frozen BoN-4,Frozen N=1,f1_100ms,0.07187,0.05172,0.09028,8,8
+reserved_test,Frozen BoN-4,Frozen N=1,f1_50ms,0.04604,0.02720,0.06046,7,8
+reserved_test,Frozen BoN-4,Frozen N=1,alt_f1_100ms,0.03523,0.01326,0.05570,7,8
+reserved_test,Frozen BoN-4,Frozen N=1,speed_distance,-0.07189,-0.34257,0.22722,3,8
+reserved_test,Frozen BoN-8,Frozen N=1,f1_100ms,0.10131,0.08564,0.11507,8,8
+reserved_test,Frozen BoN-8,Frozen N=1,f1_50ms,0.08239,0.06024,0.10506,8,8
+reserved_test,Frozen BoN-8,Frozen N=1,alt_f1_100ms,0.05941,0.04356,0.07674,8,8
+reserved_test,Frozen BoN-8,Frozen N=1,speed_distance,-0.23991,-0.51144,0.00536,3,8
+reserved_test,Frozen BoN-16,Frozen N=1,f1_100ms,0.13104,0.11091,0.15168,8,8
+reserved_test,Frozen BoN-16,Frozen N=1,f1_50ms,0.10882,0.08175,0.13649,8,8
+reserved_test,Frozen BoN-16,Frozen N=1,alt_f1_100ms,0.06705,0.04153,0.08904,7,8
+reserved_test,Frozen BoN-16,Frozen N=1,speed_distance,0.08765,-0.24965,0.48570,5,8
+reserved_test,Frozen SMC-4,Frozen N=1,f1_100ms,0.12361,0.09595,0.14813,8,8
+reserved_test,Frozen SMC-4,Frozen N=1,f1_50ms,0.07922,0.04935,0.10589,8,8
+reserved_test,Frozen SMC-4,Frozen N=1,alt_f1_100ms,0.06333,0.04006,0.08605,8,8
+reserved_test,Frozen SMC-4,Frozen N=1,speed_distance,0.20260,-0.23015,0.69788,5,8
+reserved_test,Frozen SMC-8,Frozen N=1,f1_100ms,0.21539,0.18046,0.25012,8,8
+reserved_test,Frozen SMC-8,Frozen N=1,f1_50ms,0.14737,0.12002,0.17751,8,8
+reserved_test,Frozen SMC-8,Frozen N=1,alt_f1_100ms,0.13206,0.10651,0.15659,8,8
+reserved_test,Frozen SMC-8,Frozen N=1,speed_distance,0.61102,0.09418,1.09351,6,8
+reserved_test,Frozen SMC-16,Frozen N=1,f1_100ms,0.26926,0.23144,0.30708,8,8
+reserved_test,Frozen SMC-16,Frozen N=1,f1_50ms,0.19719,0.16720,0.22992,8,8
+reserved_test,Frozen SMC-16,Frozen N=1,alt_f1_100ms,0.15824,0.13260,0.18549,8,8
+reserved_test,Frozen SMC-16,Frozen N=1,speed_distance,-0.10466,-0.40858,0.18114,3,8
+reserved_test,Frozen SMC-8 posterior draw,Frozen N=1,f1_100ms,0.20707,0.17424,0.23664,8,8
+reserved_test,Frozen SMC-8 posterior draw,Frozen N=1,f1_50ms,0.14280,0.12442,0.16269,8,8
+reserved_test,Frozen SMC-8 posterior draw,Frozen N=1,alt_f1_100ms,0.13118,0.10921,0.15351,8,8
+reserved_test,Frozen SMC-8 posterior draw,Frozen N=1,speed_distance,0.49001,0.03644,0.90578,6,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen N=1,f1_100ms,0.17445,0.13825,0.20708,8,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen N=1,f1_50ms,0.12458,0.09352,0.15179,8,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen N=1,alt_f1_100ms,0.09674,0.06029,0.12534,7,8
+reserved_test,Frozen SMC-8 diversity-aware,Frozen N=1,speed_distance,0.06088,-0.12862,0.25708,4,8
+reserved_test,Frozen SMC-8 strict-causal (H=25),Frozen N=1,f1_100ms,0.15006,0.12619,0.17068,8,8
+reserved_test,Frozen SMC-8 strict-causal (H=25),Frozen N=1,f1_50ms,0.09486,0.06929,0.12347,8,8
+reserved_test,Frozen SMC-8 strict-causal (H=25),Frozen N=1,alt_f1_100ms,0.09283,0.06358,0.11748,8,8
+reserved_test,Frozen SMC-8 strict-causal (H=25),Frozen N=1,speed_distance,0.50276,-0.00350,1.12941,6,8
+reserved_test,dpo_gated N=1,Frozen N=1,f1_100ms,-0.01174,-0.02778,0.00341,2,8
+reserved_test,dpo_gated N=1,Frozen N=1,f1_50ms,0.00208,-0.01588,0.01780,5,8
+reserved_test,dpo_gated N=1,Frozen N=1,alt_f1_100ms,0.00140,-0.02004,0.02407,3,8
+reserved_test,dpo_gated N=1,Frozen N=1,speed_distance,0.13606,-0.20691,0.55836,4,8
+reserved_test,dpo_gated BoN-4,Frozen N=1,f1_100ms,0.05033,0.03057,0.07181,8,8
+reserved_test,dpo_gated BoN-4,Frozen N=1,f1_50ms,0.04366,0.02358,0.06123,7,8
+reserved_test,dpo_gated BoN-4,Frozen N=1,alt_f1_100ms,0.02536,0.00328,0.04500,7,8
+reserved_test,dpo_gated BoN-4,Frozen N=1,speed_distance,-0.00314,-0.48976,0.57093,4,8
+reserved_test,dpo_gated BoN-8,Frozen N=1,f1_100ms,0.09288,0.07277,0.10993,8,8
+reserved_test,dpo_gated BoN-8,Frozen N=1,f1_50ms,0.06967,0.04848,0.09068,8,8
+reserved_test,dpo_gated BoN-8,Frozen N=1,alt_f1_100ms,0.05323,0.02490,0.07160,7,8
+reserved_test,dpo_gated BoN-8,Frozen N=1,speed_distance,0.03529,-0.35774,0.45292,5,8
+reserved_test,dpo_gated SMC-4,Frozen N=1,f1_100ms,0.15204,0.13364,0.17055,8,8
+reserved_test,dpo_gated SMC-4,Frozen N=1,f1_50ms,0.10676,0.08508,0.12734,8,8
+reserved_test,dpo_gated SMC-4,Frozen N=1,alt_f1_100ms,0.08297,0.05445,0.10679,8,8
+reserved_test,dpo_gated SMC-4,Frozen N=1,speed_distance,0.12841,-0.21762,0.47947,5,8
+reserved_test,dpo_gated SMC-8,Frozen N=1,f1_100ms,0.21121,0.17974,0.23966,8,8
+reserved_test,dpo_gated SMC-8,Frozen N=1,f1_50ms,0.15789,0.13912,0.17557,8,8
+reserved_test,dpo_gated SMC-8,Frozen N=1,alt_f1_100ms,0.11760,0.08949,0.14161,8,8
+reserved_test,dpo_gated SMC-8,Frozen N=1,speed_distance,-0.01348,-0.34891,0.31802,5,8
+reserved_test,awr_expanded N=1,Frozen N=1,f1_100ms,-0.01268,-0.04566,0.03139,2,8
+reserved_test,awr_expanded N=1,Frozen N=1,f1_50ms,0.00228,-0.03818,0.04841,4,8
+reserved_test,awr_expanded N=1,Frozen N=1,alt_f1_100ms,-0.00214,-0.03021,0.02616,4,8
+reserved_test,awr_expanded N=1,Frozen N=1,speed_distance,0.13537,-0.16183,0.40042,5,8
+reserved_test,awr_expanded BoN-4,Frozen N=1,f1_100ms,0.06071,0.03517,0.08894,8,8
+reserved_test,awr_expanded BoN-4,Frozen N=1,f1_50ms,0.04604,0.01810,0.07521,7,8
+reserved_test,awr_expanded BoN-4,Frozen N=1,alt_f1_100ms,0.02854,0.00711,0.04845,7,8
+reserved_test,awr_expanded BoN-4,Frozen N=1,speed_distance,-0.05513,-0.38195,0.31235,4,8
+reserved_test,awr_expanded SMC-4,Frozen N=1,f1_100ms,0.14679,0.12601,0.16562,8,8
+reserved_test,awr_expanded SMC-4,Frozen N=1,f1_50ms,0.09858,0.07275,0.12459,8,8
+reserved_test,awr_expanded SMC-4,Frozen N=1,alt_f1_100ms,0.07999,0.06308,0.09511,8,8
+reserved_test,awr_expanded SMC-4,Frozen N=1,speed_distance,0.26148,-0.08419,0.66526,5,8
+finedance_test,Frozen SMC-8,Frozen BoN-8,f1_100ms,0.13055,0.10836,0.15386,12,12
+finedance_test,Frozen SMC-8,Frozen BoN-8,f1_50ms,0.09047,0.06457,0.12148,12,12
+finedance_test,Frozen SMC-8,Frozen BoN-8,bas,0.09536,0.07437,0.11752,12,12
+finedance_test,Frozen SMC-8,Frozen BoN-8,alt_f1_100ms,0.08749,0.06564,0.10757,12,12
+finedance_test,Frozen SMC-8,Frozen BoN-8,speed_distance,0.40094,0.02906,0.80461,8,12
+finedance_test,Frozen SMC-8,Frozen BoN-8,pose_distance,-0.00407,-0.02660,0.01828,5,12
+finedance_test,Frozen SMC-8,Frozen BoN-8,rms_jerk,23.37175,-1.96777,48.61415,8,12
+finedance_test,Frozen SMC-4,Frozen BoN-4,f1_100ms,0.09617,0.07561,0.11685,12,12
+finedance_test,Frozen SMC-4,Frozen BoN-4,f1_50ms,0.05295,0.03156,0.07683,12,12
+finedance_test,Frozen SMC-4,Frozen BoN-4,bas,0.06628,0.05157,0.08037,12,12
+finedance_test,Frozen SMC-4,Frozen BoN-4,alt_f1_100ms,0.05906,0.03845,0.07955,12,12
+finedance_test,Frozen SMC-4,Frozen BoN-4,speed_distance,0.18478,-0.14455,0.57496,6,12
+finedance_test,Frozen SMC-4,Frozen BoN-4,pose_distance,-0.00116,-0.02183,0.02375,4,12
+finedance_test,Frozen SMC-4,Frozen BoN-4,rms_jerk,18.57170,-5.10599,45.33490,6,12
+finedance_test,Frozen SMC-16,Frozen BoN-16,f1_100ms,0.18914,0.16696,0.20991,12,12
+finedance_test,Frozen SMC-16,Frozen BoN-16,f1_50ms,0.14771,0.11917,0.17549,12,12
+finedance_test,Frozen SMC-16,Frozen BoN-16,bas,0.14935,0.12708,0.17069,12,12
+finedance_test,Frozen SMC-16,Frozen BoN-16,alt_f1_100ms,0.10585,0.08289,0.12696,12,12
+finedance_test,Frozen SMC-16,Frozen BoN-16,speed_distance,0.22640,-0.14351,0.58577,8,12
+finedance_test,Frozen SMC-16,Frozen BoN-16,pose_distance,0.00748,-0.00746,0.02371,6,12
+finedance_test,Frozen SMC-16,Frozen BoN-16,rms_jerk,19.69387,-1.85018,41.66313,7,12
+finedance_test,Frozen SMC-8,Frozen SMC-8 strict-causal,f1_100ms,0.08815,0.06463,0.11140,12,12
+finedance_test,Frozen SMC-8,Frozen SMC-8 strict-causal,f1_50ms,0.06006,0.03641,0.08866,11,12
+finedance_test,Frozen SMC-8,Frozen SMC-8 strict-causal,bas,0.05901,0.03877,0.07993,12,12
+finedance_test,Frozen SMC-8,Frozen SMC-8 strict-causal,alt_f1_100ms,0.04320,0.02947,0.05890,12,12
+finedance_test,Frozen SMC-8,Frozen SMC-8 strict-causal,speed_distance,-0.17195,-0.76403,0.43553,4,12
+finedance_test,Frozen SMC-8,Frozen SMC-8 strict-causal,pose_distance,-0.00325,-0.01911,0.01261,7,12
+finedance_test,Frozen SMC-8,Frozen SMC-8 strict-causal,rms_jerk,-8.27113,-30.30068,11.44533,7,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,f1_100ms,-0.03342,-0.05485,-0.01117,2,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,f1_50ms,-0.04786,-0.08392,-0.01565,2,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,bas,-0.04259,-0.06421,-0.02238,1,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,alt_f1_100ms,-0.04034,-0.05871,-0.02074,1,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,speed_distance,-0.18200,-0.60526,0.21965,5,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,pose_distance,0.00462,-0.03212,0.03239,7,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen SMC-8,rms_jerk,-4.58175,-20.93612,10.70867,6,12
+finedance_test,dpo_gated SMC-4,Frozen SMC-4,f1_100ms,0.00266,-0.01196,0.01703,7,12
+finedance_test,dpo_gated SMC-4,Frozen SMC-4,f1_50ms,0.01577,-0.00955,0.04303,6,12
+finedance_test,dpo_gated SMC-4,Frozen SMC-4,bas,0.00572,-0.01213,0.02455,6,12
+finedance_test,dpo_gated SMC-4,Frozen SMC-4,alt_f1_100ms,-0.00129,-0.01616,0.01358,6,12
+finedance_test,dpo_gated SMC-4,Frozen SMC-4,speed_distance,0.01667,-0.25680,0.28107,7,12
+finedance_test,dpo_gated SMC-4,Frozen SMC-4,pose_distance,0.00246,-0.01060,0.01549,6,12
+finedance_test,dpo_gated SMC-4,Frozen SMC-4,rms_jerk,-0.46874,-21.86134,18.87607,8,12
+finedance_test,dpo_gated SMC-8,Frozen SMC-8,f1_100ms,0.00391,-0.01015,0.01689,9,12
+finedance_test,dpo_gated SMC-8,Frozen SMC-8,f1_50ms,0.01014,-0.02053,0.03973,7,12
+finedance_test,dpo_gated SMC-8,Frozen SMC-8,bas,0.00976,-0.00668,0.02549,7,12
+finedance_test,dpo_gated SMC-8,Frozen SMC-8,alt_f1_100ms,-0.00961,-0.02981,0.00854,4,12
+finedance_test,dpo_gated SMC-8,Frozen SMC-8,speed_distance,-0.19985,-0.65463,0.19777,7,12
+finedance_test,dpo_gated SMC-8,Frozen SMC-8,pose_distance,0.01413,-0.00191,0.03081,8,12
+finedance_test,dpo_gated SMC-8,Frozen SMC-8,rms_jerk,3.66425,-14.59705,22.30067,6,12
+finedance_test,dpo_gated BoN-4,Frozen BoN-4,f1_100ms,0.00765,-0.01271,0.02818,6,12
+finedance_test,dpo_gated BoN-4,Frozen BoN-4,f1_50ms,0.00588,-0.01341,0.02357,6,12
+finedance_test,dpo_gated BoN-4,Frozen BoN-4,bas,0.01560,-0.00169,0.03212,8,12
+finedance_test,dpo_gated BoN-4,Frozen BoN-4,alt_f1_100ms,0.00533,-0.01710,0.02912,7,12
+finedance_test,dpo_gated BoN-4,Frozen BoN-4,speed_distance,-0.30111,-0.50459,-0.09135,3,12
+finedance_test,dpo_gated BoN-4,Frozen BoN-4,pose_distance,-0.00998,-0.02387,0.00331,2,12
+finedance_test,dpo_gated BoN-4,Frozen BoN-4,rms_jerk,-2.85586,-17.38798,12.10508,6,12
+finedance_test,dpo_gated N=1,Frozen N=1,f1_100ms,-0.03872,-0.07531,-0.00289,6,12
+finedance_test,dpo_gated N=1,Frozen N=1,f1_50ms,-0.03247,-0.05623,-0.00981,3,12
+finedance_test,dpo_gated N=1,Frozen N=1,bas,-0.02555,-0.04824,-0.00500,3,12
+finedance_test,dpo_gated N=1,Frozen N=1,alt_f1_100ms,-0.01573,-0.03900,0.01347,2,12
+finedance_test,dpo_gated N=1,Frozen N=1,speed_distance,0.13385,-0.04992,0.34556,5,12
+finedance_test,dpo_gated N=1,Frozen N=1,pose_distance,0.00917,-0.01341,0.03219,6,12
+finedance_test,dpo_gated N=1,Frozen N=1,rms_jerk,-19.04496,-53.37508,8.15453,5,12
+finedance_test,awr_expanded N=1,Frozen N=1,f1_100ms,-0.01524,-0.04483,0.01104,4,12
+finedance_test,awr_expanded N=1,Frozen N=1,f1_50ms,-0.02263,-0.04898,0.00354,4,12
+finedance_test,awr_expanded N=1,Frozen N=1,bas,-0.01737,-0.03582,-0.00012,4,12
+finedance_test,awr_expanded N=1,Frozen N=1,alt_f1_100ms,-0.02757,-0.04307,-0.00856,2,12
+finedance_test,awr_expanded N=1,Frozen N=1,speed_distance,0.40085,-0.08822,1.03680,7,12
+finedance_test,awr_expanded N=1,Frozen N=1,pose_distance,0.00974,-0.01764,0.03914,7,12
+finedance_test,awr_expanded N=1,Frozen N=1,rms_jerk,-30.06714,-47.44223,-11.26800,2,12
+finedance_test,awr_expanded SMC-4,Frozen SMC-4,f1_100ms,0.00556,-0.00929,0.02034,7,12
+finedance_test,awr_expanded SMC-4,Frozen SMC-4,f1_50ms,0.02742,0.00534,0.04795,9,12
+finedance_test,awr_expanded SMC-4,Frozen SMC-4,bas,0.01091,-0.00754,0.02831,8,12
+finedance_test,awr_expanded SMC-4,Frozen SMC-4,alt_f1_100ms,0.00186,-0.02017,0.02507,5,12
+finedance_test,awr_expanded SMC-4,Frozen SMC-4,speed_distance,0.08450,-0.30467,0.49514,5,12
+finedance_test,awr_expanded SMC-4,Frozen SMC-4,pose_distance,0.01272,-0.00415,0.03275,7,12
+finedance_test,awr_expanded SMC-4,Frozen SMC-4,rms_jerk,1.24590,-22.66822,28.03749,5,12
+finedance_test,Frozen BoN-2,Frozen N=1,f1_100ms,0.03644,0.01722,0.05824,9,12
+finedance_test,Frozen BoN-2,Frozen N=1,f1_50ms,0.00903,-0.00352,0.02094,8,12
+finedance_test,Frozen BoN-2,Frozen N=1,alt_f1_100ms,0.01692,-0.00326,0.03866,7,12
+finedance_test,Frozen BoN-2,Frozen N=1,speed_distance,-0.19641,-0.33697,-0.04985,2,12
+finedance_test,Frozen BoN-4,Frozen N=1,f1_100ms,0.06805,0.04837,0.08902,12,12
+finedance_test,Frozen BoN-4,Frozen N=1,f1_50ms,0.02808,0.01010,0.04547,10,12
+finedance_test,Frozen BoN-4,Frozen N=1,alt_f1_100ms,0.02847,0.00261,0.05378,9,12
+finedance_test,Frozen BoN-4,Frozen N=1,speed_distance,0.10900,-0.18824,0.38742,9,12
+finedance_test,Frozen BoN-8,Frozen N=1,f1_100ms,0.11012,0.08940,0.13272,12,12
+finedance_test,Frozen BoN-8,Frozen N=1,f1_50ms,0.06080,0.03504,0.08674,10,12
+finedance_test,Frozen BoN-8,Frozen N=1,alt_f1_100ms,0.04954,0.01988,0.08036,9,12
+finedance_test,Frozen BoN-8,Frozen N=1,speed_distance,-0.08340,-0.33713,0.19666,5,12
+finedance_test,Frozen BoN-16,Frozen N=1,f1_100ms,0.15359,0.13084,0.17814,12,12
+finedance_test,Frozen BoN-16,Frozen N=1,f1_50ms,0.08199,0.05730,0.10600,12,12
+finedance_test,Frozen BoN-16,Frozen N=1,alt_f1_100ms,0.07751,0.04682,0.10795,11,12
+finedance_test,Frozen BoN-16,Frozen N=1,speed_distance,-0.32415,-0.57145,-0.06705,3,12
+finedance_test,Frozen SMC-4,Frozen N=1,f1_100ms,0.16422,0.14570,0.18181,12,12
+finedance_test,Frozen SMC-4,Frozen N=1,f1_50ms,0.08103,0.06073,0.10183,12,12
+finedance_test,Frozen SMC-4,Frozen N=1,alt_f1_100ms,0.08753,0.06050,0.11536,12,12
+finedance_test,Frozen SMC-4,Frozen N=1,speed_distance,0.29377,-0.02458,0.67146,8,12
+finedance_test,Frozen SMC-8,Frozen N=1,f1_100ms,0.24067,0.20936,0.26824,12,12
+finedance_test,Frozen SMC-8,Frozen N=1,f1_50ms,0.15127,0.11864,0.18320,12,12
+finedance_test,Frozen SMC-8,Frozen N=1,alt_f1_100ms,0.13704,0.10723,0.16593,12,12
+finedance_test,Frozen SMC-8,Frozen N=1,speed_distance,0.31754,-0.02384,0.67462,9,12
+finedance_test,Frozen SMC-16,Frozen N=1,f1_100ms,0.34273,0.30558,0.37822,12,12
+finedance_test,Frozen SMC-16,Frozen N=1,f1_50ms,0.22969,0.18888,0.26865,12,12
+finedance_test,Frozen SMC-16,Frozen N=1,alt_f1_100ms,0.18335,0.15605,0.21461,12,12
+finedance_test,Frozen SMC-16,Frozen N=1,speed_distance,-0.09776,-0.35543,0.15836,5,12
+finedance_test,Frozen SMC-8 posterior draw,Frozen N=1,f1_100ms,0.23104,0.19744,0.25988,12,12
+finedance_test,Frozen SMC-8 posterior draw,Frozen N=1,f1_50ms,0.13951,0.11157,0.16706,12,12
+finedance_test,Frozen SMC-8 posterior draw,Frozen N=1,alt_f1_100ms,0.13221,0.10086,0.16257,12,12
+finedance_test,Frozen SMC-8 posterior draw,Frozen N=1,speed_distance,0.32611,-0.04879,0.72892,7,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen N=1,f1_100ms,0.20725,0.18100,0.23417,12,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen N=1,f1_50ms,0.10341,0.07129,0.13278,11,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen N=1,alt_f1_100ms,0.09670,0.06981,0.12675,12,12
+finedance_test,Frozen SMC-8 diversity-aware,Frozen N=1,speed_distance,0.13554,-0.20061,0.52979,5,12
+finedance_test,Frozen SMC-8 strict-causal (H=25),Frozen N=1,f1_100ms,0.15252,0.12439,0.18267,12,12
+finedance_test,Frozen SMC-8 strict-causal (H=25),Frozen N=1,f1_50ms,0.09121,0.06943,0.11414,12,12
+finedance_test,Frozen SMC-8 strict-causal (H=25),Frozen N=1,alt_f1_100ms,0.09383,0.06493,0.12366,11,12
+finedance_test,Frozen SMC-8 strict-causal (H=25),Frozen N=1,speed_distance,0.48949,0.01133,1.03100,7,12
+finedance_test,dpo_gated N=1,Frozen N=1,f1_100ms,-0.03872,-0.07531,-0.00289,6,12
+finedance_test,dpo_gated N=1,Frozen N=1,f1_50ms,-0.03247,-0.05623,-0.00981,3,12
+finedance_test,dpo_gated N=1,Frozen N=1,alt_f1_100ms,-0.01573,-0.03900,0.01347,2,12
+finedance_test,dpo_gated N=1,Frozen N=1,speed_distance,0.13385,-0.04992,0.34556,5,12
+finedance_test,dpo_gated BoN-4,Frozen N=1,f1_100ms,0.07570,0.04553,0.10907,11,12
+finedance_test,dpo_gated BoN-4,Frozen N=1,f1_50ms,0.03396,0.01052,0.05890,8,12
+finedance_test,dpo_gated BoN-4,Frozen N=1,alt_f1_100ms,0.03381,-0.00186,0.07060,7,12
+finedance_test,dpo_gated BoN-4,Frozen N=1,speed_distance,-0.19212,-0.33458,-0.05720,3,12
+finedance_test,dpo_gated BoN-8,Frozen N=1,f1_100ms,0.11644,0.08891,0.14754,12,12
+finedance_test,dpo_gated BoN-8,Frozen N=1,f1_50ms,0.06013,0.03698,0.08384,12,12
+finedance_test,dpo_gated BoN-8,Frozen N=1,alt_f1_100ms,0.05696,0.02401,0.08893,9,12
+finedance_test,dpo_gated BoN-8,Frozen N=1,speed_distance,-0.16455,-0.29124,-0.03876,3,12
+finedance_test,dpo_gated SMC-4,Frozen N=1,f1_100ms,0.16688,0.14107,0.18981,12,12
+finedance_test,dpo_gated SMC-4,Frozen N=1,f1_50ms,0.09679,0.07726,0.11491,12,12
+finedance_test,dpo_gated SMC-4,Frozen N=1,alt_f1_100ms,0.08624,0.06252,0.11163,12,12
+finedance_test,dpo_gated SMC-4,Frozen N=1,speed_distance,0.31045,-0.04254,0.72015,9,12
+finedance_test,dpo_gated SMC-8,Frozen N=1,f1_100ms,0.24458,0.22086,0.26812,12,12
+finedance_test,dpo_gated SMC-8,Frozen N=1,f1_50ms,0.16141,0.13496,0.18609,12,12
+finedance_test,dpo_gated SMC-8,Frozen N=1,alt_f1_100ms,0.12743,0.10321,0.15261,12,12
+finedance_test,dpo_gated SMC-8,Frozen N=1,speed_distance,0.11769,-0.10705,0.30539,8,12
+finedance_test,awr_expanded N=1,Frozen N=1,f1_100ms,-0.01524,-0.04483,0.01104,4,12
+finedance_test,awr_expanded N=1,Frozen N=1,f1_50ms,-0.02263,-0.04898,0.00354,4,12
+finedance_test,awr_expanded N=1,Frozen N=1,alt_f1_100ms,-0.02757,-0.04307,-0.00856,2,12
+finedance_test,awr_expanded N=1,Frozen N=1,speed_distance,0.40085,-0.08822,1.03680,7,12
+finedance_test,awr_expanded BoN-4,Frozen N=1,f1_100ms,0.05432,0.02887,0.08258,9,12
+finedance_test,awr_expanded BoN-4,Frozen N=1,f1_50ms,0.01081,-0.01134,0.03195,7,12
+finedance_test,awr_expanded BoN-4,Frozen N=1,alt_f1_100ms,0.01315,-0.00504,0.03169,9,12
+finedance_test,awr_expanded BoN-4,Frozen N=1,speed_distance,0.01916,-0.15666,0.22362,4,12
+finedance_test,awr_expanded SMC-4,Frozen N=1,f1_100ms,0.16978,0.14460,0.19216,12,12
+finedance_test,awr_expanded SMC-4,Frozen N=1,f1_50ms,0.10844,0.08247,0.13102,11,12
+finedance_test,awr_expanded SMC-4,Frozen N=1,alt_f1_100ms,0.08939,0.06360,0.11635,12,12
+finedance_test,awr_expanded SMC-4,Frozen N=1,speed_distance,0.37828,-0.00135,0.76621,8,12

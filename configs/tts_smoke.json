@@ -1,0 +1,182 @@
+{
+  "study": "tts_smoke",
+  "allow_test": false,
+  "critic_seed": 42,
+  "base_seed": 31703,
+  "starts": [
+    [
+      436,
+      289
+    ],
+    [
+      179,
+      387
+    ]
+  ],
+  "scored_frames": [
+    8,
+    1208
+  ],
+  "temperature": 1.0,
+  "max_rows": 512,
+  "policies": {
+    "frozen": {}
+  },
+  "stages": {
+    "smoke": {
+      "panels": [
+        "validation"
+      ],
+      "runs": 2,
+      "n_starts": 1,
+      "songs": [
+        "mHO1",
+        "mJB2"
+      ],
+      "cpu_steps": 40,
+      "methods": [
+        {
+          "name": "bon8",
+          "kind": "bon",
+          "K": 8,
+          "bon_ns": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        {
+          "name": "smc8_causal_sys",
+          "kind": "smc",
+          "K": 8,
+          "H": 25,
+          "eta": 30.0,
+          "potential": "causal",
+          "resample": "always"
+        },
+        {
+          "name": "smc8_look_ess",
+          "kind": "smc",
+          "K": 8,
+          "H": 10,
+          "eta": 30.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "ess"
+        }
+      ]
+    },
+    "throughput": {
+      "panels": [
+        "validation"
+      ],
+      "runs": 8,
+      "methods": [
+        {
+          "name": "bon16",
+          "kind": "bon",
+          "K": 16
+        },
+        {
+          "name": "smc16_look_ess",
+          "kind": "smc",
+          "K": 16,
+          "H": 10,
+          "eta": 30.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "ess"
+        }
+      ]
+    },
+    "latency": {
+      "panels": [
+        "validation"
+      ],
+      "latency": true,
+      "latency_reps": 3,
+      "methods": [
+        {
+          "name": "bon1",
+          "kind": "bon",
+          "K": 1,
+          "bon_ns": [
+            1
+          ]
+        },
+        {
+          "name": "bon2",
+          "kind": "bon",
+          "K": 2,
+          "bon_ns": [
+            2
+          ]
+        },
+        {
+          "name": "bon4",
+          "kind": "bon",
+          "K": 4,
+          "bon_ns": [
+            4
+          ]
+        },
+        {
+          "name": "bon8",
+          "kind": "bon",
+          "K": 8,
+          "bon_ns": [
+            8
+          ]
+        },
+        {
+          "name": "bon16",
+          "kind": "bon",
+          "K": 16,
+          "bon_ns": [
+            16
+          ]
+        },
+        {
+          "name": "smc4_look",
+          "kind": "smc",
+          "K": 4,
+          "H": 10,
+          "eta": 30.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "ess"
+        },
+        {
+          "name": "smc8_look",
+          "kind": "smc",
+          "K": 8,
+          "H": 10,
+          "eta": 30.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "ess"
+        },
+        {
+          "name": "smc16_look",
+          "kind": "smc",
+          "K": 16,
+          "H": 10,
+          "eta": 30.0,
+          "potential": "lookahead",
+          "margin": 80,
+          "resample": "ess"
+        },
+        {
+          "name": "smc8_causal",
+          "kind": "smc",
+          "K": 8,
+          "H": 25,
+          "eta": 30.0,
+          "potential": "causal",
+          "resample": "always"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,367 @@
+{
+ "resampling": {
+  "4": {
+   "max_unbiasedness_err": 0.009358962554918304,
+   "capped_max": 2,
+   "cap": 2
+  },
+  "8": {
+   "max_unbiasedness_err": 0.0033061916436801786,
+   "capped_max": 2,
+   "cap": 2
+  },
+  "16": {
+   "max_unbiasedness_err": 0.004142143979956603,
+   "capped_max": 4,
+   "cap": 4
+  }
+ },
+ "stepper": {
+  "token_match_vs_collect": 1.0,
+  "chunked_equals_oneshot": true
+ },
+ "prefix_invariance": {
+  "30": {
+   "max_abs_diff_final_frames": 5.960464477539062e-07,
+   "max_abs_diff_provisional_tail": 0.44882339239120483
+  },
+  "40": {
+   "max_abs_diff_final_frames": 0.0,
+   "max_abs_diff_provisional_tail": 0.39141443371772766
+  },
+  "50": {
+   "max_abs_diff_final_frames": 0.0,
+   "max_abs_diff_provisional_tail": 0.33040741086006165
+  },
+  "61": {
+   "max_abs_diff_final_frames": 0.0,
+   "max_abs_diff_provisional_tail": 0.0
+  }
+ },
+ "causal_identity_max_err": {
+  "30": 7.982764935188236e-10,
+  "40": 8.976669546578719e-10,
+  "50": 7.459968587308907e-09,
+  "61": 1.2781009861573267e-08
+ },
+ "lookahead_accuracy_cpu": {
+  "0": {
+   "corr": 0.9598838488757405,
+   "mae": 0.02398633799043138
+  },
+  "40": {
+   "corr": 0.994872893835719,
+   "mae": 0.004727677748655726
+  },
+  "80": {
+   "corr": 0.9952392268057378,
+   "mae": 0.0025313739714576625
+  },
+  "120": {
+   "corr": 1.0,
+   "mae": 0.0
+  },
+  "160": {
+   "corr": 0.9999999999999998,
+   "mae": 0.0
+  },
+  "220": {
+   "corr": 1.0,
+   "mae": 0.0
+  }
+ },
+ "smoke": {
+  "bon4": {
+   "seconds": 28.58106354199117,
+   "keys": [
+    "1",
+    "2",
+    "4"
+   ],
+   "f1_100ms": 0.44768575533661736,
+   "pose_distance": 0.26062995195388794,
+   "diag": [
+    null,
+    null,
+    null
+   ],
+   "timing": {
+    "generation_s": 27.661167624988593,
+    "decode_s": 0.8692337080137804,
+    "score_s": 0.04632245801622048,
+    "rows": 12,
+    "runs": 3,
+    "particle_steps": 720,
+    "total_s": 28.576723791018594
+   }
+  },
+  "smc4_sys": {
+   "seconds": 30.125773250008933,
+   "keys": [
+    "argmax",
+    "posterior"
+   ],
+   "f1_100ms": 0.5495878136200717,
+   "pose_distance": 0.3265891671180725,
+   "diag": [
+    {
+     "ess": [
+      3.862092936118587,
+      2.73071708857053,
+      3.796624467118828
+     ],
+     "resampled": [
+      true,
+      true,
+      true
+     ],
+     "unique_lineages": [
+      4,
+      3,
+      3
+     ],
+     "final_unique_lineages": 3,
+     "final_unique_codes": 4,
+     "gate_pass": 0
+    },
+    {
+     "ess": [
+      3.7736377679401465,
+      2.61467961928421,
+      2.9374592523321033
+     ],
+     "resampled": [
+      true,
+      true,
+      true
+     ],
+     "unique_lineages": [
+      4,
+      3,
+      2
+     ],
+     "final_unique_lineages": 2,
+     "final_unique_codes": 2,
+     "gate_pass": 3
+    },
+    {
+     "ess": [
+      4.0,
+      1.479805402214021,
+      1.0243887514853283
+     ],
+     "resampled": [
+      true,
+      true,
+      true
+     ],
+     "unique_lineages": [
+      4,
+      2,
+      1
+     ],
+     "final_unique_lineages": 1,
+     "final_unique_codes": 3,
+     "gate_pass": 4
+    }
+   ],
+   "timing": {
+    "generation_s": 27.571745000081137,
+    "decode_s": 2.4434269570047036,
+    "score_s": 0.10954337596194819,
+    "rows": 12,
+    "runs": 3,
+    "particle_steps": 720,
+    "total_s": 30.12471533304779
+   }
+  },
+  "smc4_ess_look": {
+   "seconds": 29.47542995796539,
+   "keys": [
+    "argmax",
+    "posterior"
+   ],
+   "f1_100ms": 0.628968253968254,
+   "pose_distance": 0.40714916586875916,
+   "diag": [
+    {
+     "ess": [
+      1.550453590093381,
+      4.0,
+      4.0,
+      1.418549676098598
+     ],
+     "resampled": [
+      true,
+      false,
+      false,
+      true
+     ],
+     "unique_lineages": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "final_unique_lineages": 1,
+     "final_unique_codes": 2,
+     "gate_pass": 4
+    },
+    {
+     "ess": [
+      2.1498148505421746,
+      1.1107124405036666,
+      3.72009346349257,
+      1.5298094261704247
+     ],
+     "resampled": [
+      false,
+      true,
+      false,
+      true
+     ],
+     "unique_lineages": [
+      4,
+      1,
+      1,
+      1
+     ],
+     "final_unique_lineages": 1,
+     "final_unique_codes": 4,
+     "gate_pass": 4
+    },
+    {
+     "ess": [
+      3.1582533920049483,
+      1.2482773594262164,
+      4.0,
+      3.1188011970400997
+     ],
+     "resampled": [
+      false,
+      true,
+      false,
+      false
+     ],
+     "unique_lineages": [
+      4,
+      1,
+      1,
+      1
+     ],
+     "final_unique_lineages": 1,
+     "final_unique_codes": 4,
+     "gate_pass": 4
+    }
+   ],
+   "timing": {
+    "generation_s": 26.899462873931043,
+    "decode_s": 2.5191619580728,
+    "score_s": 0.05583616497460753,
+    "rows": 12,
+    "runs": 3,
+    "particle_steps": 720,
+    "total_s": 29.47446099697845
+   }
+  },
+  "smc4_div": {
+   "seconds": 28.660579874995165,
+   "keys": [
+    "argmax",
+    "posterior"
+   ],
+   "f1_100ms": 0.5364389233954451,
+   "pose_distance": 0.234797865152359,
+   "diag": [
+    {
+     "ess": [
+      4.0,
+      4.0,
+      3.9062625671704514,
+      2.895187742095309,
+      1.333099966018724
+     ],
+     "resampled": [
+      false,
+      false,
+      false,
+      false,
+      true
+     ],
+     "unique_lineages": [
+      4,
+      4,
+      4,
+      4,
+      3
+     ],
+     "final_unique_lineages": 3,
+     "final_unique_codes": 4,
+     "gate_pass": 4
+    },
+    {
+     "ess": [
+      4.0,
+      4.0,
+      3.985603563731286,
+      1.5755307082418164,
+      1.1880412225285542
+     ],
+     "resampled": [
+      false,
+      false,
+      false,
+      true,
+      true
+     ],
+     "unique_lineages": [
+      4,
+      4,
+      4,
+      3,
+      2
+     ],
+     "final_unique_lineages": 2,
+     "final_unique_codes": 4,
+     "gate_pass": 4
+    },
+    {
+     "ess": [
+      4.0,
+      4.0,
+      3.5633346850772027,
+      1.5115792233563163,
+      2.8624389150089153
+     ],
+     "resampled": [
+      false,
+      false,
+      false,
+      true,
+      false
+     ],
+     "unique_lineages": [
+      4,
+      4,
+      4,
+      3,
+      3
+     ],
+     "final_unique_lineages": 3,
+     "final_unique_codes": 4,
+     "gate_pass": 0
+    }
+   ],
+   "timing": {
+    "generation_s": 25.73581020894926,
+    "decode_s": 2.8648708739783615,
+    "score_s": 0.058442374982405454,
+    "rows": 12,
+    "runs": 3,
+    "particle_steps": 720,
+    "total_s": 28.659123457910027
+   }
+  }
+ },
+ "seconds": 263.6608938749996
+}
