@@ -1,0 +1,4 @@
+policy,speed_distance,pose_l2,pose_l2_shift,dist_k,dist_g,mean_speed_spread,speed_distance_pct_frozen,pose_l2_pct_frozen,pose_l2_shift_pct_frozen,dist_k_pct_frozen,dist_g_pct_frozen,mean_speed_spread_pct_frozen
+frozen,1.78081,0.242008,0.236837,7.02253,5.60528,0.180625,,,,,,
+exit_sft_head,1.98395,0.246179,0.239923,7.97768,6.00439,0.206998,111.407,101.723,101.303,113.601,107.12,114.601
+exit_dpo_head,1.71221,0.238023,0.232618,7.31068,5.2104,0.16142,96.1478,98.3532,98.2188,104.103,92.9551,89.3674

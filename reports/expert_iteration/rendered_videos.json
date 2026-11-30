@@ -1,0 +1,142 @@
+[
+  {
+    "song": "mHO2",
+    "panel": "reserved_test",
+    "video": "reports/expert_iteration/mHO2_exit_comparison.mp4",
+    "labels": [
+      "Frozen N=1 F1=0.49",
+      "ExIt head-only N=1 F1=0.39",
+      "ExIt music+LoRA N=1 F1=0.17",
+      "Frozen SMC-8 (search)"
+    ],
+    "panels": [
+      {
+        "job": "frozen",
+        "f1_100ms": 0.49382716049382713,
+        "code_sha256": "0e2c950f5b944f265c7e721f80e9762029c1e5ddff9bf67025eb2784a2b5ffc8"
+      },
+      {
+        "job": "exit_sft_head-42",
+        "f1_100ms": 0.3902439024390244,
+        "code_sha256": "a423191fa48a83038ea304a26a7494ff1c32fa9635a841e9896baa0e20b1d9c4"
+      },
+      {
+        "job": "exit_sft_repr-42",
+        "f1_100ms": 0.1686746987951807,
+        "code_sha256": "c8c983c918f8df9fe966cb5789d1696f73c6d05cfb1388b56c941a322dc22f83"
+      },
+      {
+        "job": "tts_locked-frozen smc8 argmax",
+        "source": "runs/test_time_search/tts_locked-frozen/lock_frozen_a/frozen/reserved_test_mHO2_smc8_argmax.npy"
+      }
+    ],
+    "audio_sha256": "036eea7ab134f5ba3eb0fb23c02c0ebe40c47760c5f76f375084cf34042c0fa1",
+    "start": 0,
+    "draw": 0
+  },
+  {
+    "song": "mJB0",
+    "panel": "reserved_test",
+    "video": "reports/expert_iteration/mJB0_exit_comparison.mp4",
+    "labels": [
+      "Frozen N=1 F1=0.46",
+      "ExIt head-only N=1 F1=0.64",
+      "ExIt music+LoRA N=1 F1=0.38",
+      "Frozen SMC-8 (search)"
+    ],
+    "panels": [
+      {
+        "job": "frozen",
+        "f1_100ms": 0.4578313253012048,
+        "code_sha256": "9ac0156f4e22bf86d2e47c3343889943d641aa4bb4e235a3541c08c8ec5a13b2"
+      },
+      {
+        "job": "exit_sft_head-42",
+        "f1_100ms": 0.6373626373626373,
+        "code_sha256": "e6727c14ceca800fa47a0a19f8e8003f6fce353d1d0ff8759c33ae008ac5853e"
+      },
+      {
+        "job": "exit_sft_repr-42",
+        "f1_100ms": 0.3764705882352941,
+        "code_sha256": "ec09620bb04bd003467f639c98ff0f1b281b350ac595db2451ca7938499d6e49"
+      },
+      {
+        "job": "tts_locked-frozen smc8 argmax",
+        "source": "runs/test_time_search/tts_locked-frozen/lock_frozen_a/frozen/reserved_test_mJB0_smc8_argmax.npy"
+      }
+    ],
+    "audio_sha256": "9b78122c3c8cb169bdff8b0e5af341f86617150f967d05462ddbe7c62b3008be",
+    "start": 0,
+    "draw": 0
+  },
+  {
+    "song": "mJB3",
+    "panel": "reserved_test",
+    "video": "reports/expert_iteration/mJB3_exit_comparison.mp4",
+    "labels": [
+      "Frozen N=1 F1=0.44",
+      "ExIt head-only N=1 F1=0.45",
+      "ExIt music+LoRA N=1 F1=0.44",
+      "Frozen SMC-8 (search)"
+    ],
+    "panels": [
+      {
+        "job": "frozen",
+        "f1_100ms": 0.4411764705882353,
+        "code_sha256": "4b8819c130a371a0585d3ed8ae72723ecf69e32a667e830047386ee6d083a925"
+      },
+      {
+        "job": "exit_sft_head-42",
+        "f1_100ms": 0.45161290322580644,
+        "code_sha256": "b97c2e12e5b145b006cb88eb1b883116448902a3369f675c4afbb22210cb5032"
+      },
+      {
+        "job": "exit_sft_repr-42",
+        "f1_100ms": 0.4444444444444444,
+        "code_sha256": "17bbadfc58a6aae9692be2073160a4685f087681a43d27f006e0bae14185ade1"
+      },
+      {
+        "job": "tts_locked-frozen smc8 argmax",
+        "source": "runs/test_time_search/tts_locked-frozen/lock_frozen_a/frozen/reserved_test_mJB3_smc8_argmax.npy"
+      }
+    ],
+    "audio_sha256": "d1eb68a33c519d928d88cb46508a26766d89b9b3a73b7255df4c32049122463c",
+    "start": 0,
+    "draw": 0
+  },
+  {
+    "song": "fd_012",
+    "panel": "finedance_test",
+    "video": "reports/expert_iteration/fd_012_exit_comparison.mp4",
+    "labels": [
+      "Frozen N=1 F1=0.38",
+      "ExIt head-only N=1 F1=0.33",
+      "ExIt music+LoRA N=1 F1=0.42",
+      "Frozen SMC-8 (search)"
+    ],
+    "panels": [
+      {
+        "job": "frozen",
+        "f1_100ms": 0.37735849056603776,
+        "code_sha256": "0dff6a260a74deff89f6bd5e9f7bf40b0a254f5bd1d20a24d8024fc2a6bacfe6"
+      },
+      {
+        "job": "exit_sft_head-42",
+        "f1_100ms": 0.3333333333333333,
+        "code_sha256": "871e95d27804cf30bfbf5991ae8a9b5fac053d6dff106348aedeeb3aed9ba50c"
+      },
+      {
+        "job": "exit_sft_repr-42",
+        "f1_100ms": 0.41509433962264153,
+        "code_sha256": "3dbc81e967dd166602f954cd0b9b631147843b4f62bedf412226489eee4a04b1"
+      },
+      {
+        "job": "tts_locked-frozen smc8 argmax",
+        "source": "runs/test_time_search/tts_locked-frozen/lock_frozen_a/frozen/finedance_test_fd_012_smc8_argmax.npy"
+      }
+    ],
+    "audio_sha256": "4b3e1be3a72e6c8e47f3cae5b8e0e36a149d89f0e7fc52ec56431cb0e139d5b8",
+    "start": 0,
+    "draw": 0
+  }
+]

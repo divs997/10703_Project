@@ -1,0 +1,3 @@
+job,policy,contrast,metric,delta,ci_lo,ci_hi,p_signflip,n_units,n_positive
+exit_dpo_head-43,exit_dpo_head,log KL(near)/KL(off),kl_rev,-0.0539075,-0.153163,0.0431007,0.359375,8,3
+exit_sft_head-43,exit_sft_head,log KL(near)/KL(off),kl_rev,-0.0247064,-0.15573,0.0980422,0.726562,8,5

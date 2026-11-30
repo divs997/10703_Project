@@ -1,0 +1,19 @@
+policy,contrast,metric,delta,ci_lo,ci_hi,p_signflip,n_units,n_positive
+frozen,train songs: F1 - phase_null,phase_gain,0.000620803,-0.0218494,0.0270362,0.96875,8,4
+frozen,train songs: matched - shift250,f1_100ms,-0.00917955,-0.0505671,0.0353032,0.703125,8,3
+exit_sft_head,train songs: F1 - phase_null,phase_gain,0.0501847,0.021603,0.0806736,0.0234375,8,7
+exit_sft_head,train songs: matched - shift250,f1_100ms,0.0565606,0.0174812,0.0919329,0.0390625,8,6
+exit_sft_head,train songs: gain policy - frozen,phase_gain,0.0495639,0.00275066,0.0922392,0.09375,8,6
+exit_sft_repr,train songs: F1 - phase_null,phase_gain,0.0506116,0.0349111,0.0674778,0.0078125,8,8
+exit_sft_repr,train songs: matched - shift250,f1_100ms,0.0634195,0.019331,0.108787,0.0546875,8,7
+exit_sft_repr,train songs: gain policy - frozen,phase_gain,0.0499908,0.0138512,0.0839868,0.0390625,8,7
+exit_dpo_head,train songs: F1 - phase_null,phase_gain,-0.00919582,-0.0212625,0.00271301,0.210938,8,3
+exit_dpo_head,train songs: matched - shift250,f1_100ms,-0.0467261,-0.0826236,-0.00409928,0.078125,8,1
+exit_dpo_head,train songs: gain policy - frozen,phase_gain,-0.00981663,-0.0386521,0.0176016,0.554688,8,3
+exit_dpo_repr,train songs: F1 - phase_null,phase_gain,-0.00426789,-0.0207847,0.010279,0.65625,8,3
+exit_dpo_repr,train songs: matched - shift250,f1_100ms,-0.0257594,-0.0463485,-0.00447291,0.0859375,8,2
+exit_dpo_repr,train songs: gain policy - frozen,phase_gain,-0.00488869,-0.0406217,0.0268189,0.8125,8,5
+exit_sft_head,train songs: DiD shift250 vs Frozen,f1_100ms,0.0657402,0.00238929,0.116764,0.078125,8,7
+exit_sft_repr,train songs: DiD shift250 vs Frozen,f1_100ms,0.072599,0.0266029,0.118548,0.0390625,8,6
+exit_dpo_head,train songs: DiD shift250 vs Frozen,f1_100ms,-0.0375466,-0.111043,0.0371826,0.398438,8,3
+exit_dpo_repr,train songs: DiD shift250 vs Frozen,f1_100ms,-0.0165798,-0.0638521,0.0281497,0.539062,8,3

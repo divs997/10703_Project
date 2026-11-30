@@ -1,0 +1,25 @@
+policy,contrast,metric,delta,ci_lo,ci_hi,p_signflip,n_units,n_positive
+exit_sft_head,policy - frozen,speed_distance,-0.0851386,-0.300541,0.135981,0.507812,8,4
+exit_sft_head,policy - frozen,pose_l2,0.00772046,-0.00385079,0.0173074,0.265625,8,6
+exit_sft_head,policy - frozen,pose_l2_shift,0.00755572,-0.00390251,0.0174098,0.273438,8,6
+exit_sft_head,policy - frozen,dist_k,-0.292983,-1.29422,0.762518,0.640625,8,4
+exit_sft_head,policy - frozen,dist_g,0.560584,-0.265587,1.41084,0.257812,8,6
+exit_sft_head,policy - frozen,mean_speed_spread,-0.0161446,-0.0395145,0.00936386,0.25,8,2
+exit_sft_repr,policy - frozen,speed_distance,-0.0764352,-0.293853,0.1365,0.539062,8,4
+exit_sft_repr,policy - frozen,pose_l2,0.00653593,-0.00755233,0.0211859,0.429688,8,4
+exit_sft_repr,policy - frozen,pose_l2_shift,0.00580041,-0.00694546,0.0187478,0.4375,8,4
+exit_sft_repr,policy - frozen,dist_k,-0.099582,-0.609974,0.492086,0.703125,8,3
+exit_sft_repr,policy - frozen,dist_g,1.08792,0.0175081,2.15701,0.125,8,6
+exit_sft_repr,policy - frozen,mean_speed_spread,-0.0221445,-0.0590258,0.00993561,0.328125,8,4
+exit_dpo_head,policy - frozen,speed_distance,-0.0558271,-0.244012,0.145441,0.632812,8,4
+exit_dpo_head,policy - frozen,pose_l2,-3.28975e-05,-0.00722002,0.00673158,0.992188,8,5
+exit_dpo_head,policy - frozen,pose_l2_shift,0.000398037,-0.00650079,0.00697879,0.90625,8,5
+exit_dpo_head,policy - frozen,dist_k,0.214015,-0.805016,1.4683,0.765625,8,3
+exit_dpo_head,policy - frozen,dist_g,-0.0833344,-0.603404,0.507253,0.789062,8,3
+exit_dpo_head,policy - frozen,mean_speed_spread,-0.00958249,-0.0408031,0.0215864,0.578125,8,4
+exit_dpo_repr,policy - frozen,speed_distance,-0.0300383,-0.191038,0.116517,0.75,8,4
+exit_dpo_repr,policy - frozen,pose_l2,0.000964588,-0.00559673,0.00822071,0.820312,8,4
+exit_dpo_repr,policy - frozen,pose_l2_shift,0.00103638,-0.00521007,0.00765615,0.796875,8,4
+exit_dpo_repr,policy - frozen,dist_k,0.262274,-0.48509,1.28934,0.773438,8,5
+exit_dpo_repr,policy - frozen,dist_g,-0.155248,-0.718217,0.310179,0.625,8,5
+exit_dpo_repr,policy - frozen,mean_speed_spread,-0.00290456,-0.0219261,0.0130852,0.8125,8,5

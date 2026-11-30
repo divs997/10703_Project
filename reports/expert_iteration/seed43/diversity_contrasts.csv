@@ -1,0 +1,13 @@
+policy,contrast,metric,delta,ci_lo,ci_hi,p_signflip,n_units,n_positive
+exit_sft_head,policy - frozen,speed_distance,0.203143,0.021843,0.397951,0.0859375,8,6
+exit_sft_head,policy - frozen,pose_l2,0.00417066,-0.0109217,0.0200817,0.632812,8,5
+exit_sft_head,policy - frozen,pose_l2_shift,0.00308653,-0.0118768,0.0182844,0.734375,8,5
+exit_sft_head,policy - frozen,dist_k,0.955151,-0.341782,2.15426,0.171875,8,6
+exit_sft_head,policy - frozen,dist_g,0.399107,-0.607253,1.35571,0.476562,8,6
+exit_sft_head,policy - frozen,mean_speed_spread,0.0263726,0.00197656,0.0535302,0.125,8,5
+exit_dpo_head,policy - frozen,speed_distance,-0.0686003,-0.258572,0.133086,0.53125,8,3
+exit_dpo_head,policy - frozen,pose_l2,-0.00398533,-0.0124806,0.0038316,0.4375,8,4
+exit_dpo_head,policy - frozen,pose_l2_shift,-0.00421858,-0.0124639,0.00323589,0.390625,8,4
+exit_dpo_head,policy - frozen,dist_k,0.288146,-0.431714,1.3149,0.78125,8,3
+exit_dpo_head,policy - frozen,dist_g,-0.394885,-1.0095,0.252181,0.289062,8,3
+exit_dpo_head,policy - frozen,mean_speed_spread,-0.0192051,-0.0474386,0.00882435,0.265625,8,3

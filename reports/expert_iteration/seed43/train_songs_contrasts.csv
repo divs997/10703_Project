@@ -1,0 +1,5 @@
+policy,contrast,metric,delta,ci_lo,ci_hi,p_signflip,n_units,n_positive
+frozen,train songs: F1 - phase_null,phase_gain,0.000620803,-0.0218494,0.0270362,0.96875,8,4
+frozen,train songs: matched - shift250,f1_100ms,-0.00917955,-0.0505671,0.0353032,0.703125,8,3
+exit_sft_head,train songs: F1 - phase_null,phase_gain,0.0233593,0.00374035,0.0379923,0.0546875,8,7
+exit_sft_head,train songs: gain policy - frozen,phase_gain,0.0227385,-0.00948651,0.0537947,0.203125,8,6

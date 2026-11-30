@@ -1,0 +1,3 @@
+kind,f1_100ms,f1_50ms,bas,alt_f1_100ms,phase_null,phase_gain,rms_jerk,stationary_fraction,root_travel,events_per_s,pi0_logp_per_step,n,songs,duplicate_pairs,songs_above_null,trajectories_above_null
+smc8,0.632394,0.381661,0.38886,0.583443,0.401941,0.230453,401.254,0.00521999,8.94419,1.86974,-0.645074,228,38,0,38,227
+frozen_n1,0.386729,0.217829,0.227817,0.440977,0.389213,-0.00248327,396.213,0.00737091,8.71481,1.78706,-0.583493,228,38,0,18,112

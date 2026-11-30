@@ -1,0 +1,4 @@
+job,policy,seed,kl_rev_seq_nats,kl_fwd_seq_nats,kl_rev_upper_share,top5pct_share,delta_entropy,argmax_agree,kl_near_beat,kl_off_beat,near_over_off,log_near_off_by_song,human_nll_ref,human_dnll_test,human_dnll_all,fd_kl_rev_seq_nats
+exit_dpo_head-43,exit_dpo_head,43,0.377831,0.380319,0.503711,0.439108,-0.00132815,0.990313,0.00257024,0.00262314,0.979835,"[-0.1938, 0.1477, -0.03, 0.0911, -0.2281, -0.2526, 0.0464, -0.0121]",8.05212,0.0156912,0.0150909,
+exit_sft_head-43,exit_sft_head,43,27.6096,26.6847,0.469971,0.479288,0.0201363,0.919323,0.18437,0.183555,1.00445,"[0.2215, -0.1581, -0.3271, 0.1497, -0.2542, 0.1324, 0.0192, 0.0189]",8.05212,-0.326586,-0.325044,
+frozen,frozen,,0,0,0,0,0,1,0,0,nan,[],8.05212,0,0,0

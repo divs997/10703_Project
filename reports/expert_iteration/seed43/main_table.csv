@@ -1,0 +1,6 @@
+panel,policy,label,seeds,f1_100ms,f1_50ms,bas,alt_f1_100ms,phase_null_f1_100,phase_gain,rms_jerk,stationary_fraction,root_travel,motion_events_per_s,duplicate_pairs,draws_per_song
+AIST++ reserved_test,frozen,Frozen N=1,1,0.40721,0.228291,0.224516,0.484752,0.405028,0.00218259,375.743,0.00547331,8.72889,1.75508,0,16
+AIST++ reserved_test,exit_sft_head,"ExIt-SFT+KL, head",1,0.403506,0.222238,0.219354,0.474534,0.405535,-0.0020291,389.461,0.0184724,9.05598,1.76445,0,16
+AIST++ reserved_test,exit_dpo_head,"ExIt-DPO+KL, head",1,0.417092,0.223374,0.225315,0.481361,0.409381,0.00771124,373.635,0.00705015,9.00877,1.77852,0,16
+FineDance-12,frozen,Frozen N=1,1,0.378108,0.202397,0.203885,0.445798,0.379594,-0.00148594,427.39,0.00326725,5.77001,1.65616,0,16
+FineDance-12,exit_sft_head,"ExIt-SFT+KL, head",1,0.37406,0.192306,0.198184,0.452566,0.377462,-0.00340264,433.859,0.0054306,5.70216,1.66149,0,16

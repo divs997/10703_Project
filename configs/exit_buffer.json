@@ -1,0 +1,44 @@
+{
+ "study": "exit_buffer",
+ "note": "ExIt Stage 1: locked SMC-8 operator (copied verbatim from configs/tts_locked.json lock_frozen_a/smc8) + matched Frozen N=1 on the 38 Track B expanded training songs only (configs/track_b_expanded_split.json).",
+ "critic_seed": 42,
+ "starts": [
+  [
+   436,
+   289
+  ],
+  [
+   179,
+   387
+  ]
+ ],
+ "scored_frames": [
+  8,
+  1208
+ ],
+ "temperature": 1.0,
+ "max_rows": 512,
+ "base_seed": 70303,
+ "buffer": {
+  "runs": 3,
+  "smc": {
+   "name": "smc8",
+   "kind": "smc",
+   "K": 8,
+   "H": 5,
+   "eta": 60.0,
+   "potential": "lookahead",
+   "margin": 40,
+   "resample": "ess",
+   "ess_frac": 0.5
+  },
+  "frozen": {
+   "name": "frozen_n1",
+   "kind": "bon",
+   "K": 1,
+   "bon_ns": [
+    1
+   ]
+  }
+ }
+}

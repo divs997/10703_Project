@@ -1,0 +1,18 @@
+stage,app_id,billed_usd,jobs
+Smoke 1 (stopped: fp64 checks too slow on T4),ap-2F7bd8o53lDoxZH2XP22kl,0.0461,smoke
+Smoke 2 (GPU verify OOM at check 5),ap-WaztaGdAUsJfFGVMXTvqoi,0.0672,smoke
+Smoke 3 GPU verify (index bug in check 7),ap-nCYZBlxMdHjdcqC6e9kg5a,0.0324,smoke_verify
+Smoke 3 throughput (AMP -> NaN) + Frozen T4 replay,ap-GAi0uXga5lTtanpAlRA4x4,0.0979,smoke_train
+Smoke 4 fp32 throughput,ap-e5DZmnmhJgg4bzcVbdSulH,0.0379,smoke_fp32
+GPU verification (all 23 checks pass),ap-bK8duPeJ5jyntUP1ESaTKa,0.0633,smoke_verify
+Stage 1 SMC-8 buffer + Frozen N=1 + pi0 cache,ap-rlLGcO0lQNFkCnWhseYkeU,0.6201,buffer
+Frozen validation baseline,ap-xA9NHoaN1fnjNiEJBY5aMr,0.0428,frozen_val
+"Stage 3 screen, head-only (4 runs)",ap-DVKvmjx1l9RHCqE7WxXr7c,0.8228,dpo_head_a-42;dpo_head_b-42;sft_head_a-42;sft_head_b-42
+"Stage 3 screen, music+LoRA (4 runs)",ap-ABYMoxZ3gREvHe2RsjM0HW,1.3030,dpo_repr_a-42;dpo_repr_b-42;sft_repr_a-42;sft_repr_b-42
+"Locked seed-43 training, head-only (2 runs)",ap-qnfile6WbWcTbfqajjgpoJ,0.3667,exit_dpo_head-43;exit_sft_head-43
+"Locked seed-43 training, music+LoRA (2 runs)",ap-jA8NPe8qjOWFxG2MjlnMKX,0.5735,exit_dpo_repr-43;exit_sft_repr-43
+"Stage 4 eval, seed-42 endpoints (4)",ap-WMtpBVwgsDKOP8WMfLstKb,0.6881,exit_dpo_head-42;exit_dpo_repr-42;exit_sft_head-42;exit_sft_repr-42
+"Stage 4 eval, Frozen training-song diagnostic",ap-Vqx838SOt2Th5UZNuoF2F1,0.0353,frozen
+"Stage 4 eval, seed-43 head-only (stopped, partial)",ap-5FKvvYL5WZI0wdrho7BvF2,0.2594,exit_dpo_head-43;exit_sft_head-43
+"Stage 4 eval, seed-43 music+LoRA (stopped, no output)",ap-wOMCbJ2IX0DcBHXOyuOtVZ,0.1288,exit_dpo_repr-43;exit_sft_repr-43
+TOTAL,,5.1853,

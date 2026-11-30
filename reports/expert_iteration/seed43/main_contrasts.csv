@@ -1,0 +1,35 @@
+panel,policy,contrast,metric,delta,ci_lo,ci_hi,p_signflip,n_units,n_positive,hier_ci_lo,hier_ci_hi
+AIST++ reserved_test,frozen,F1 - phase_null,phase_gain,0.00218259,-0.0129284,0.0192023,0.8125,8,3,,
+AIST++ reserved_test,exit_sft_head,F1 - phase_null,phase_gain,-0.0020291,-0.0164442,0.01019,0.820312,8,4,,
+AIST++ reserved_test,exit_dpo_head,F1 - phase_null,phase_gain,0.00771124,-0.0101923,0.0264263,0.460938,8,4,,
+AIST++ reserved_test,exit_sft_head,policy - frozen,f1_100ms,-0.00370443,-0.0331507,0.0234246,0.84375,8,4,-0.0398401,0.0300884
+AIST++ reserved_test,exit_sft_head,policy - frozen,f1_50ms,-0.00605308,-0.03131,0.0184032,0.671875,8,4,-0.0382743,0.0242566
+AIST++ reserved_test,exit_sft_head,policy - frozen,bas,-0.005162,-0.0286935,0.0185142,0.710938,8,4,-0.0338457,0.0222429
+AIST++ reserved_test,exit_sft_head,policy - frozen,alt_f1_100ms,-0.0102175,-0.0302254,0.0072419,0.398438,8,4,-0.0377357,0.0152212
+AIST++ reserved_test,exit_sft_head,policy - frozen,phase_gain,-0.00421168,-0.0328096,0.0176885,0.84375,8,5,-0.0387076,0.0260592
+AIST++ reserved_test,exit_sft_head,policy - frozen,phase_null_f1_100,0.000507256,-0.00962155,0.00995624,0.929688,8,5,-0.0113756,0.0117444
+AIST++ reserved_test,exit_sft_head,policy - frozen,rms_jerk,13.7184,-2.83342,33.6277,0.203125,8,6,-11.3746,39.9952
+AIST++ reserved_test,exit_sft_head,policy - frozen,stationary_fraction,0.0129991,-0.00015638,0.0315439,0.1875,8,4,-0.00303638,0.0374663
+AIST++ reserved_test,exit_dpo_head,policy - frozen,f1_100ms,0.00988175,-0.00350348,0.0249289,0.289062,8,5,-0.00970421,0.0307312
+AIST++ reserved_test,exit_dpo_head,policy - frozen,f1_50ms,-0.00491651,-0.0196343,0.00794242,0.578125,8,4,-0.0237856,0.0139511
+AIST++ reserved_test,exit_dpo_head,policy - frozen,bas,0.000798249,-0.00924496,0.0110964,0.882812,8,4,-0.0130575,0.015589
+AIST++ reserved_test,exit_dpo_head,policy - frozen,alt_f1_100ms,-0.00339053,-0.0150103,0.00833109,0.578125,8,4,-0.0207464,0.0138792
+AIST++ reserved_test,exit_dpo_head,policy - frozen,phase_gain,0.00552865,-0.0066002,0.0178614,0.453125,8,4,-0.0135482,0.0249295
+AIST++ reserved_test,exit_dpo_head,policy - frozen,phase_null_f1_100,0.0043531,-0.00126422,0.0101011,0.234375,8,4,-0.00375816,0.0124916
+AIST++ reserved_test,exit_dpo_head,policy - frozen,rms_jerk,-2.10785,-13.2227,7.5684,0.742188,8,4,-19.5317,13.3977
+AIST++ reserved_test,exit_dpo_head,policy - frozen,stationary_fraction,0.00157683,-0.00211765,0.00641811,0.75,8,2,-0.00368145,0.00906354
+AIST++ reserved_test,exit_dpo_head vs exit_sft_head,head: DPO - SFT,f1_100ms,0.0135862,-0.0156515,0.0437892,0.421875,8,4,,
+AIST++ reserved_test,exit_dpo_head vs exit_sft_head,head: DPO - SFT,phase_gain,0.00974033,-0.0131465,0.0345731,0.476562,8,4,,
+AIST++ reserved_test,exit_dpo_head vs exit_sft_head,head: DPO - SFT,bas,0.00596025,-0.0181539,0.03089,0.65625,8,4,,
+AIST++ reserved_test,exit_dpo_head vs exit_sft_head,head: DPO - SFT,alt_f1_100ms,0.00682701,-0.013611,0.027704,0.570312,8,4,,
+AIST++ reserved_test,exit_dpo_head vs exit_sft_head,head: DPO - SFT,f1_50ms,0.00113656,-0.0259715,0.028063,0.9375,8,4,,
+FineDance-12,frozen,F1 - phase_null,phase_gain,-0.00148594,-0.0127009,0.00890302,0.796875,12,6,,
+FineDance-12,exit_sft_head,F1 - phase_null,phase_gain,-0.00340264,-0.0189014,0.0119962,0.687012,12,6,,
+FineDance-12,exit_sft_head,policy - frozen,f1_100ms,-0.00404861,-0.023908,0.0166306,0.708008,12,5,-0.0325682,0.0243349
+FineDance-12,exit_sft_head,policy - frozen,f1_50ms,-0.0100911,-0.0244592,0.00399707,0.209473,12,5,-0.0320225,0.0119351
+FineDance-12,exit_sft_head,policy - frozen,bas,-0.00570121,-0.0199216,0.00867352,0.462402,12,5,-0.0255241,0.0138649
+FineDance-12,exit_sft_head,policy - frozen,alt_f1_100ms,0.00676818,-0.00971666,0.0233306,0.452148,12,6,-0.0166441,0.0301094
+FineDance-12,exit_sft_head,policy - frozen,phase_gain,-0.00191669,-0.020853,0.0181259,0.85498,12,5,-0.0287738,0.0251959
+FineDance-12,exit_sft_head,policy - frozen,phase_null_f1_100,-0.00213191,-0.00635581,0.00195522,0.354004,12,5,-0.00860985,0.00418801
+FineDance-12,exit_sft_head,policy - frozen,rms_jerk,6.46924,-16.7395,28.0217,0.596191,12,7,-22.632,34.8418
+FineDance-12,exit_sft_head,policy - frozen,stationary_fraction,0.00216335,-0.00333393,0.00880156,0.75,12,2,-0.00709756,0.0132618

@@ -1,0 +1,134 @@
+{
+ "study": "exit_locked",
+ "note": "Validation-only screen (seed 42). Selection rule fixed before any run: per arm family (sft_head, sft_repr, dpo_head, dpo_repr) pick the (config, epoch) maximizing mean over the 4 AIST++ validation songs of F1@100 - phase_null (8 CRN draws/song = 2 starts x 4, noise base diag-v1), subject to val stationary_fraction <= 0.02, val rms_jerk <= 1.15 x Frozen val, 0 duplicate pairs; ties (|diff| < 0.005) broken by larger val Delta_shift250 = F1(matched draws 0-1) - F1(+250 ms, 4 draws/song). SFT: 2 configs x 3 epochs; DPO: 2 configs x 1 epoch (one DPO epoch ~ 2.7 SFT epochs of compute). fp32 training (fp16 AMP overflowed to NaN in the T4 smoke). Budget-driven: draws reduced from 16 to 8 per song. Test panels never touched. LOCKED from screen_v1",
+ "selection": {
+  "metric": "val_matched.phase_gain",
+  "max_stationary": 0.02,
+  "max_jerk_ratio": 1.15,
+  "tie": 0.005
+ },
+ "buffer_dir": "runs/expert_iteration/buffer_v1/buffer",
+ "noise_base": "diag-v1",
+ "eval_batch": 32,
+ "val_conditions": [
+  {
+   "name": "val_matched",
+   "panel": "validation",
+   "draws": 4,
+   "kl": true
+  },
+  {
+   "name": "val_shift250",
+   "panel": "validation",
+   "draws": 2,
+   "shift": 15,
+   "kl": false
+  }
+ ],
+ "arms": {
+  "exit_sft_head": {
+   "units_per_batch": 8,
+   "k_chunk": 8,
+   "warmup_steps": 50,
+   "max_grad_norm": 1.0,
+   "amp": false,
+   "objective": "sft",
+   "adapt": "head",
+   "epochs": 3,
+   "lr_head": 0.0001,
+   "beta_kl": 0.02,
+   "eval_epochs": [
+    3
+   ],
+   "selected_from": "sft_head_b epoch 3"
+  },
+  "exit_sft_repr": {
+   "units_per_batch": 8,
+   "k_chunk": 8,
+   "warmup_steps": 50,
+   "max_grad_norm": 1.0,
+   "amp": false,
+   "lora": {
+    "rank": 8,
+    "alpha": 16
+   },
+   "objective": "sft",
+   "adapt": "repr",
+   "epochs": 3,
+   "lr_head": 0.0001,
+   "lr_music_trans": 3e-05,
+   "lr_lora": 0.001,
+   "beta_kl": 0.02,
+   "eval_epochs": [
+    3
+   ],
+   "selected_from": "sft_repr_b epoch 3"
+  },
+  "exit_dpo_head": {
+   "units_per_batch": 8,
+   "k_chunk": 8,
+   "warmup_steps": 50,
+   "max_grad_norm": 1.0,
+   "amp": false,
+   "objective": "dpo",
+   "adapt": "head",
+   "epochs": 1,
+   "lr_head": 3e-05,
+   "dpo_beta": 5.0,
+   "winner_nll": 0.15,
+   "beta_kl": 0.3,
+   "dpo_group": "song_start",
+   "eval_epochs": [
+    1
+   ],
+   "selected_from": "dpo_head_a epoch 1"
+  },
+  "exit_dpo_repr": {
+   "units_per_batch": 8,
+   "k_chunk": 8,
+   "warmup_steps": 50,
+   "max_grad_norm": 1.0,
+   "amp": false,
+   "lora": {
+    "rank": 8,
+    "alpha": 16
+   },
+   "objective": "dpo",
+   "adapt": "repr",
+   "epochs": 1,
+   "lr_head": 3e-05,
+   "lr_music_trans": 1e-05,
+   "lr_lora": 0.0003,
+   "dpo_beta": 5.0,
+   "winner_nll": 0.15,
+   "beta_kl": 0.3,
+   "dpo_group": "song_start",
+   "eval_epochs": [
+    1
+   ],
+   "selected_from": "dpo_repr_a epoch 1"
+  }
+ },
+ "seed42_from_screen": {
+  "exit_sft_head": {
+   "path": "runs/expert_iteration/screen_v1/sft_head_b-42/endpoint_e3.pt",
+   "vol_path": "runs/expert_iteration/screen_v1/sft_head_b-42/endpoint_e3.pt"
+  },
+  "exit_sft_repr": {
+   "path": "runs/expert_iteration/screen_v1/sft_repr_b-42/endpoint_e3.pt",
+   "vol_path": "runs/expert_iteration/screen_v1/sft_repr_b-42/endpoint_e3.pt"
+  },
+  "exit_dpo_head": {
+   "path": "runs/expert_iteration/screen_v1/dpo_head_a-42/endpoint_e1.pt",
+   "vol_path": "runs/expert_iteration/screen_v1/dpo_head_a-42/endpoint_e1.pt"
+  },
+  "exit_dpo_repr": {
+   "path": "runs/expert_iteration/screen_v1/dpo_repr_a-42/endpoint_e1.pt",
+   "vol_path": "runs/expert_iteration/screen_v1/dpo_repr_a-42/endpoint_e1.pt"
+  }
+ },
+ "seeds": [
+  42,
+  43
+ ]
+}

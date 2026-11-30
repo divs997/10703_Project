@@ -1,0 +1,11 @@
+panel,job,policy,seed,f1_100ms,phase_gain
+AIST++ reserved_test,frozen,frozen,,0.40721,0.00218259
+AIST++ reserved_test,exit_sft_head-42,exit_sft_head,42,0.398601,-0.00770421
+AIST++ reserved_test,exit_sft_repr-42,exit_sft_repr,42,0.400072,-0.00325087
+AIST++ reserved_test,exit_dpo_head-42,exit_dpo_head,42,0.412515,0.00817587
+AIST++ reserved_test,exit_dpo_repr-42,exit_dpo_repr,42,0.3985,-0.00296025
+FineDance-12,frozen,frozen,,0.378108,-0.00148594
+FineDance-12,exit_sft_head-42,exit_sft_head,42,0.400479,0.0208456
+FineDance-12,exit_sft_repr-42,exit_sft_repr,42,0.38182,0.00123015
+FineDance-12,exit_dpo_head-42,exit_dpo_head,42,0.376691,-0.00381111
+FineDance-12,exit_dpo_repr-42,exit_dpo_repr,42,0.383896,0.00334482

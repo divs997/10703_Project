@@ -1,0 +1,174 @@
+{
+ "summary": {
+  "smc8": {
+   "f1_100ms": 0.6323943015106134,
+   "f1_50ms": 0.38166066571520285,
+   "bas": 0.38885956940440963,
+   "alt_f1_100ms": 0.583443208420109,
+   "phase_null": 0.4019411470487224,
+   "phase_gain": 0.23045315446189088,
+   "rms_jerk": 401.25428521005733,
+   "stationary_fraction": 0.005219993269244838,
+   "root_travel": 8.944188279018068,
+   "events_per_s": 1.8697368421052638,
+   "pi0_logp_per_step": -0.6450741476493708,
+   "n": 228,
+   "songs": 38,
+   "duplicate_pairs": 0,
+   "songs_above_null": 38,
+   "trajectories_above_null": 227
+  },
+  "frozen_n1": {
+   "f1_100ms": 0.3867293060124824,
+   "f1_50ms": 0.21782919430866185,
+   "bas": 0.22781737292796012,
+   "alt_f1_100ms": 0.44097704852803404,
+   "phase_null": 0.38921257145467203,
+   "phase_gain": -0.002483265442189462,
+   "rms_jerk": 396.21286017434636,
+   "stationary_fraction": 0.007370908505626034,
+   "root_travel": 8.714809180351727,
+   "events_per_s": 1.787061403508772,
+   "pi0_logp_per_step": -0.5834933168238453,
+   "n": 228,
+   "songs": 38,
+   "duplicate_pairs": 0,
+   "songs_above_null": 18,
+   "trajectories_above_null": 112
+  }
+ },
+ "contrasts": [
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "f1_100ms",
+   "delta": 0.24566499549813078,
+   "ci_lo": 0.22514396818634266,
+   "ci_hi": 0.2658338157483727,
+   "p_signflip": 0.0,
+   "n_units": 38,
+   "n_positive": 38
+  },
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "f1_50ms",
+   "delta": 0.16383147140654095,
+   "ci_lo": 0.14610592960678256,
+   "ci_hi": 0.18100398151854488,
+   "p_signflip": 0.0,
+   "n_units": 38,
+   "n_positive": 38
+  },
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "bas",
+   "delta": 0.16104219647644952,
+   "ci_lo": 0.14271513947659367,
+   "ci_hi": 0.17839694870611175,
+   "p_signflip": 0.0,
+   "n_units": 38,
+   "n_positive": 38
+  },
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "alt_f1_100ms",
+   "delta": 0.1424661598920748,
+   "ci_lo": 0.12327100951802349,
+   "ci_hi": 0.1614401721569014,
+   "p_signflip": 0.0,
+   "n_units": 38,
+   "n_positive": 38
+  },
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "phase_null",
+   "delta": 0.012728575594050434,
+   "ci_lo": 0.006372637337141778,
+   "ci_hi": 0.01908172443528807,
+   "p_signflip": 0.00035,
+   "n_units": 38,
+   "n_positive": 28
+  },
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "phase_gain",
+   "delta": 0.23293641990408034,
+   "ci_lo": 0.21360711223440815,
+   "ci_hi": 0.2528265441385577,
+   "p_signflip": 0.0,
+   "n_units": 38,
+   "n_positive": 38
+  },
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "rms_jerk",
+   "delta": 5.041425035710915,
+   "ci_lo": -7.2872745354970325,
+   "ci_hi": 17.47029126150565,
+   "p_signflip": 0.4359,
+   "n_units": 38,
+   "n_positive": 22
+  },
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "stationary_fraction",
+   "delta": -0.002150915236381195,
+   "ci_lo": -0.011932458335162342,
+   "ci_hi": 0.0064273224763325984,
+   "p_signflip": 0.57688,
+   "n_units": 38,
+   "n_positive": 4
+  },
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "root_travel",
+   "delta": 0.2293790986663416,
+   "ci_lo": -0.21993429472571935,
+   "ci_hi": 0.6596788789880901,
+   "p_signflip": 0.32684,
+   "n_units": 38,
+   "n_positive": 19
+  },
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "events_per_s",
+   "delta": 0.08267543859649115,
+   "ci_lo": 0.03223684210526314,
+   "ci_hi": 0.13114035087719286,
+   "p_signflip": 0.00293,
+   "n_units": 38,
+   "n_positive": 31
+  },
+  {
+   "contrast": "smc8 - frozen_n1",
+   "metric": "pi0_logp_per_step",
+   "delta": -0.06158083082552542,
+   "ci_lo": -0.09621678620021334,
+   "ci_hi": -0.026826229319793442,
+   "p_signflip": 0.00191,
+   "n_units": 38,
+   "n_positive": 9
+  },
+  {
+   "contrast": "smc8: F1 - phase_null",
+   "metric": "phase_gain",
+   "delta": 0.23045315446189088,
+   "ci_lo": 0.21667422704492498,
+   "ci_hi": 0.24451708772231284,
+   "p_signflip": 0.0,
+   "n_units": 38,
+   "n_positive": 38
+  },
+  {
+   "contrast": "frozen_n1: F1 - phase_null",
+   "metric": "phase_gain",
+   "delta": -0.002483265442189462,
+   "ci_lo": -0.01248093807650965,
+   "ci_hi": 0.007313708966652248,
+   "p_signflip": 0.63348,
+   "n_units": 38,
+   "n_positive": 18
+  }
+ ],
+ "cpu_gpu_f1_max_err": 0.008156329651656746,
+ "buffer_dir": "runs/expert_iteration/buffer_v1/buffer"
+}

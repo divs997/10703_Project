@@ -1,0 +1,11 @@
+policy,contrast,metric,delta,ci_lo,ci_hi,p_signflip,n_units,n_positive
+frozen,matched - swapped,f1_100ms,0.000928615,-0.0511886,0.0528396,0.984375,8,4
+frozen,matched - shift250,f1_100ms,0.00102784,-0.018901,0.0166616,0.929688,8,6
+exit_sft_head,matched - swapped,f1_100ms,-0.00976836,-0.0476116,0.0305151,0.671875,8,4
+exit_sft_head,matched - shift250,f1_100ms,-0.0107547,-0.0367538,0.0154438,0.46875,8,4
+exit_dpo_head,matched - swapped,f1_100ms,0.028551,-0.0173726,0.0764151,0.320312,8,6
+exit_dpo_head,matched - shift250,f1_100ms,0.017032,-0.00370769,0.0385222,0.203125,8,5
+exit_sft_head,DiD vs Frozen (swap),f1_100ms,-0.010697,-0.0561777,0.0314087,0.703125,8,4
+exit_sft_head,DiD vs Frozen (shift250),f1_100ms,-0.0117825,-0.0461858,0.0224397,0.523438,8,4
+exit_dpo_head,DiD vs Frozen (swap),f1_100ms,0.0276223,-0.00550687,0.0639318,0.203125,8,5
+exit_dpo_head,DiD vs Frozen (shift250),f1_100ms,0.0160041,-0.0144359,0.051146,0.460938,8,5

@@ -1,0 +1,14 @@
+contrast,metric,delta,ci_lo,ci_hi,p_signflip,n_units,n_positive
+smc8 - frozen_n1,f1_100ms,0.245665,0.225144,0.265834,0,38,38
+smc8 - frozen_n1,f1_50ms,0.163831,0.146106,0.181004,0,38,38
+smc8 - frozen_n1,bas,0.161042,0.142715,0.178397,0,38,38
+smc8 - frozen_n1,alt_f1_100ms,0.142466,0.123271,0.16144,0,38,38
+smc8 - frozen_n1,phase_null,0.0127286,0.00637264,0.0190817,0.00035,38,28
+smc8 - frozen_n1,phase_gain,0.232936,0.213607,0.252827,0,38,38
+smc8 - frozen_n1,rms_jerk,5.04143,-7.28727,17.4703,0.4359,38,22
+smc8 - frozen_n1,stationary_fraction,-0.00215092,-0.0119325,0.00642732,0.57688,38,4
+smc8 - frozen_n1,root_travel,0.229379,-0.219934,0.659679,0.32684,38,19
+smc8 - frozen_n1,events_per_s,0.0826754,0.0322368,0.13114,0.00293,38,31
+smc8 - frozen_n1,pi0_logp_per_step,-0.0615808,-0.0962168,-0.0268262,0.00191,38,9
+smc8: F1 - phase_null,phase_gain,0.230453,0.216674,0.244517,0,38,38
+frozen_n1: F1 - phase_null,phase_gain,-0.00248327,-0.0124809,0.00731371,0.63348,38,18

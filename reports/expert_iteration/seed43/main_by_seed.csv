@@ -1,0 +1,6 @@
+panel,job,policy,seed,f1_100ms,phase_gain
+AIST++ reserved_test,frozen,frozen,,0.40721,0.00218259
+AIST++ reserved_test,exit_sft_head-43,exit_sft_head,43,0.403506,-0.0020291
+AIST++ reserved_test,exit_dpo_head-43,exit_dpo_head,43,0.417092,0.00771124
+FineDance-12,frozen,frozen,,0.378108,-0.00148594
+FineDance-12,exit_sft_head-43,exit_sft_head,43,0.37406,-0.00340264
