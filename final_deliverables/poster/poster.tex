@@ -1,0 +1,165 @@
+% 10-703 poster, 48 x 36 in landscape. Compile from this directory:  pdflatex poster.tex
+% Content blueprint: poster_layout_and_content.md. Figures: ../figures (scripts/final_figures.py).
+% Table: ../tables/tab_poster_master.tex (scripts/final_tables.py). Numbers: scripts/verify_final_numbers.py.
+\documentclass[final,t]{beamer}
+\usepackage[size=custom,width=121.92,height=91.44,scale=1.0]{beamerposter}   % 48 in x 36 in
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{muted}{HTML}{5F6368}
+\definecolor{wash}{HTML}{F3F5F7}
+\definecolor{oiblue}{HTML}{0072B2}
+\definecolor{oired}{HTML}{D55E00}
+\definecolor{oigreen}{HTML}{009E73}
+\definecolor{oiorange}{HTML}{E69F00}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamersize{text margin left=2.2cm,text margin right=2.2cm}
+\setbeamertemplate{itemize item}{\raisebox{0.18em}{\rule{0.42em}{0.42em}}}
+\setbeamercolor{itemize item}{fg=muted}
+\setlength{\leftmargini}{1.15em}
+\graphicspath{{../figures/}}
+
+\newcommand{\body}{\fontsize{31}{39}\selectfont}
+\newcommand{\tablesize}{\fontsize{24}{30}\selectfont\setlength{\tabcolsep}{8pt}}
+\newcommand{\key}[1]{\textbf{\textcolor{oired}{#1}}}
+\newcommand{\mt}{\texttt{music\_trans}}
+
+% Section box: coloured title bar, white body.
+\newtcolorbox{sect}[2][ink]{enhanced, colback=white, colframe=#1, colbacktitle=#1, coltitle=white,
+  fonttitle=\bfseries\fontsize{40}{46}\selectfont, title={#2}, boxrule=2.2pt, arc=10pt,
+  left=20pt, right=20pt, top=16pt, bottom=16pt, toptitle=11pt, bottomtitle=11pt, before skip=0pt, after skip=22pt}
+\newtcolorbox{take}[1][oired]{enhanced, colback=#1!9!white, colframe=#1, boxrule=0pt, leftrule=9pt, arc=0pt,
+  left=18pt, right=14pt, top=10pt, bottom=10pt, before skip=12pt, after skip=4pt}
+
+\begin{document}
+\begin{frame}[t]
+\vspace{1.5cm}
+
+% ------------------------------------------------------------------ header
+\begin{tcolorbox}[enhanced, colback=ink, colframe=ink, arc=10pt, boxrule=0pt, left=36pt, right=36pt, top=24pt, bottom=24pt, after skip=26pt]
+\begin{minipage}[c]{0.72\linewidth}
+{\color{white}\bfseries\fontsize{82}{94}\selectfont Steer, Don't Retrain\par}
+\vspace{0.35cm}
+{\color{white}\fontsize{43}{52}\selectfont Why RL fine-tuning fails to make a dance model follow the beat,\\ and how test-time causal SMC does it with frozen weights\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.26\linewidth}\raggedleft
+{\color{white}\fontsize{34}{42}\selectfont [Team member names]\par}
+\vspace{0.25cm}
+{\color{white!75!ink}\fontsize{28}{35}\selectfont 10-703 Deep Reinforcement Learning\\ Carnegie Mellon University, Fall 2026\par}
+\end{minipage}
+\end{tcolorbox}
+
+\begin{columns}[t,totalwidth=\textwidth]
+% ================================================================== column 1
+\begin{column}{0.325\textwidth}\body
+
+\begin{sect}{1\quad Motivation}
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item Pretrained dance generators move plausibly, not musically. \textbf{Can deep RL make Bailando++ dance on the beat} without losing variety or motion quality?
+\item Tested on \textbf{8 music-disjoint AIST++ songs} and \textbf{12 zero-shot FineDance tracks}.
+\item We expected a ranking of RL methods. We found a diagnosis, and a better tool.
+\end{itemize}
+\end{sect}
+
+\begin{sect}[oiblue]{2\quad Method: one beat verifier, two ways to use it}
+\centering\includegraphics[width=\linewidth]{fig1_method_overview.pdf}\par\vspace{8pt}
+\raggedright
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item \textbf{Exact credit assignment:} the decoder sees 198 frames back and the beat detector adds 22, so a reward is final \key{220 frames} after its token.
+\item \textbf{A. Train} (six DRL families), sample once.\quad \textbf{B. Steer} $K$ particles of the \emph{frozen} model toward $\pi^*(x)\propto\pi_0(x)\,e^{\eta R(x)}$.
+\end{itemize}
+\end{sect}
+
+\begin{sect}{3\quad Measure before you believe}
+\centering\includegraphics[width=\linewidth]{fig2_evaluation_illusion_and_ceiling.pdf}\par\vspace{8pt}
+\raggedright
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item \textbf{16-draw common random numbers:} every policy gets the same sampling noise.
+\item \textbf{Phase null:} same dance, shifted beats. Chance F1@100 is about \key{0.405}.
+\item \textbf{Causal and held-out checks:} delay or swap the music; score with an unseen beat detector; accent coupling validated on human dancers.
+\end{itemize}
+\begin{take}
+Our 3-draw ``wins'' (DPO 0.425 vs Frozen 0.410) and ``diversity collapse'' were sampling noise.
+\end{take}
+\end{sect}
+\end{column}
+
+% ================================================================== column 2
+\begin{column}{0.325\textwidth}\body
+
+\begin{sect}[oired]{4\quad Result: no trained policy locks to new music}
+\centering\includegraphics[width=\linewidth]{fig6_hypothesis_elimination_summary.pdf}\par\vspace{8pt}
+\raggedright
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item Every single-pass policy is within \key{$+$0.008} F1 of its phase null. Human dancers: \key{$+$0.055}.
+\end{itemize}
+\end{sect}
+
+\begin{sect}[oired]{5\quad The smoking gun: seen vs unseen songs}
+\centering\includegraphics[width=\linewidth]{fig3_exit_generalization_bottleneck.pdf}\par\vspace{8pt}
+\raggedright
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item Students distilled from the SMC-8 teacher lock to \textbf{training songs}: \key{$+$0.050} (head only) and \key{$+$0.051} (\mt{} + LoRA). A 250\,ms delay removes it.
+\item On \textbf{unseen songs}: about zero, for both.
+\end{itemize}
+\begin{take}
+The bottleneck is cross-song generalization from 38 training songs.
+\end{take}
+\end{sect}
+
+\begin{sect}{Scoreboard: beat F1@100 on held-out music}
+\centering\vspace{6pt}{\tablesize
+\input{../tables/tab_poster_master.tex}\par
+\vspace{6pt}{\color{muted}\fontsize{21}{26}\selectfont Trained rows: 16-draw CRN. Search rows: 3 independent runs, vs plain sampling on the same slots.\par}}
+\end{sect}
+\end{column}
+
+% ================================================================== column 3
+\begin{column}{0.325\textwidth}\body
+
+\begin{sect}[oired]{6\quad Result: steering the frozen model works}
+\centering\includegraphics[width=\linewidth]{fig4_smc_scaling_and_guardrails.pdf}\par\vspace{8pt}
+\raggedright
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item Causal SMC-8, zero weight updates: \key{0.417 $\rightarrow$ 0.632} on AIST++ (8/8 songs), \key{0.408 $\rightarrow$ 0.649} on FineDance-12 (12/12).
+\item About \textbf{60\%} of the gain transfers to an unseen detector; jerk and diversity hold; 0 duplicates.
+\item \textbf{7.3 GPU-seconds} for a 20\,s dance: faster than real time.
+\item The lookahead twist adds \key{$+$0.065} over strict zero-leakage SMC. Stacking a trained policy under SMC adds nothing.
+\end{itemize}
+\end{sect}
+
+\begin{sect}{7\quad What beat F1 hides}
+\centering\includegraphics[width=\linewidth]{fig5_musicality_and_ood_mechanism.pdf}\par\vspace{8pt}
+\raggedright
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item Humans hit musical accents (\key{0.125}); every model is at \key{0.00}.
+\item Only human demonstrations transfer out of domain: BC \key{$+$0.015} F1 ($p{=}0.006$); demos through \mt{} \key{$+$0.022} accent ($p{=}0.005$).
+\item Zero-shot transfer tracks human likelihood: Spearman $\rho = -0.76$ ($p{=}0.011$).
+\end{itemize}
+\end{sect}
+
+\begin{sect}[oigreen]{8\quad Impact}
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item \textbf{Before trusting an RL gain:} find the metric's chance level, add a phase null, share the sampling noise.
+\item \textbf{If the verifier is cheap, steer at test time first.} Search has nothing to generalize.
+\item \textbf{Open:} SMC-8 (0.632) is more beat-locked than humans (0.436). Musical or metronomic? Human video study in progress.
+\item \textbf{Next:} more training songs or a beat-relative inductive bias for amortized policies; accent-aware SMC potentials.
+\end{itemize}
+\begin{take}[oigreen]
+See and hear it: side-by-side videos with synchronized audio are playing on the laptop.
+\end{take}
+\vspace{8pt}
+{\color{muted}\fontsize{22}{27}\selectfont Limits: 8 + 12 test songs; the verifier is close to the metric; one seed for the \mt{} + LoRA student. Total compute: \$49.26.\par}
+\end{sect}
+\end{column}
+\end{columns}
+\end{frame}
+\end{document}

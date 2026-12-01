@@ -1,0 +1,444 @@
+% 10-703 final project report. Compile from this directory:
+%   latexmk -pdf main.tex        (or: pdflatex main; bibtex main; pdflatex main; pdflatex main)
+% Figures are produced by scripts/final_figures.py, tables by scripts/final_tables.py, and every number in
+% the text is checked against reports/ by scripts/verify_final_numbers.py.
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,margin=0.78in,columnsep=0.28in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newcommand{\mt}{\texttt{music\_trans}}
+\newcommand{\gh}{\texttt{gpt\_head}}
+\newcommand{\gb}{\texttt{gpt\_base}}
+\newcommand{\pio}{\pi_0}
+\newcommand{\tbd}[1]{\textcolor{red!70!black}{\textbf{[TBD: #1]}}}
+\setlist{nosep,leftmargin=1.2em}
+\graphicspath{{../figures/}}
+\raggedbottom
+\newcommand{\tbdcell}{\textcolor{red!70!black}{\textbf{TBD}}}
+
+\title{\vspace{-1.5em}\textbf{Steer, Don't Retrain: Diagnosing RL Fine-Tuning and\\ Test-Time Causal SMC for Beat-Synchronized Dance Generation}}
+\author{[Team member names]\\{\small 10-703 Deep Reinforcement Learning, Carnegie Mellon University, Fall 2026}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study whether reinforcement learning can make a pretrained autoregressive dance generator, Bailando++, move on the beat without losing movement quality or variety. Six post-training families (actor-critic with causal GAE, critic-free PPO with a leave-one-out baseline, advantage-weighted regression, quality-gated online DPO, musicality RL through an unfrozen music encoder, and Expert Iteration) all learn their training reward, and none produces a single-pass policy that is phase-locked to held-out music: under a 16-draw common-random-number evaluation every trained policy sits within $+0.008$ F1@100\,ms of a shifted-beat phase null, where human dancers sit $+0.055$ above it. Earlier 3-draw ``wins'' and ``diversity collapses'' were sampling noise. We eliminate four explanations in turn: the tokenizer, the support of the pretrained prior, noisy policy gradients, and a frozen music representation. What remains is cross-song generalization from 38 training songs: students distilled from a phase-locked teacher lock, causally, to music they were trained on ($+0.050$ and $+0.051$ with and without an unfrozen representation) and to nothing else. In contrast, steering the \emph{frozen} policy at test time with a causal, lookahead-twisted sequential Monte Carlo sampler raises F1@100 from $0.417$ to $0.632$ on AIST++ ($8/8$ songs) and from $0.408$ to $0.649$ on zero-shot FineDance ($12/12$ tracks), transfers about 60\% of the gain to an unseen beat detector, preserves diversity, and costs $7.3$ GPU-seconds for a 20\,s dance. The only reliable single-pass gains are out of domain and come from human demonstrations. The steered dances are more beat-locked than human dancers ($0.436$), so whether they read as musical or metronomic is left to a human study.
+\end{abstract}
+
+\section{Introduction}
+
+Music-conditioned dance generators such as Bailando and Bailando++ \citep{siyao2022bailando,siyao2023bailandopp} produce plausible, varied full-body motion, but plausible is not the same as musical. A dance that ignores the beat looks wrong to any viewer, and beat alignment is the first thing practitioners want to improve after pretraining. Reinforcement learning is the obvious tool: the original Bailando already fine-tuned its GPT with an actor-critic beat reward, and RL fine-tuning of pretrained sequence models is established practice in music \citep{jaques2017sequencetutor,cideron2024musicrl} and other generative domains \citep{black2024ddpo}. The practical question for this project was therefore modest: which deep RL method best improves beat synchronization of Bailando++ while preserving movement diversity and motion quality, on music-disjoint AIST++ songs \citep{li2021aist} and on zero-shot FineDance \citep{li2023finedance}?
+
+The answer turned out to be more interesting than a ranking. Across ten experimental phases and \$49.26 of T4 compute, every RL method we tried learned its training reward, and none of them made the single-pass policy follow held-out music. Establishing that took more care than running the methods did. The standard metric, beat F1 at 100\,ms, has a chance level of about $0.405$ for a dancer with the right tempo and random phase, and with three samples per prompt its sampling noise is larger than every effect we were chasing. Our own mid-project tables contained ``wins'' and a ``diversity collapse'' that disappeared when we re-evaluated with more draws and shared sampling noise.
+
+This report is organised as a diagnosis, not a lab log. We ask why amortized RL fails here, test each candidate explanation directly, and show that the failure is not in the tokenizer, the prior, the optimizer or the representation. It is a generalization failure across songs. We then show that the same reward, used at test time to steer samples from the frozen model, achieves what training could not.
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item \textbf{Exact causal credit assignment.} We measure the frozen decoder's backward receptive field (198 frames) and the beat detector's delay (22 frames), giving an exact 220-frame causal delay, and build a per-step beat reward with verified zero future leakage (Section~\ref{sec:causal}).
+\item \textbf{A systematic comparison of six post-training families} under one frozen protocol, with ablations that isolate the bottleneck: cross-song generalization from 38 songs (Sections~\ref{sec:methods}, \ref{sec:results}).
+\item \textbf{An evaluation protocol that separates signal from noise}: 16-draw Gumbel-max common random numbers, shifted-beat phase nulls, causal music shift and swap interventions, a held-out beat detector, and a new \emph{accent coupling} metric validated on held-out human dancers (Section~\ref{sec:eval}).
+\item \textbf{Test-time causal SMC.} A lookahead-twisted, ESS-gated particle sampler that targets $\pi^*(x)\propto\pio(x)\exp(\eta R(x))$ with zero weight updates and reaches $+0.215$ and $+0.241$ F1@100 on AIST++ and FineDance-12 at $K{=}8$ (Sections~\ref{sec:smc}, \ref{sec:search}).
+\end{itemize}
+
+\section{Background and Related Work}
+
+\paragraph{Dance generation.} AIST++ \citep{li2021aist}, built on the AIST Dance Database \citep{tsuchida2019aist}, pairs 3D motion with music for ten street-dance genres and introduced the beat alignment score. Bailando \citep{siyao2022bailando} tokenizes upper- and lower-body pose with a VQ-VAE \citep{oord2017vqvae} and trains a cross-conditional GPT over the tokens, then fine-tunes it with an actor-critic beat reward; Bailando++ \citep{siyao2023bailandopp} extends the tokenizer and model. Diffusion models such as EDGE \citep{tseng2023edge} are the main alternative. FineDance \citep{li2023finedance} adds longer sequences and more genres; we use it only as a zero-shot test set.
+
+\paragraph{RL fine-tuning of generative sequence models.} Sequence Tutor \citep{jaques2017sequencetutor} fine-tunes a pretrained music model with RL while a KL term keeps it close to the pretrained prior; MusicRL \citep{cideron2024musicrl} aligns a music generator to human preferences; RL-Duet \citep{jiang2020rlduet} uses actor-critic with generalized advantage estimation for accompaniment. For dance, E3D2 \citep{wang2024e3d2} learns a reward model from automatically ranked demonstrations. Our training methods are standard: REINFORCE \citep{williams1992reinforce} with a leave-one-out group baseline \citep{kool2019buy4} (the idea behind GRPO \citep{shao2024grpo}), PPO \citep{schulman2017ppo}, GAE \citep{schulman2016gae}, advantage-weighted regression \citep{peng2019awr}, DPO \citep{rafailov2023dpo} and LoRA adapters \citep{hu2022lora}.
+
+\paragraph{Search, distillation and control as inference.} Expert Iteration and AlphaZero \citep{anthony2017exit,silver2018alphazero} alternate a slow search ``expert'' with a fast network that imitates it. Reward-tilted sampling $\pi^*\propto\pio\exp(\eta R)$ is the control-as-inference view of RL \citep{levine2018inference}, and sequential Monte Carlo \citep{delmoral2006smc} is a standard way to sample from it. Twisted SMC \citep{zhao2024twisted} and SMC steering \citep{lew2023smcsteering} apply this to language models, where a ``twist'' is an intermediate potential that anticipates the final reward.
+
+\paragraph{Evaluation.} Deep RL results are known to be fragile to seeds and to small evaluation samples \citep{henderson2018matters,agarwal2021precipice}. Common random numbers through the Gumbel-max trick \citep{maddison2014astar} let two policies be compared on identical sampling noise.
+
+\paragraph{Key delta.} Prior RL-for-dance work reports that fine-tuning raises a beat score. We (i) re-validate that claim for Bailando++ and find it does not hold once the metric's chance level and sampling noise are controlled; (ii) add what earlier work lacked, namely phase nulls, causal music interventions, a held-out detector and a human-validated accent metric; (iii) measure the decoder's exact causal delay instead of assuming terminal credit; and (iv) show that the same verifier used as an SMC potential at test time, with a lookahead twist that is specific to this decoder's delay, succeeds where six amortized methods fail. We do not claim a new RL algorithm; the contribution is the diagnosis and the test-time alternative.
+
+\section{Problem Formulation}
+
+\subsection{MDP and assumptions}
+\label{sec:mdp}
+Bailando++ (Fig.~\ref{fig:method}) maps 55-dimensional music features at 60\,Hz through a music encoder (\mt), a six-block GPT trunk (\gb) and a six-block head (\gh) to two categorical distributions over 512 upper-body and 512 lower-body pose codes. One token pair covers 8 frames (133\,ms). A frozen \texttt{SepVQVAER} decoder $D$ turns the token sequence into 3D joint positions.
+
+We treat generation as an episodic MDP. The state $s_t$ is the music together with the token history $a_{<t}$; the action $a_t=(a_t^{\mathrm{up}},a_t^{\mathrm{low}})$ is sampled from $\pi_\theta(a_t\mid s_t)=\pi_\theta^{\mathrm{up}}\pi_\theta^{\mathrm{low}}$; transitions append the tokens deterministically; an AIST++ episode has $T{=}150$ actions (20\,s, frames $[8,1208)$) and a FineDance episode covers frames $[8,712)$ (12\,s). The reward is a function of the decoded motion $x=D(a_{0:T})$ and the music beat track. The discount is $1$ unless stated.
+
+\emph{Assumptions.} (A1) The decoder and beat detector are fixed, so reward depends on the policy only through tokens. (A2) The music beat track is available for the whole clip before generation (offline choreography). (A3) Songs, not rollouts, are the unit of generalization and of statistical inference. (A4) Unless a method says otherwise, only \gh\ is trained; \mt, \gb\ and $D$ are frozen and fingerprint-checked.
+
+\subsection{Exact causal credit assignment}
+\label{sec:causal}
+A beat reward cannot be credited to the action that just produced a token, because $D$ is convolutional and the beat detector smooths. We measured the dependence instead of guessing it. Mutating every generated token at index $\ge k_0$ for several cut-offs $k_0$ leaves decoded frames below $8k_0-198$ bit-identical: the decoder's backward receptive field is exactly \textbf{198 frames}, constant across cut-offs. The motion-beat detector adds one frame of differencing, a 20-frame Gaussian radius ($\sigma{=}5$, truncated at $4\sigma$) and one frame for the extremum test, or 22 frames. A motion event is therefore final exactly \textbf{220 frames} (3.67\,s, 27.5 tokens) after its frame is first generated.
+
+This gives a causal local reward. Each music beat $b$ contributes $\tfrac{1}{N_b}\!\left[0.5\cdot\mathbf{1}(d\le 6)+0.5\,e^{-d^2/18}\right]$, where $d$ is the distance in frames to the nearest motion event, at its finalization step $t_b=\min\!\left(T{-}1,\lfloor (b+9+220)/8\rfloor-1\right)$; unmatched or duplicate motion events cost $0.25/N_b$ at theirs. CPU mutation tests confirm a maximum prefix leak of exactly zero, and the summed local reward correlates $0.978$ with terminal F1@100 and $0.917$ with BAS over 168 validation rollouts, so it is a faithful per-step decomposition and not a new objective.
+
+\subsection{Metrics}
+\label{sec:metrics}
+\emph{Motion events} are strict local minima of the mean joint speed after Gaussian smoothing ($\sigma{=}5$ frames). \emph{F1@100} is the F1 score of a maximum-cardinality one-to-one matching between music beats and motion events within $\pm100$\,ms (6 frames); F1@50 uses $\pm50$\,ms. \emph{BAS} is the mean Gaussian proximity ($\sigma{=}3$ frames) of each music beat to its nearest motion event. \emph{Alt-F1} recomputes F1@100 with an end-effector detector (ankles, wrists, head) that no training reward or search potential ever sees.
+
+Two musicality metrics go beyond beat matching. \emph{Accent coupling} is the negative Pearson correlation between the audio onset-flux envelope and body speed, both band-passed at $\sigma{=}50$\,ms, at lag 0: dancers slow or ``hit'' on accents. \emph{Groove PLV} is the phase-locking value of speed to the beat phase.
+
+\emph{Guardrails.} Quality: RMS jerk, stationary fraction, root travel and motion events per second. Diversity among same-prompt draws: speed-signature distance, per-frame pose L2, and exact-duplicate counts.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig1_method_overview.pdf}
+\caption{\textbf{Two ways to use one beat verifier.} Top: the Bailando++ generator and its measured causal delay. (A) Amortized training-time RL updates the policy weights and samples once. (B) Test-time causal SMC leaves the weights frozen and steers $K$ particles with the same verifier, scoring each chunk as soon as it is generated (lookahead twist) and resampling only when the effective sample size drops.}
+\label{fig:method}
+\end{figure*}
+
+\section{Methods}
+\label{sec:methods}
+All methods share the released Bailando++ weights \citep{bailandoppcode}, the frozen decoder, and a forward-KL anchor $\beta\,\mathrm{KL}(\pio\,\|\,\pi_\theta)$ to the pretrained policy $\pio$, in the spirit of KL-control \citep{jaques2017sequencetutor}. Training music is always disjoint from the 4 validation songs, the 8 reserved-test songs and FineDance.
+
+\subsection{Six amortized post-training families}
+\textbf{(1) Actor-critic with causal GAE.} The released critic was miscalibrated, so we first fit it with the actor frozen (25 epochs on 48 $\pio$ rollouts), then train with the causal local reward and GAE ($\gamma{=}0.995$, $\lambda{=}0.97$) under a PPO clip.
+
+\textbf{(2) Critic-free PPO with a causal leave-one-out baseline.} For $G{=}8$ draws that share a song and start, the advantage of draw $i$ is its return-to-go minus the mean of the other $G{-}1$ draws \citep{kool2019buy4}, computed per step from the causal reward. Updates use PPO-clip ($\epsilon{=}0.2$, 3 epochs of 4 minibatches) with a target-KL stop.
+
+\textbf{(3) Advantage-weighted regression} \citep{peng2019awr} with causal-GAE advantages on policy rollouts, plus likelihood on 105 human clips from 38 songs covering all ten AIST++ genres.
+
+\textbf{(4) Quality-gated online DPO.} Each round samples 16 rollouts (4 prompts $\times$ 4 draws), discards those that fail a multi-axis motion-quality gate (jerk, stationary fraction, root travel, event rate relative to group medians), ranks the rest by a composite beat score, and applies $-\log\sigma\!\left(\beta_{\mathrm{dpo}}\,\Delta_\theta(y_w,y_l)\right)$ to winner/loser pairs \citep{rafailov2023dpo}, where $\Delta_\theta$ is the sequence-normalized log-ratio margin against $\pio$. A matched \emph{filtered-BC} arm and a variant with rhythm-curated demonstrations are ablations.
+
+\textbf{(5) Musicality RL.} Online DPO on a composite of beat score, accent coupling and groove PLV, each scaled by its within-group standard deviation, inside the same quality gate. Three adaptation modes are compared: \gh\ only, unfrozen \mt, and rank-8 LoRA on \gb. A human-demonstration anchor (likelihood on 45 accent-curated clips) is an optional term, and a demo-only arm isolates it.
+
+\textbf{(6) Expert Iteration (ExIt).} The locked SMC-8 sampler of Section~\ref{sec:smc} generates 228 dances on the 38 training songs. Students minimise $-\log\pi_\theta(a^*\mid s)+\beta\,\mathrm{KL}(\pio\|\pi_\theta)$ on teacher states (ExIt-SFT), or a DPO loss with the teacher as winner and a matched Frozen sample as loser (ExIt-DPO). A $2{\times}2$ design crosses the objective with the trainable set: \gh\ alone, or \gh\ with unfrozen \mt\ and rank-8 LoRA on every linear layer of \gb.
+
+\emph{Baselines.} Frozen Bailando++; behaviour cloning on 16 human clips (BC only); human dancers scored raw and after VQ reconstruction; and, for search, quality-gated Best-of-$N$ at matched token budgets.
+
+\subsection{Test-time causal SMC}
+\label{sec:smc}
+Amortized RL asks the policy to memorise a mapping from music to beat-locked motion. Control as inference asks only for samples from the reward-tilted prior $\pi^*(x)\propto\pio(x)\exp(\eta R(x))$, which can be drawn for one song at a time without touching the weights.
+
+Algorithm~\ref{alg:smc} advances $K$ particles in lock-step. Every $H$ tokens it decodes all prefixes, evaluates a prefix potential $S_c$, and reweights by $\exp(\eta(S_c-S_{c-1}))$. Because the last checkpoint scores the complete sequence exactly, the increments telescope to $\exp(\eta S_{\mathrm{final}})$ whatever the intermediate potentials are: they change the variance of the sampler, not its target.
+
+The choice of potential matters because of the 220-frame delay. A \emph{strict causal} potential scores only events finalized before frame $8n-220$ for a prefix of $n$ tokens. It has zero leakage, but with chunks of a few tokens its increment is decided almost entirely by tokens generated before the previous checkpoint, so siblings duplicated at the last resampling receive nearly identical weights and steering lags a full delay behind. Our \emph{lookahead twist} scores the provisional decode up to frame $8n-40$. The provisional score is not final, but it correlates $0.995$ with the final one at this margin, and it evaluates the chunk that was just generated. Resampling is systematic and happens only when the effective sample size falls below $K/2$. The output is the final particle that maximises the exact verifier, matching how Best-of-$N$ selects; a posterior draw is reported as an ablation.
+
+The verifier is the same in search and in the Track~B training reward: candidates must pass the quality gate and are ranked by $R=0.7\,\mathrm{F1@100}+0.3\,\mathrm{BAS}$. F1@50, Alt-F1, the normalized bin score and all diversity metrics are held out from it. The configuration ($K{=}8$, $H{=}5$, $\eta{=}60$, margin 40) was selected on validation and training-side songs and locked before any test panel was opened.
+
+\begin{algorithm}[t]
+\caption{Causal SMC steering of a frozen policy}
+\label{alg:smc}
+\small
+\begin{algorithmic}[1]
+\Require frozen $\pio$, decoder $D$, verifier score $S(\cdot)$, particles $K$, chunk $H$, temperature $\eta$, lookahead margin $m$
+\State initialise $K$ prefixes $x^{(k)}$; $w^{(k)}\gets 1/K$; $S^{(k)}_{0}\gets 0$
+\For{checkpoint $c=1,\dots,\lceil T/H\rceil$}
+  \State extend every $x^{(k)}$ by $H$ tokens sampled from $\pio$
+  \State decode prefixes; $S^{(k)}_{c}\gets$ score of events up to frame $8n-m$
+  \State \hspace{1em}(exact full-sequence score at the last checkpoint)
+  \State $w^{(k)}\gets w^{(k)}\exp\!\big(\eta\,(S^{(k)}_{c}-S^{(k)}_{c-1})\big)$; normalise
+  \If{$\mathrm{ESS}(w)<K/2$}
+     \State systematic resampling; $w^{(k)}\gets 1/K$
+  \EndIf
+\EndFor
+\State \Return the particle with the highest gated verifier score
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Evaluation protocol}
+\label{sec:eval}
+\textbf{Splits.} 38 training songs (105 human clips, 10 genres); 4 validation songs; 8 AIST++ \emph{reserved-test} songs never used for training or selection; 12 FineDance tracks, zero-shot.
+
+\textbf{High-draw CRN.} Single-pass policies are evaluated with 16 draws per song (2 fixed start-token pairs $\times$ 8 draws). Sampling uses Gumbel-max common random numbers \citep{maddison2014astar}: one noise tensor per (panel, song, start, draw) slot is shared by every policy and every condition, so contrasts pair at the slot level. The pipeline reproduces the earlier locked Frozen rollouts bit-exactly (48 of 48).
+
+\textbf{Phase null.} For each rollout we recompute F1@100 against the true beat track shifted by offsets up to $\pm1$\,s. The mean is the score of a dance with the same events and tempo and random phase; \emph{F1 $-$ null} measures phase-locking.
+
+\textbf{Causal music interventions.} The policy is conditioned on the matched music, on the same music delayed by 250\,ms, or on a different song (a fixed derangement), while scoring always uses the true beats. A policy that follows the music must lose F1 under both.
+
+\textbf{Search protocol.} Search arms use 2 starts $\times$ 3 independent runs with disjoint random streams (48 AIST++ and 72 FineDance outputs per arm) and are compared with plain sampling on the same slots.
+
+\textbf{Statistics.} All intervals are song-level paired bootstraps (20{,}000 resamples) with exact sign-flip $p$-values; training seeds are averaged within song. The four primary musicality tests are Holm-corrected \citep{holm1979}; other contrasts are reported uncorrected and interpreted as a family.
+
+\section{Results and Hypothesis Analysis}
+\label{sec:results}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_evaluation_illusion_and_ceiling.pdf}
+\caption{\textbf{Why the evaluation protocol matters.} (A) F1@100 against the shifted-beat phase null on the 8 reserved-test songs. Trained single-pass policies are indistinguishable from the random-phase floor; humans and test-time SMC are not. (B) Effects measured on the locked 3-draw panels against the same policies under high-draw CRN: apparent F1 gains and diversity losses both disappear.}
+\label{fig:eval}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\input{../tables/tab_master_n1.tex}
+\caption{\textbf{Single-pass policies under 16-draw CRN.} F1$-$null is phase-locking; $\Delta_{+250\,\mathrm{ms}}$ is F1 with matched music minus F1 with the music delayed 250\,ms; Accent is accent coupling; $\Delta$NLL is the change in negative log-likelihood of held-out human dances (nats per step, lower is more human-like). Bold FineDance deltas have a 95\% CI excluding zero. Rows above the last rule average two training seeds.}
+\label{tab:master}
+\end{table*}
+
+\subsection{Measurement first: the 3-draw illusion}
+\label{sec:illusion}
+Our locked mid-project evaluation used 3 draws per start. On it, quality-gated DPO scored $0.4254$ F1@100 against $0.4096$ for Frozen, DPO with curated demonstrations scored $0.4286$, and several arms appeared to lose a quarter of Frozen's speed diversity. These were the headline results of our midpoint report. They do not survive (Fig.~\ref{fig:eval}B, Table~\ref{tab:master}).
+
+Under 16-draw CRN the same checkpoints are within noise of Frozen on AIST++: $+0.004$ for DPO ($p{=}0.34$), $+0.001$ for DPO with curated demonstrations, $+0.007$ for PPO, $+0.003$ for BC and $-0.003$ for AWR, with every $p\ge0.31$. The apparent diversity collapse also disappears: with 8 draws per prompt the RL policies keep 97--101\% of Frozen's speed-signature distance and 97--100\% of its pose diversity, and no diversity contrast is significant. Three draws give three pairwise distances per prompt, and the locked Frozen panel happened to contain several near-stationary draws. Only BC narrows anything, to 92\% of Frozen's speed diversity, and that is a narrowing of energy level across draws, not of choreography (shape-only diversity is 102\%).
+
+The phase null explains why small F1 differences were uninterpretable in the first place (Fig.~\ref{fig:eval}A). Frozen scores $0.407$ and its phase null is $0.405$. Every trained policy is within $+0.008$ of its own null, and none responds to delayed or swapped music (all $|\Delta|\le0.022$, all $p\ge0.15$). Human dances, even after VQ reconstruction, beat their null by $+0.055$ over 105 clips ($p<0.001$, 73 of 105 clips). The policies are not slightly worse than humans at beat timing; they are not phase-locked at all.
+
+\subsection{Hypothesis elimination}
+\label{sec:hyp}
+We tested five explanations for the failure of amortized RL. Fig.~\ref{fig:summary} summarises them.
+
+\textbf{H1: the 133\,ms tokenizer destroys beat timing. Ruled out.} Motion events are extrema of the decoded continuous speed curve and are not snapped to tokens. After VQ encode--decode, human events move by a median of one frame (17\,ms); 87\% reappear within 50\,ms. F1@100 falls by $0.009$ over the 105 training-side clips, and reconstructed humans keep both their phase-locking ($+0.055$) and their accent coupling ($0.125$).
+
+\textbf{H2: the pretrained prior contains no phase-locked dances. Ruled out.} SMC-8 on the frozen policy reaches $0.632$ on AIST++ and $0.649$ on FineDance-12 without changing a weight (Section~\ref{sec:search}). Its samples are only $0.06$ nats per step less likely under $\pio$ than $\pio$'s own samples: beat-locked dances are well inside the prior's support.
+
+\textbf{H3: online RL gradients are too noisy. Ruled out.} Fixing the critic, using exact causal credit, clipping, and removing the critic altogether each made optimization healthier (training reward rose on all eight PPO endpoints) without producing held-out gains. Expert Iteration removes the RL signal entirely: students are trained by supervised likelihood on a clean teacher whose F1 is $0.632$ and which beats its phase null on 38 of 38 songs. They fit it (99\% next-token accuracy) and still sit at $-0.008$ and $-0.003$ from the phase null on unseen songs (Table~\ref{tab:exit}).
+
+\textbf{H4: a frozen music encoder and trunk cannot read beat phase. Ruled out for beat phase.} If the representation were the limit, the \gh-only student could not lock even to training music. It does: on 8 of the 38 training songs, rendered with fresh noise, it scores $+0.050$ above its phase null, and a 250\,ms music delay removes the effect ($\Delta{=}+0.057$). The student with unfrozen \mt\ and LoRA on \gb\ gives the same picture, $+0.051$ and $+0.063$ (Fig.~\ref{fig:exit}). Both transfer nothing to unseen songs.
+
+\textbf{H5: RL collapses diversity. Refuted} at adequate sample size (Section~\ref{sec:illusion}).
+
+\textbf{What remains.} A single-pass policy can learn to phase-lock, causally, to music it has seen, and does not carry the skill to new music. On unseen songs the students' edits to $\pio$ are large (27--40 nats per sequence, against $0.2$--$2.7$ for the RL policies) and spread uniformly in time rather than concentrated near beats. With 38 songs and six dances each, the cheapest solution to the training objective is a set of song-specific associations. We conclude that \emph{cross-song generalization from 38 training songs} is the binding constraint, and that it would take more distinct songs or an explicit beat-relative inductive bias to remove it. This is a diagnosis by elimination: we did not run the song-scaling experiment that would confirm it directly (Section~\ref{sec:limits}).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_exit_generalization_bottleneck.pdf}
+\caption{\textbf{Expert Iteration: seen versus unseen songs.} (A) Phase-locking of students distilled from SMC-8. (B) Loss of F1 when the conditioning music is delayed by 250\,ms. Both students lock to training songs, causally, and to no unseen song; unfreezing the music representation changes nothing.}
+\label{fig:exit}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\small
+\input{../tables/tab_exit.tex}
+\caption{\textbf{Expert Iteration, complete $2{\times}2$ at seed 42.} Bold: 95\% CI excludes zero. ExIt-DPO barely moves the policy and locks nowhere. The FineDance value for the \gh\ student ($+0.021$) did not replicate at seed 43 ($-0.003$).}
+\label{tab:exit}
+\end{table*}
+
+\subsection{Test-time causal SMC}
+\label{sec:search}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_smc_scaling_and_guardrails.pdf}
+\caption{\textbf{Test-time search on the frozen policy.} (A) F1@100 against compute for Best-of-$N$ and causal SMC on both test sets; SMC scales about twice as steeply and SMC-4 already matches Best-of-16. (B) SMC-8 relative to plain sampling on metrics the verifier optimizes, metrics held out from it, motion quality and diversity.}
+\label{fig:search}
+\end{figure*}
+
+\begin{table*}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{../tables/tab_search.tex}
+\caption{\textbf{Test-time search with zero weight updates} (2 starts $\times$ 3 independent runs). $^{*}$Held out from the verifier. $\Delta$ is the song-level paired difference from plain sampling on the same slots. GPU s is amortized T4 time per generated AIST++ dance, including decoding and scoring.}
+\label{tab:search}
+\end{table*}
+
+\textbf{Alignment.} With the weights frozen, SMC-8 raises F1@100 from $0.417$ to $0.632$ on AIST++ ($+0.215$, 95\% CI $[0.180, 0.250]$, 8 of 8 songs) and from $0.408$ to $0.649$ on FineDance-12 ($+0.241$, 12 of 12 tracks); see Fig.~\ref{fig:search} and Table~\ref{tab:search}. At the same token budget it beats quality-gated Best-of-8 by $+0.114$ and $+0.131$, and it beats Best-of-16 at lower cost. SMC-16 reaches $0.686$ and $0.751$. The gain is larger out of domain than in domain, the reverse of what training-time methods showed: search optimizes the verifier on the test song itself and has nothing domain-specific to overfit.
+
+\textbf{The lookahead twist is the algorithmic ingredient.} The strict zero-leakage potential is already strong ($0.567$ and $0.560$), which shows the result does not depend on scoring provisional frames. The lookahead twist adds $+0.065$ on AIST++ and $+0.088$ on FineDance at equal $K$ (8 of 8 and 12 of 12 songs), exactly as the delay argument of Section~\ref{sec:smc} predicts. A diversity-aware resampling variant lost alignment ($-0.041$) without improving across-run diversity, and was dropped.
+
+\textbf{Is it verifier hacking?} Three checks say mostly not. (i) Metrics the verifier never sees move with it: F1@50 rises by $+0.147$ and $+0.151$, and the unseen end-effector detector by $+0.132$ and $+0.137$, which is 61\% and 57\% of the optimized gain. (ii) Motion quality holds: RMS jerk is $370$ against $379$ for plain sampling, and root travel is unchanged. (iii) The gain is phase-locking, not event inflation: on the 228-dance SMC-8 training buffer, F1 exceeds the phase null by $+0.230$ and 227 of 228 dances beat their own null. The part of the gain that does not transfer to the unseen detector, about 40\%, is the measurable verifier-specific component.
+
+\textbf{Diversity and cost.} Across independent runs, SMC-8 produced no duplicate outputs (0 of 48 and 0 of 72 pairs), pose diversity is flat, and speed diversity is not reduced (the AIST++ difference from plain sampling is $+0.61$, CI excluding zero). Particle lineages do collapse within a run, but independent runs find different beat-locked solutions. SMC-8 costs $7.34$ amortized T4 GPU-seconds per 20\,s dance against $0.67$ for plain sampling, about 11 times more and still faster than real time.
+
+\textbf{Search saturates what RL learned.} Running SMC-8 on top of the DPO-trained policy changes nothing ($-0.004$ and $+0.004$). Under this protocol's fresh sampling seed the DPO policy alone is $-0.012$ on AIST++ and $-0.039$ on FineDance relative to Frozen.
+
+\subsection{Musicality and the out-of-domain mechanism}
+\label{sec:musicality}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_musicality_and_ood_mechanism.pdf}
+\caption{\textbf{Beyond beat F1.} (A) Accent coupling of humans and models on the reserved test, and the change each musicality-RL arm produces on FineDance-12. (B) Across ten single-pass endpoints, zero-shot FineDance gain tracks how much a policy raised the likelihood of held-out human dances.}
+\label{fig:musicality}
+\end{figure*}
+
+\textbf{A validated metric exposes a hidden gap.} We first proposed a coarse loudness-to-kinetic-energy correlation as a musicality reward. It failed its own sanity gate: its best variant \emph{flipped sign} on 12 held-out human dances. Accent coupling passed. On held-out humans, matched music beats swapped music with $d{=}0.89$ ($p{=}0.012$) on raw mocap and $d{=}1.25$ ($p{=}0.002$) after VQ reconstruction, and the lag profile peaks at exactly zero. Adversarial controls show it is not trivially hackable by jitter, although a pure metronome bob can inflate it, which is why it is only used inside the quality gate.
+
+Humans score $0.116$ (raw) and $0.125$ (VQ); Frozen scores $-0.001$, and BC and AWR are also at zero (Fig.~\ref{fig:musicality}A). Beat F1 puts models at $0.41$ and humans at $0.44$ and so hides that the models do not move with the music's accents at all.
+
+\textbf{What moved it.} Of the pre-registered arms, musicality DPO with a demonstration anchor through an unfrozen \mt\ raised FineDance accent coupling by $+0.022$ (95\% CI $[0.011, 0.032]$, $p{=}0.005$, 10 of 12 tracks), the one primary test that survives Holm correction. The exploratory ablation attributes most of it to the demonstrations: the demo-only arm reaches $+0.016$, 74\% of the gain, and adding DPO is not significantly better ($+0.006$, $p{=}0.54$). The gain closes about 17\% of the human--model gap, about half of it also appears under swapped music, and it does not appear on AIST++ ($+0.002$).
+
+\textbf{Why some policies transfer.} On FineDance-12, only BC ($+0.015$, $p{=}0.006$, 11 of 12 tracks) and AWR ($+0.014$, $p{=}0.056$) improve F1@100 over Frozen (Table~\ref{tab:master}); both are trained on human demonstrations. Across the ten endpoints evaluated on FineDance, the gain correlates with the reduction in held-out human NLL (Spearman $\rho{=}-0.76$, $p{=}0.011$) and not with how far the policy drifted from $\pio$ ($\rho{=}-0.03$); see Fig.~\ref{fig:musicality}B. The ten endpoints are five families with two seeds each, so this is closer to five independent points than ten. Our reading is that demonstrations make the policy more human-like in a way that helps on unfamiliar music, and that this is a different mechanism from following the beat.
+
+\subsection{Human audiovisual evaluation}
+\label{sec:human}
+\tbd{Insert Human Evaluation Results}
+
+SMC-8 at $0.632$ is far more beat-locked than the human dancers on the same songs ($0.436$). Whether that reads as crisp musicality or as metronomic over-synchronization cannot be decided by the metrics above. We rendered side-by-side clips with synchronized audio for four songs (three reserved-test songs and one FineDance track) from three studies: Frozen, DPO, Best-of-8 and SMC-8; Frozen, DPO, beat DPO and musicality DPO with demonstrations; and Frozen, the two ExIt-SFT students and SMC-8.
+
+\tbd{protocol: number of raters, blinding and panel-order randomisation, rating scales, statistical test}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Method & On the beat & Natural & Preferred \\
+ & (1--5) & (1--5) & (\% of pairs) \\
+\midrule
+Frozen ($N{=}1$) & \tbdcell & \tbdcell & \tbdcell \\
+Online DPO ($N{=}1$) & \tbdcell & \tbdcell & \tbdcell \\
+Best-of-8 & \tbdcell & \tbdcell & \tbdcell \\
+Causal SMC-8 & \tbdcell & \tbdcell & \tbdcell \\
+\bottomrule
+\end{tabular}
+\caption{\tbd{Human ratings: mean with 95\% CI over raters and clips.} Template; no human data has been collected yet.}
+\label{tab:human}
+\end{table}
+
+\tbd{one paragraph: does preference follow F1@100, or does it peak below SMC-8's level?}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{fig6_hypothesis_elimination_summary.pdf}
+\caption{\textbf{Summary.} Top: the five hypotheses, the test that decided each, and the verdict. Bottom: poses at nine consecutive music beats of one zero-shot FineDance clip for plain sampling, the DPO policy and causal SMC-8, with each method's motion beats marked as hits or misses. One illustrative draw per method.}
+\label{fig:summary}
+\end{figure*}
+
+\section{Discussion}
+
+\subsection{Failure cases}
+\textbf{The 3-draw illusion.} Our midpoint conclusions (``DPO beats BC'', ``RL trades diversity for timing'') were artifacts of three samples per prompt and a metric whose chance level is $0.405$. We report them here because they are the most transferable lesson: a locked protocol protects against test leakage, not against being underpowered.
+
+\textbf{A reward that flipped sign.} The coarse loudness--energy signal looked reasonable on 105 selection clips and reversed on held-out humans. Had we trained on it, any ``improvement'' would have been meaningless. Validating a reward on held-out human data before spending compute caught this at zero GPU cost.
+
+\textbf{Memorization in Expert Iteration.} The students learned the buffer, not the skill. The seen-versus-unseen diagnostic was the only thing that distinguished ``cannot learn'' from ``learns and does not transfer''; aggregate test metrics showed only a null.
+
+\textbf{Validation that could not select.} With 4 validation songs, every screen was decided by noise: validation gains of up to $+0.024$ became $-0.007$ on test, and seeds swapped rank.
+
+\textbf{Hyper-synchronization.} SMC maximises a verifier that humans do not maximise. In the review clip of Fig.~\ref{fig:summary} the SMC-8 dancer returns to a similar pose on most beats. That may be exactly what a viewer dislikes.
+
+\textbf{Budget.} One launcher bug let concurrent jobs overwrite each other's ledger entries, hiding about \$1.3 of spend; Expert Iteration finished \$0.19 over its cap and its seed-43 evaluation was stopped early.
+
+\subsection{Limitations}
+\label{sec:limits}
+\begin{itemize}
+\item \textbf{Few songs.} 8 reserved-test songs and 12 FineDance tracks. Human phase-locking on the 8 test songs alone is not significant ($p{=}0.30$); the powered estimate uses 105 clips from other songs.
+\item \textbf{The verifier is nearly the metric.} F1@100 and BAS are both optimized and reported for search. The held-out detector, F1@50 and the phase null mitigate this, but all share one beat track and one notion of a motion beat. The phase null for SMC is measured on the training-song buffer and on four review clips, not on the full test panel.
+\item \textbf{No perceptual evidence yet} (Section~\ref{sec:human}).
+\item \textbf{Incomplete seeds.} Expert Iteration's \mt{}+LoRA arms have one training seed; seed 43 is complete only for the \gh\ SFT student. The $+0.050$ versus $+0.051$ comparison rests on seed 42 and 8 probe songs (seed 43 \gh: $+0.023$).
+\item \textbf{The bottleneck is inferred, not demonstrated.} We ruled out four alternatives and observed seen-song locking; we did not vary the number of training songs.
+\item \textbf{Offline setting.} SMC needs the beat track in advance and costs about 11 times plain sampling.
+\item \textbf{One model, one reward family.} Results are for Bailando++ and beat-based verifiers.
+\end{itemize}
+
+\subsection{Significance}
+For practitioners of RL fine-tuning: (1) compute the chance level of the metric and a phase-style null before interpreting gains; (2) evaluate with common random numbers and enough draws that sampling noise is below the effect of interest; (3) check causal response to the conditioning signal, not only the score; (4) when a verifier is cheap, try steering the frozen prior at test time before retraining, because it sidesteps generalization entirely; and (5) if amortization is the goal, a seen-versus-unseen probe tells you whether the problem is learning or transfer. For generative motion specifically, accent coupling is a cheap, human-validated signal that shows a large gap which beat F1 hides, and human demonstrations, not reward design, produced the only out-of-domain single-pass gains we found.
+
+\section{Conclusion}
+RL fine-tuning of Bailando++ did not produce a policy that follows unseen music, and the reason is neither the tokenizer, the prior, the optimizer nor the representation: it is generalization across songs from a small corpus. The same verifier, used as a potential in a causal, lookahead-twisted SMC sampler, makes the frozen model phase-lock on every test song at a cost below real time. The open question has moved from whether the reward can be satisfied to whether satisfying it this well is what people want to watch.
+
+{\small
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+}
+
+\clearpage
+\appendix
+\onecolumn
+\section{Reproducibility}
+
+\subsection{Data, splits and evaluation settings}
+\begin{center}\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.68\textwidth}@{}}
+\toprule
+Item & Value \\
+\midrule
+Model & Bailando++ \texttt{CrossCondGPT2MWAC}, released weights; \texttt{SepVQVAER} decoder; legacy PyTorch 1.6 on a Modal T4 \\
+Training songs & 38 AIST++ songs, 105 human clips, all 10 genres (\texttt{configs/track\_b\_expanded\_split.json}); BC pilot: 16 clips from 8 songs \\
+Validation / test & 4 validation songs; 8 reserved-test songs (mHO2, mHO4, mJB0, mJB3, mLO0, mLO3, mPO0, mPO4); 12 FineDance tracks, zero-shot \\
+Episode & AIST++: 150 actions, scored frames $[8,1208)$ at 60\,Hz; FineDance: scored frames $[8,712)$; temperature 1 \\
+Start tokens & two fixed pairs, $(436,289)$ and $(179,387)$ \\
+Single-pass evaluation & 16 Gumbel-max CRN draws per song (2 starts $\times$ 8); 8 per song for music interventions \\
+Search evaluation & 2 starts $\times$ 3 independent runs; 48 and 72 outputs per arm \\
+Statistics & song-level paired bootstrap, 20{,}000 resamples; exact sign-flip tests; Holm over the 4 primary musicality tests \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Method hyper-parameters}
+\begin{center}\small
+\begin{tabular}{@{}p{0.27\textwidth}p{0.68\textwidth}@{}}
+\toprule
+Method & Settings \\
+\midrule
+Causal local reward & hit window 6 frames; Gaussian term $e^{-d^2/18}$; penalty $0.25/N_b$; finalization delay 220 frames \\
+Actor-critic + causal GAE & critic warm-up 25 epochs on 48 $\pio$ rollouts; $\gamma{=}0.995$, $\lambda{=}0.97$; PPO clip; forward-KL anchor; 30 rounds \\
+PPO + causal RLOO & 38 songs, genre-stratified; $G{=}8$; 24 rounds (1{,}536 trajectories); clip $\epsilon{=}0.2$; 3 epochs $\times$ 4 minibatches; target-KL stop $0.03$; KL coefficient $0.3$; gradient clip $1.0$ \\
+Online DPO (gated) & 4 prompts $\times$ 4 draws per round; quality gate on jerk, stationary fraction, root travel, event rate; composite $0.65\,$F1@100$\,+\,0.25\,$BAS$\,+\,0.10\,$F1@50; forward-KL anchor \\
+DPO + curated demos & as above, plus 52 demonstrations with demo F1@100 $\ge 0.45$ \\
+AWR (expanded) & causal-GAE advantages; 105 clips from 38 songs \\
+Musicality RL & score = beat$/0.07$ + accent$/0.068$ + $0.5\,$PLV$/0.046$; LoRA rank 8; 45 accent-curated demo clips; winner NLL weight $0.15$ \\
+ExIt-SFT+KL & 228 SMC-8 dances (38 songs $\times$ 2 starts $\times$ 3 runs); head: lr $10^{-4}$, $\beta_{\mathrm{KL}}{=}0.02$, 3 epochs; \mt{}+LoRA: rank 8, $\alpha{=}16$ on all 36 linear layers of \gb \\
+ExIt-DPO+KL & $\beta_{\mathrm{dpo}}{=}5$, winner NLL weight $0.15$, $\beta_{\mathrm{KL}}{=}0.3$, 1 epoch \\
+Causal SMC (locked) & $K\in\{4,8,16\}$, $H{=}5$, $\eta{=}60$, lookahead margin 40 frames, systematic resampling when ESS $<K/2$; verifier $0.7\,$F1@100$\,+\,0.3\,$BAS inside the quality gate \\
+Strict-causal SMC & $K{=}8$, $H{=}25$, frontier $8n-220$, resample every checkpoint \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Verification checks}
+\begin{center}\small
+\begin{tabular}{@{}p{0.47\textwidth}p{0.48\textwidth}@{}}
+\toprule
+Check & Outcome \\
+\midrule
+Decoder receptive field (token mutation at several cut-offs) & exactly 198 frames at every cut-off \\
+Causal local reward, prefix leakage & maximum leak $0.0$ \\
+High-draw pipeline against locked Frozen rollouts & 48 of 48 bit-exact \\
+Greedy F1 matcher against the locked matcher & worst error $0.0$ on 3{,}000 random event sets \\
+SMC stepper against the training-time sampler & tokens bit-identical; chunked $=$ one-shot \\
+Prefix decode leaves finalized frames unchanged & maximum difference $0.0$ on T4 \\
+Zero-initialised LoRA is the identity & logit difference $0.0$ \\
+Teacher-forced log-probabilities $=$ rollout log-probabilities & difference $0.0$ (CPU and T4) \\
+Frozen modules after every training run & fingerprints unchanged \\
+Every number in this report against \texttt{reports/} & \texttt{scripts/verify\_final\_numbers.py} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Compute}
+\begin{center}\small
+\input{../tables/tab_ledger.tex}
+\end{center}
+
+\subsection{Commands}
+All commands run from the project root with \texttt{ENV="conda run --no-capture-output -n 10703"}. Full per-study commands, including the Modal launches, are in each \texttt{reports/<study>/REPORT.md}.
+
+{\footnotesize
+\begin{verbatim}
+# Final deliverables (CPU only, no GPU jobs)
+$ENV python scripts/final_figures.py          # figures -> final_deliverables/figures/*.{png,pdf}
+$ENV python scripts/final_tables.py           # tables  -> final_deliverables/tables/*.tex
+$ENV python scripts/verify_final_numbers.py   # every cited number vs reports/
+cd final_deliverables/paper  && latexmk -pdf main.tex
+cd final_deliverables/poster && pdflatex poster.tex
+
+# Diagnostics (16-draw CRN, phase nulls, music interventions)
+$ENV /bin/zsh -c "PYTHONPATH=.cache/pydeps python -m scripts.diag_oracle"
+$ENV /bin/zsh -c "PYTHONPATH=.cache/pydeps python -m scripts.diag_plan --tag v1"
+$ENV modal run -m infra.modal_diag --plan runs/diagnostics/plans/plan_v1.json --max-budget-usd 3.0
+$ENV /bin/zsh -c "PYTHONPATH=.cache/pydeps:. python -m scripts.diag_analyze runs/diagnostics/<run>"
+
+# Test-time search (exactness checks, validation-first tuning, locked test)
+$ENV /bin/zsh -c "PYTHONPATH=.cache/pydeps python -m scripts.tts_verify_cpu"
+$ENV modal run -m infra.modal_tts --config configs/tts_val.json --stages va_bon,va_smc1,va_smc2 \
+     --policies frozen
+$ENV modal run -m infra.modal_tts --config configs/tts_locked.json --stages lock_frozen_a,lock_frozen_b \
+     --policies frozen
+
+# Expert Iteration (buffer, screen, locked evaluation)
+$ENV modal run -m infra.modal_exit --mode buffer --config configs/exit_buffer.json --run-id buffer_v1
+$ENV modal run -m infra.modal_exit --mode train --config configs/exit_screen.json --seeds 42 --run-id screen_v1
+$ENV modal run -m infra.modal_exit --mode eval --plan runs/expert_iteration/plans/plan_locked42.json \
+     --run-id eval_v1
+
+# Musicality RL (metric audit on CPU, then training and locked test)
+$ENV python -m scripts.music_rl_audit
+$ENV modal run -m infra.modal_music_rl --config configs/music_rl_final.json --skip-train \
+     --panels reserved_test,finedance_test
+\end{verbatim}
+}
+
+\end{document}

@@ -1,0 +1,82 @@
+== 1. Required headline claims ==
+  SMC-8 F1@100, AIST++                                           0.632  <- tts.smc8.aist.f1
+  SMC-8 F1@100, FineDance-12                                     0.649  <- tts.smc8.fd.f1
+  Frozen N=1 F1@100 in the search protocol, AIST++               0.417  <- tts.n1.aist.f1
+  Frozen N=1 F1@100 in the search protocol, FineDance-12         0.408  <- tts.n1.fd.f1
+  SMC-8 gain over plain sampling, AIST++                        +0.215  <- tts.smc8.aist.d_f1
+  SMC-8 gain over plain sampling, FineDance-12                  +0.241  <- tts.smc8.fd.d_f1
+  Human raw-mocap F1@100                                         0.436  <- human_raw.aist.f1
+  Random-phase floor (Frozen phase null)                         0.405  <- frozen.aist.null
+  Largest F1 - null among trained N=1 policies                   0.008  <- n1.aist.max_gain
+  Human phase-locking over 105 clips                             0.055  <- human_vq.adapt.gain
+  ExIt-SFT head, seen-song F1 - null                            +0.050  <- exit_sft_head.seen.gain
+  ExIt-SFT music_trans+LoRA, seen-song F1 - null                +0.051  <- exit_sft_repr.seen.gain
+  Decoder receptive field (frames)                                 198  <- decoder.receptive_frames
+  Causal delay (frames)                                            220  <- decoder.delay_frames
+  Human accent coupling (VQ)                                     0.125  <- accent.human_vq
+  mt_mus_demo accent gain on FineDance                          +0.022  <- mus.mt_mus_demo.fd.accent
+  mt_mus_demo accent p-value                                     0.005  <- mus.mt_mus_demo.fd.accent.p
+  BC FineDance F1 gain                                          +0.015  <- bc_only.fd.f1.delta
+  BC FineDance p-value                                           0.006  <- bc_only.fd.f1.p
+  Spearman rho, FineDance gain vs human NLL                       0.76  <- corr.fd.nll.rho
+  Total compute (USD)                                            49.26  <- ledger.total
+  SMC-8 GPU seconds per dance                                      7.3  <- tts.smc8.aist.gpu_s
+  Lookahead vs strict-causal SMC, AIST++                        +0.065  <- tts.look_vs_strict.aist
+  Accent metric effect size on held-out humans (VQ)               1.25  <- accent.heldout.vq.d
+  AWR FineDance F1 gain                                         +0.014  <- awr_expanded.fd.f1.delta
+  SMC-16 F1@100, AIST++                                          0.686  <- tts.smc16.aist.f1
+  Strict-causal SMC-8 F1@100, AIST++                             0.567  <- tts.smc8_strict.aist.f1
+  SMC-8 teacher buffer F1 - null                                +0.230  <- exit.teacher.gain
+  Alt-detector transfer, AIST++ (%)                                61%  <- tts.smc8.aist.alt_transfer
+  Demo-only share of the accent gain (%)                           74%  <- mus.demo_share
+  SMC-8 wins on AIST++                                       8/8        <- tts.smc8.aist.wins
+  SMC-8 wins on FineDance-12                                 12/12       <- tts.smc8.fd.wins
+
+== 2. Traceability of every decimal, percentage and dollar amount ==
+  poster_md     55 numbers:  cited statistic   54 | constant   0 | labelled 3-draw  1 | review: other statistic   0, source cell   0, report prose   0 | untraced  0
+  pitch_md      56 numbers:  cited statistic   52 | constant   0 | labelled 3-draw  1 | review: other statistic   3, source cell   0, report prose   0 | untraced  0
+  poster_tex    52 numbers:  cited statistic   51 | constant   0 | labelled 3-draw  1 | review: other statistic   0, source cell   0, report prose   0 | untraced  0
+  paper_tex    355 numbers:  cited statistic  341 | constant   7 | labelled 3-draw  3 | review: other statistic   2, source cell   2, report prose   0 | untraced  0
+
+== 3. Deliverable inventory ==
+  16 expected files checked
+  compute ledger: 10 phases sum to $49.26 (stated total $49.26)
+
+Strength of value matching: the CITED registry holds 356 statistics; a random wrong 3-decimal number in [0, 0.7) would match one of them 25% of the time (all 1762 headline statistics: 56%).
+
+== Numbers outside the CITED registry, traced by value to another statistic [A2], a source cell [B] or report prose [C] (7); review by hand ==
+  [A2] pitch_md: 0.49   "...Same model, no training." | Frozen 0.42, DPO 0.49, SMC-8 0.67 | | 2 | `repo..."
+  [A2] pitch_md: 0.72   "...in Figure 6. | Frozen 0.50, DPO 0.42, SMC-8 0.72 | | 3 | `reports/expert_i..."
+  [A2] pitch_md: 0.49   "...mparison.mp4`: Best-of-8 (0.63) beats SMC-8 (0.49) on this draw...."
+  [B] paper_tex: 0.978   "...zero, and the summed local reward correlates 0.978 with terminal F1@100 and..."
+  [B] paper_tex: 0.917   "...rd correlates 0.978 with terminal F1@100 and 0.917 with BAS over 168 valida..."
+  [A2] paper_tex: +0.024   "...decided by noise: validation gains of up to +0.024 became -0.007 on test,..."
+  [A2] paper_tex: USD0.19   "...t USD1.3 of spend; Expert Iteration finished USD0.19 over its cap and its s..."
+
+== Declared constants ==
+  0.7: verifier weight on F1@100 (configs/tts_locked.json)
+  0.3: verifier weight on BAS; KL coefficient of ppo_causal_kl3
+  0.5: weights inside the causal local reward; PLV weight in the musicality score
+  0.25: penalty in the causal local reward; DPO composite weight on BAS
+  0.995: GAE gamma (track_b); provisional-vs-final score correlation at margin 40 (tts report)
+  0.97: GAE lambda (track_b)
+  0.2: PPO clip epsilon (track_a study2)
+  0.03: PPO target-KL stop (track_a study2)
+  1: gradient clip / temperature
+  0.65: DPO composite weight on F1@100 (track_b)
+  0.1: DPO composite weight on F1@50 (track_b)
+  0.45: rhythm-curation threshold on demo F1@100 (track_b)
+  0.07: musicality score scale for the beat term
+  0.068: musicality score scale for accent
+  0.046: musicality score scale for PLV
+  0.15: winner-NLL weight in DPO objectives
+  0.02: beta_KL of the selected ExIt-SFT configuration
+  0: exact-zero verification outcomes
+  0.001: p-value reporting floor
+  95%: confidence level
+  100%: reference level
+  60%: "about 60%": the 61% / 57% detector transfer, rounded
+  40%: "about 40%": complement of the detector transfer
+  99%: next-token accuracy of the ExIt students (expert_iteration report)
+
+PASSED: all required claims present, every number traced, no unlabelled superseded value.

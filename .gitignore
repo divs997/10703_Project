@@ -35,3 +35,20 @@ reports/batch01/batch01_billing_detail.json
 # Transient inventory bookkeeping
 .asset_inventory.lock
 *.json.tmp
+
+# LaTeX build files for the paper and poster (sources and PDFs are tracked)
+final_deliverables/**/*.aux
+final_deliverables/**/*.bbl
+final_deliverables/**/*.blg
+final_deliverables/**/*.fdb_latexmk
+final_deliverables/**/*.fls
+final_deliverables/**/*.log
+final_deliverables/**/*.out
+final_deliverables/**/*.nav
+final_deliverables/**/*.snm
+final_deliverables/**/*.toc
+final_deliverables/**/*.synctex.gz
+
+# Course-provided rubric PDFs and locally zipped release attachments
+F26 10-703 Evaluation Criteria*.pdf
+release_assets/
