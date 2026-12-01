@@ -1,0 +1,89 @@
+{
+  "checkpoint": "experiments/actor_critic/ckpt/epoch_10.pt",
+  "checkpoint_epoch_field": 5,
+  "missing_tensors": 0,
+  "unexpected_tensors": 0,
+  "shapes": {
+    "quants_input": [
+      2,
+      29
+    ],
+    "quants_actor_input": [
+      2,
+      28
+    ],
+    "quants_actor_target": [
+      2,
+      28
+    ],
+    "music_for_critic": [
+      2,
+      29,
+      438
+    ],
+    "music_for_actor": [
+      2,
+      28,
+      438
+    ],
+    "values": [
+      2,
+      29
+    ],
+    "td_error": [
+      2,
+      28
+    ],
+    "logits_up": [
+      2,
+      28,
+      512
+    ],
+    "nll": [
+      56
+    ],
+    "entropy": [
+      56
+    ],
+    "rewards": [
+      2,
+      28
+    ],
+    "sampled_up_tokens": [
+      172,
+      505,
+      81
+    ],
+    "sampled_down_tokens": [
+      163,
+      438,
+      438
+    ]
+  },
+  "td_matches_hand_formula": true,
+  "nll_matches_sum_of_two_cross_entropies": true,
+  "gamma": 1.0,
+  "actor_loss_decay": 1.0,
+  "entropy_alpha": 0.0,
+  "critic_iter": 5,
+  "actor_iter": 5,
+  "actor_step_grad_l2": {
+    "gpt_base": 0.0,
+    "gpt_head": 56.99590822824567,
+    "critic_net": 0.0
+  },
+  "critic_step_grad_l2": {
+    "gpt_base": 0.0,
+    "gpt_head": 0.0,
+    "critic_net": 36.86888750018089
+  },
+  "dropout_all_in_eval_after_freeze_drop": false,
+  "n_dropout": 46,
+  "sample_first_new_token_is_argmax": {
+    "up": true,
+    "down": true,
+    "argmax_up": 505,
+    "argmax_down": 438
+  },
+  "mask_note": "MoDaSeqAC builds a length-28 mask. The first crop is all ones. Every later crop is zeros except the last step. The critic MSE does not use this mask."
+}
