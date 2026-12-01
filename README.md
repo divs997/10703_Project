@@ -2,6 +2,11 @@
 
 Bailando++ policy/reward exploration and RL replication for 10-703.
 
+**Start here:** [AGENTS.md](AGENTS.md) (status, file map, rules for agents and teammates),
+[final deliverables](final_deliverables/) ([poster](final_deliverables/poster/poster.pdf),
+[paper draft](final_deliverables/paper/main.pdf)), and the
+[teammate handoff](docs/TEAMMATE_HANDOFF.md) with a copyable agent prompt.
+
 - [Project synthesis and final report roadmap](reports/SYNTHESIS_AND_NEXT_STEPS.md): authoritative 16-draw CRN comparison across all 10 phases (`$49.26/$50`), systematic hypothesis elimination, and final write-up roadmap.
 - [Test-Time Verifier-Guided Search (Best-of-N & Causal SMC)](reports/test_time_search/REPORT.md): zero-training Causal SMC-8 raises F1@100 from `0.417 -> 0.632` (AIST++, 8/8) and `0.408 -> 0.649` (FineDance-12, 12/12), preserving diversity, faster than real time.
 - [Causal & Mechanistic Diagnostics (16-draw CRN)](reports/diagnostics/REPORT.md): human/VQ ceiling, phase nulls, causal music interventions, FineDance feature-shift decomposition, diversity paradox resolution, and KL anatomy.
