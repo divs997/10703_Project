@@ -1,0 +1,33 @@
+{
+  "sequence": "gWA_sBM_cAll_d25_mWA0_ch01",
+  "frames": 720,
+  "codes": 90,
+  "decode_channels": 219,
+  "rot_channel": 9,
+  "use_6d_rotation": false,
+  "mean_frobenius_RtR_minus_I": 0.026769495065692622,
+  "median_frobenius_RtR_minus_I": 0.013979040708569777,
+  "mean_abs_det_minus_1": 0.012324345298111439,
+  "fraction_det_within_0.05": 0.9435185185185185,
+  "fraction_ortho_frobenius_below_0.1": 0.9534143518518519,
+  "upper_code_swap": {
+    "t0": 45,
+    "from": 28,
+    "to": 45,
+    "mean_frobenius_inside_nominal_window": 0.27222156524658203,
+    "peak_mean_joint_frobenius": 0.30846428871154785,
+    "frames_above_1e-4": 317
+  },
+  "position_decoder_still_present": true,
+  "position_up_shape": [
+    1,
+    720,
+    45
+  ],
+  "position_down_shape": [
+    1,
+    720,
+    27
+  ],
+  "note": "SepVQVAERmix.decode returns root velocity (3) concatenated with 24 raw 3x3 matrices (216), total 219. use_6d_rotation is false, so matrices are not orthogonalized. The 3D position decoder weights are still in the checkpoint and are bitwise identical to CVPR SepVQVAER (see metrics.json weight_report)."
+}
