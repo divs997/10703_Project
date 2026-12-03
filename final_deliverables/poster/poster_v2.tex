@@ -1,0 +1,145 @@
+% 10-703 poster, simplified version: 40 x 30 in landscape. Compile from this directory:  pdflatex poster_v2.tex
+% One message, five single-idea visuals (scripts/final_poster_figures.py -> ../figures/pv*.pdf).
+% The detailed 48 x 36 in version is poster.tex. Numbers: scripts/verify_final_numbers.py.
+\documentclass[final,t]{beamer}
+\usepackage[size=custom,width=101.6,height=76.2,scale=1.0]{beamerposter}   % 40 in x 30 in
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\definecolor{ink}{HTML}{1A1A1A}
+\definecolor{muted}{HTML}{5F6368}
+\definecolor{oiblue}{HTML}{0072B2}
+\definecolor{oired}{HTML}{D55E00}
+\definecolor{oigreen}{HTML}{009E73}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamersize{text margin left=1.8cm,text margin right=1.8cm}
+\setbeamertemplate{itemize item}{\raisebox{0.2em}{\rule{0.42em}{0.42em}}}
+\setbeamercolor{itemize item}{fg=oigreen}
+\setlength{\leftmargini}{1.1em}
+\graphicspath{{../figures/}}
+
+\newcommand{\body}{\fontsize{31}{39}\selectfont}
+\newcommand{\fine}{\fontsize{23}{29}\selectfont\color{muted}}
+\newcommand{\mdp}{\fontsize{27}{35}\selectfont}
+\newcommand{\cnum}[1]{\textbf{\textcolor{oigreen}{#1}}}
+\newcommand{\key}[1]{\textbf{\textcolor{oired}{#1}}}
+
+% Panel: the title bar states the claim; the body is one visual and at most one line (panel 1 adds the MDP table).
+\newtcolorbox{panel}[3][ink]{enhanced, colback=white, colframe=#1, colbacktitle=#1, coltitle=white,
+  fonttitle=\bfseries\fontsize{43}{50}\selectfont, title={#2}, boxrule=2.4pt, arc=10pt, height=#3, valign=top, halign=flush left, halign title=flush left,
+  left=18pt, right=18pt, top=16pt, bottom=12pt, toptitle=13pt, bottomtitle=13pt, before skip=0pt, after skip=0pt}
+
+% Row heights. Inner height = box height minus title bar and padding (two-line title in row 1, one-line in row 2).
+\newcommand{\rowone}{41.0cm}\newcommand{\innerone}{35.2cm}
+\newcommand{\rowtwo}{22.0cm}\newcommand{\innertwo}{18.1cm}
+
+\begin{document}
+\begin{frame}[t]
+\vspace{1.3cm}
+
+% ------------------------------------------------------------------ header
+\begin{tcolorbox}[enhanced, colback=ink, colframe=ink, arc=10pt, boxrule=0pt, left=34pt, right=34pt, top=20pt, bottom=20pt, after skip=0.85cm]
+\begin{minipage}[c]{0.76\linewidth}
+{\color{white}\bfseries\fontsize{88}{98}\selectfont Steer, Don't Retrain\par}
+\vspace{0.3cm}
+{\color{white}\fontsize{39}{48}\selectfont RL fine-tuning memorizes songs. Steering the frozen dance model at test time\\ follows the beat of music it has never heard.\par}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.23\linewidth}\raggedleft
+{\color{white}\fontsize{31}{39}\selectfont [Team member names]\par}
+\vspace{0.25cm}
+{\color{white!75!ink}\fontsize{25}{32}\selectfont 10-703 Deep Reinforcement Learning\\ Carnegie Mellon University, Fall 2026\par}
+\end{minipage}
+\end{tcolorbox}
+
+% ------------------------------------------------------------------ row 1: question and method | result | why
+\begin{columns}[t,totalwidth=\textwidth]
+\begin{column}{0.295\textwidth}\body
+\begin{panel}[oiblue]{1\quad Can RL make a dance model follow the beat of new music?}{\rowone}
+\begin{minipage}[t][\innerone][s]{\linewidth}\raggedright
+{\mdp
+\textbf{Dance generation as an MDP}\par\vspace{5pt}
+\begin{tabular}{@{}l@{\hspace{16pt}}l@{}}
+\textbf{State} $s_t$ & music + dance tokens so far\\
+\textbf{Action} $a_t$ & next pose tokens (upper, lower body)\\
+\textbf{Transition} & append $a_t$ to the tokens (deterministic)\\
+\textbf{Policy} $\pi_\theta$ & Bailando++ transformer, pretrained as $\pi_0$\\
+\textbf{Episode} & $T{=}150$ actions $=$ 20\,s of dance, $\gamma{=}1$\\
+\textbf{Reward} $R(x)$ & beat F1 of the decoded dance $x$:\\
+\end{tabular}\par}
+\vfill
+\centering\includegraphics[width=\linewidth]{pv1_method.pdf}\par
+\end{minipage}
+\end{panel}
+\end{column}
+\begin{column}{0.39\textwidth}\body
+\begin{panel}[oired]{2\quad Steering follows the beat on every unseen song. Training does not.}{\rowone}
+\begin{minipage}[t][\innerone][s]{\linewidth}
+\vfill
+\centering\includegraphics[width=\linewidth]{pv2_hero.pdf}\par
+\vfill
+\raggedright
+\textbf{No weight updates.} \key{7.3} GPU-seconds for a 20\,s dance. About \key{60\%} of the gain transfers to a beat detector the method never saw.
+\par\vspace{8pt}
+{\fine Bars: mean gain, 95\% interval. Each dot: one trained policy, 16 draws with shared sampling noise.\par}
+\end{minipage}
+\end{panel}
+\end{column}
+\begin{column}{0.295\textwidth}\body
+\begin{panel}[oiblue]{3\quad Why? RL learns the beat only for music it trained on}{\rowone}
+\begin{minipage}[t][\innerone][s]{\linewidth}
+\centering\includegraphics[width=\linewidth]{pv3_seen_unseen.pdf}\par
+\vfill
+\raggedright
+It memorizes one dance per song: shift the music and the beat is gone.
+\par\vfill
+\centering\includegraphics[width=\linewidth]{pv4_sample_cost.pdf}\par
+\vfill
+\raggedright
+Search finds a lucky rollout for each song. Training has to generalize it from 38 songs, and does not.
+\end{minipage}
+\end{panel}
+\end{column}
+\end{columns}
+
+\vspace{0.85cm}
+
+% ------------------------------------------------------------------ row 2: keyframe strip | takeaways
+\begin{columns}[t,totalwidth=\textwidth]
+\begin{column}{0.695\textwidth}\body
+\begin{panel}{See it: same music, three generators}{\rowtwo}
+\begin{minipage}[t][\innertwo][s]{\linewidth}
+\vfill
+\centering\includegraphics[width=\linewidth]{pv5_strip.pdf}\par
+\vfill
+\end{minipage}
+\end{panel}
+\end{column}
+\begin{column}{0.295\textwidth}\body
+\begin{panel}[oigreen]{Contributions and takeaways}{\rowtwo}
+\begin{minipage}[t][\innertwo][s]{\linewidth}\raggedright\fontsize{30}{37}\selectfont
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item[\cnum{1}] \textbf{Evaluation.} Against chance, no RL method follows unseen music; early 3-draw wins were noise.
+\item[\cnum{2}] \textbf{Algorithm.} Causal SMC with a lookahead twist follows it on every test song, with no training.
+\item[\cnum{3}] \textbf{Diagnosis.} RL memorizes its training songs instead of generalizing.
+\end{itemize}
+\vfill
+{\color{oigreen}\rule{\linewidth}{2pt}}\par
+\vfill
+\begin{itemize}\setlength{\itemsep}{7pt}
+\item \textbf{Use it:} if the verifier is cheap, steer the frozen model before you retrain it.
+\item \textbf{Open:} steered dances (\key{0.632}) are more beat-locked than humans (\key{0.436}). Musical or metronomic? \textbf{Next:} test RL on more training songs.
+\end{itemize}
+\vfill
+{\fine Limits: 8 + 12 test songs; no human ratings yet.\par}
+\end{minipage}
+\end{panel}
+\end{column}
+\end{columns}
+\end{frame}
+\end{document}

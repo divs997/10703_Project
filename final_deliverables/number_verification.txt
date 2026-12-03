@@ -29,25 +29,39 @@
   SMC-8 teacher buffer F1 - null                                +0.230  <- exit.teacher.gain
   Alt-detector transfer, AIST++ (%)                                61%  <- tts.smc8.aist.alt_transfer
   Demo-only share of the accent gain (%)                           74%  <- mus.demo_share
+  Between-draw SD of Frozen F1@100, AIST++                       0.082  <- rlvs.aist.sd_within
+  Best-of-8 gain predicted from sampling noise, AIST++          +0.117  <- rlvs.aist.bon8.pred
+  PPO in-sample gain on training songs                          +0.007  <- rlvs.ppo.gain
+  Best-of-8 headroom inside PPO training batches                +0.107  <- rlvs.ppo.headroom
+  PPO share of the in-batch best-of-8 headroom (%)                  6%  <- rlvs.ppo.share
+  Single-context PPO, study2 settings: F1 on its training context     0.554  <- oc.study2.late_f1
+  Single-context PPO, study2 settings: beat-lock gain           +0.182  <- oc.study2.gain
+  Single-context PPO, unanchored: F1 on its training context     0.944  <- oc.loose.late_f1
+  Unanchored single-context policy under a 250 ms music delay     0.370  <- oc.loose.delay_f1
+  Unanchored single-context policy on held-out songs            -0.004  <- oc.loose.heldout_gain
   SMC-8 wins on AIST++                                       8/8        <- tts.smc8.aist.wins
   SMC-8 wins on FineDance-12                                 12/12       <- tts.smc8.fd.wins
 
 == 2. Traceability of every decimal, percentage and dollar amount ==
-  poster_md     55 numbers:  cited statistic   54 | constant   0 | labelled 3-draw  1 | review: other statistic   0, source cell   0, report prose   0 | untraced  0
-  pitch_md      56 numbers:  cited statistic   52 | constant   0 | labelled 3-draw  1 | review: other statistic   3, source cell   0, report prose   0 | untraced  0
-  poster_tex    52 numbers:  cited statistic   51 | constant   0 | labelled 3-draw  1 | review: other statistic   0, source cell   0, report prose   0 | untraced  0
-  paper_tex    355 numbers:  cited statistic  341 | constant   7 | labelled 3-draw  3 | review: other statistic   2, source cell   2, report prose   0 | untraced  0
+  poster_md     56 numbers:  cited statistic   55 | constant   0 | labelled 3-draw  0 | review: other statistic   1, source cell   0, report prose   0 | untraced  0
+  pitch_md      96 numbers:  cited statistic   92 | constant   0 | labelled 3-draw  0 | review: other statistic   4, source cell   0, report prose   0 | untraced  0
+  poster_tex    53 numbers:  cited statistic   52 | constant   0 | labelled 3-draw  0 | review: other statistic   1, source cell   0, report prose   0 | untraced  0
+  poster_v2_tex    5 numbers:  cited statistic    5 | constant   0 | labelled 3-draw  0 | review: other statistic   0, source cell   0, report prose   0 | untraced  0
+  paper_tex    391 numbers:  cited statistic  379 | constant   5 | labelled 3-draw  3 | review: other statistic   2, source cell   2, report prose   0 | untraced  0
 
 == 3. Deliverable inventory ==
   16 expected files checked
   compute ledger: 10 phases sum to $49.26 (stated total $49.26)
 
-Strength of value matching: the CITED registry holds 356 statistics; a random wrong 3-decimal number in [0, 0.7) would match one of them 25% of the time (all 1762 headline statistics: 56%).
+Strength of value matching: the CITED registry holds 457 statistics; a random wrong 3-decimal number in [0, 0.7) would match one of them 31% of the time (all 2007 headline statistics: 61%).
 
-== Numbers outside the CITED registry, traced by value to another statistic [A2], a source cell [B] or report prose [C] (7); review by hand ==
+== Numbers outside the CITED registry, traced by value to another statistic [A2], a source cell [B] or report prose [C] (10); review by hand ==
+  [A2] poster_md: 0.425   "...s. - *Takeaway line:* Our 3-draw "wins" (DPO 0.425 vs Frozen 0.410) and "di..."
   [A2] pitch_md: 0.49   "...Same model, no training." | Frozen 0.42, DPO 0.49, SMC-8 0.67 | | 2 | `repo..."
   [A2] pitch_md: 0.72   "...in Figure 6. | Frozen 0.50, DPO 0.42, SMC-8 0.72 | | 3 | `reports/expert_i..."
   [A2] pitch_md: 0.49   "...mparison.mp4`: Best-of-8 (0.63) beats SMC-8 (0.49) on this draw...."
+  [A2] pitch_md: 0.425   "...aws with common random numbers, the "win" of 0.425 against 0.410 for DPO be..."
+  [A2] poster_tex: 0.425   "...ditemize \begintake Our 3-draw ``wins'' (DPO 0.425 vs Frozen 0.410) and ``d..."
   [B] paper_tex: 0.978   "...zero, and the summed local reward correlates 0.978 with terminal F1@100 and..."
   [B] paper_tex: 0.917   "...rd correlates 0.978 with terminal F1@100 and 0.917 with BAS over 168 valida..."
   [A2] paper_tex: +0.024   "...decided by noise: validation gains of up to +0.024 became -0.007 on test,..."

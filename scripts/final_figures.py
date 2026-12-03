@@ -707,10 +707,10 @@ def fig6_hypothesis_elimination_summary():
          f'{int(H["tts.smc8.aist.wins"])}/{int(H["tts.smc8.aist.n"])} and {int(H["tts.smc8.fd.wins"])}/{int(H["tts.smc8.fd.n"])} '
          f'songs improve', 'RULED OUT'),
         ('3', 'online RL gradients are too noisy\n(critic, terminal reward, variance)',
-         'Replace RL with supervised\ndistillation of the SMC-8 teacher',
-         f'Clean targets (teacher F1 {H["exit.teacher.f1"]:.3f}); unseen-song F1 \u2212 null is\n'
-         f'{sig(H["exit_sft_head.aist.crn_gain"])} (head) and {sig(H["exit_sft_repr.aist.crn_gain"])} (music_trans + LoRA)',
-         'RULED OUT'),
+         'Track PPO on its training songs; then\ngive one song all 1,536 rollouts',
+         f'Spread over 76 contexts PPO keeps {100 * H["rlvs.ppo.share"]:.0f}% of its best-of-8.\n'
+         f'On one song it locks ({sig(H["oc.study2.gain"])}); held-out songs gain {sig(H["oc.study2.heldout_gain"])}',
+         'PARTLY TRUE'),
         ('4', 'the frozen music encoder and trunk\ncannot read beat phase',
          'Head-only vs unfrozen music_trans\n+ LoRA on gpt_base, same teacher',
          f'Identical causal locking on seen songs: {sig(H["exit_sft_head.seen.gain"])} vs '
@@ -731,7 +731,7 @@ def fig6_hypothesis_elimination_summary():
         top.text(5.6, y + (row_h - 0.5) / 2, hyp, fontsize=12, fontweight='bold', va='center', linespacing=1.22)
         top.text(cols[1][0] + 1.4, y + (row_h - 0.5) / 2, test, fontsize=11.5, va='center', linespacing=1.22)
         top.text(cols[2][0] + 1.4, y + (row_h - 0.5) / 2, evidence, fontsize=11.3, va='center', linespacing=1.22)
-        chip = C['smc']
+        chip = OI['green'] if verdict == 'PARTLY TRUE' else C['smc']
         cx, cw = cols[3]
         top.add_patch(FancyBboxPatch((cx + 2.2, y + 1.9), cw - 4.4, row_h - 4.3, boxstyle='round,pad=0,rounding_size=1.4',
                                      fc=chip, ec='none', zorder=3))
@@ -741,8 +741,8 @@ def fig6_hypothesis_elimination_summary():
     top.add_patch(FancyBboxPatch((0, y - 1.3), 150, row_h + 0.7, boxstyle='round,pad=0,rounding_size=1.0', fc='#EAF4EE',
                                  ec=OI['green'], lw=1.8))
     top.text(2.2, y + 4.3, 'What is left:', fontsize=13.5, fontweight='bold', color='#00694E', va='center')
-    top.text(17.3, y + 4.3, f'cross-song generalization from {int(H["exit.teacher.songs"])} training songs. '
-             f'Policies phase-lock, causally, on music they have seen, and not on new music.',
+    top.text(17.3, y + 4.3, f'a sample-hungry policy gradient (3), then generalization from '
+             f'{int(H["exit.teacher.songs"])} songs: PPO and distilled students lock only on music they trained on.',
              fontsize=12, fontweight='bold', va='center')
     top.text(2.2, y + 0.9, f'What works today: song-local control as inference. Causal SMC-8 optimizes the verifier on the '
              f'test song itself ({sig(H["tts.smc8.aist.d_f1"])} AIST++, {sig(H["tts.smc8.fd.d_f1"])} FineDance-12), '

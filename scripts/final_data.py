@@ -61,6 +61,8 @@ SOURCES = {
     'mus_final': 'musicality_rl/final/paired_vs_frozen.csv',
     'mus_ablation': 'musicality_rl/ablation/paired_vs_frozen.csv',
     'mus_dpo_effect': 'musicality_rl/ablation/contrast_dpo_effect.csv',
+    'rl_vs_search': 'rl_vs_search/summary.json',
+    'overfit_control': 'overfit_control/headline.json',
     'synthesis_md': 'SYNTHESIS_AND_NEXT_STEPS.md',
 }
 CONFIG_TTS = ROOT / 'configs/tts_locked.json'
@@ -397,6 +399,47 @@ def headline():
     h['mus.gap_closed'] = h['mus.mt_mus_demo.fd.accent'] / h['accent.gap']
     eff = find('mus_dpo_effect', panel='finedance_test', contrast='mt_mus_demo - mt_demo_only (pooled s42+43)', metric='accent')
     h['mus.dpo_effect.fd.accent'], h['mus.dpo_effect.fd.accent.p'] = eff['delta'], eff['p_signflip']
+
+    # ---- why Best-of-N works and RL does not (reports/rl_vs_search, scripts/rl_vs_search_analysis.py) ---------
+    rv = blob('rl_vs_search')
+    for tag in PANELS:
+        bon, luck = rv['best_of_n'][tag], rv['luck'][tag]
+        h[f'rlvs.{tag}.sd_within'], h[f'rlvs.{tag}.sd_between'] = bon['sd_within'], bon['sd_between']
+        for row in bon['rows']:
+            h[f'rlvs.{tag}.bon{row["n"]}.pred'] = row['predicted_gaussian']
+            h[f'rlvs.{tag}.bon{row["n"]}.obs'] = row['observed']
+            h[f'rlvs.{tag}.bon{row["n"]}.obs_share'] = row['observed'] / row['predicted_gaussian']
+            if row['predicted_resampled'] is not None:
+                h[f'rlvs.{tag}.bon{row["n"]}.pred_resampled'] = row['predicted_resampled']
+        for column, short in (('split_half_r', 'half_r'), ('split_half_r_lo', 'half_r_lo'), ('split_half_r_hi', 'half_r_hi'),
+                              ('quarter_r_mean', 'quarter_r'), ('slot_mean_f1', 'slot_f1'), ('winner_own_f1', 'winner_own'),
+                              ('winner_other_songs_f1', 'winner_other'), ('any_draw_other_songs_f1', 'any_other'),
+                              ('quarter_best_of_8_f1', 'quarter_bo8')):
+            h[f'rlvs.{tag}.{short}'] = luck[column]
+    ppo = rv['ppo_in_sample']
+    for column, short in (('gain', 'gain'), ('gain_se', 'gain_se'), ('gain_runs_positive', 'runs_pos'), ('runs', 'runs'),
+                          ('gain_p_ttest', 'gain_p'), ('best_of_8_headroom', 'headroom'), ('share_of_headroom', 'share'),
+                          ('within_group_sd', 'sd'), ('trajectories_per_condition', 'traj_per_condition'),
+                          ('last_minus_first_visit', 'last_first')):
+        h[f'rlvs.ppo.{short}'] = ppo[column]
+    for column, short in (('kl_seq_nats', 'kl_seq'), ('within_group_sd', 'sd'), ('gain', 'gain'), ('kl_allowed_gain', 'allowed'),
+                          ('share_of_allowed', 'share_of_allowed'), ('useful_kl_nats', 'useful_kl'),
+                          ('useful_kl_share', 'useful_kl_share')):
+        h[f'rlvs.kl3.{short}'] = ppo['kl3'][column]
+    tb = rv['track_b_training']
+    for column, short in (('f1_first_third', 'f1_first'), ('f1_middle_third', 'f1_mid'), ('f1_last_third', 'f1_last'),
+                          ('last_minus_first_third', 'change'), ('last_minus_first_third_se', 'change_se'),
+                          ('dpo_pair_accuracy_pre_update', 'dpo_acc'), ('dpo_pair_accuracy_se', 'dpo_acc_se')):
+        h[f'rlvs.trackb.{short}'] = tb[column]
+    for policy in ('exit_sft_head', 'exit_sft_repr'):
+        h[f'rlvs.{policy}.seen_share'] = rv['recovered'][policy]['seen_share']
+        h[f'rlvs.{policy}.unseen_share'] = rv['recovered'][policy]['unseen_share']
+
+    # ---- single-context PPO overfit control (reports/overfit_control, scripts/overfit_control_analysis.py) ----
+    # study2 = study2's PPO settings unchanged; loose = no anchor, no entropy bonus, 5x learning rate.
+    for key, value in blob('overfit_control').items():
+        if isinstance(value, (int, float)) and not isinstance(value, bool):
+            h[f'oc.{key}'] = value
 
     # ---- compute ---------------------------------------------------------------------------------------------
     ledger, total = compute_ledger()

@@ -38,12 +38,13 @@ DOCS = {
     'poster_md': OUT / 'poster/poster_layout_and_content.md',
     'pitch_md': OUT / 'poster/presentation_pitch_and_qa.md',
     'poster_tex': OUT / 'poster/poster.tex',
+    'poster_v2_tex': OUT / 'poster/poster_v2.tex',      # simplified 40 x 30 in poster; most of its numbers are in figures
     'paper_tex': OUT / 'paper/main.tex',
 }
 TABLES = sorted((OUT / 'tables').glob('*.tex'))
 REPORT_PROSE = ['SYNTHESIS_AND_NEXT_STEPS.md', 'diagnostics/REPORT.md', 'test_time_search/REPORT.md',
                 'expert_iteration/REPORT.md', 'musicality_rl/REPORT.md', 'track_b/REPORT.md', 'track_a/study2/REPORT.md',
-                'bc_pilot/REPORT.md']
+                'bc_pilot/REPORT.md', 'rl_vs_search/REPORT.md', 'overfit_control/REPORT.md']
 
 # Hyper-parameters and definitions that are not measurements. value -> where it comes from.
 CONSTANTS = {
@@ -61,15 +62,16 @@ PERCENT_CONSTANTS = {95: 'confidence level', 100: 'reference level', 60: '"about
 
 # (claim, headline key, decimals, signed, documents that must state it)
 ALL = ('poster_md', 'pitch_md', 'poster_tex', 'paper_tex')
+ALL2 = ALL + ('poster_v2_tex',)
 REQUIRED = [
-    ('SMC-8 F1@100, AIST++', 'tts.smc8.aist.f1', 3, False, ALL),
+    ('SMC-8 F1@100, AIST++', 'tts.smc8.aist.f1', 3, False, ALL2),
     ('SMC-8 F1@100, FineDance-12', 'tts.smc8.fd.f1', 3, False, ALL),
     ('Frozen N=1 F1@100 in the search protocol, AIST++', 'tts.n1.aist.f1', 3, False, ALL),
     ('Frozen N=1 F1@100 in the search protocol, FineDance-12', 'tts.n1.fd.f1', 3, False, ALL),
     # the poster states these two in its generated scoreboard table, so poster.tex's own wording is not required to
     ('SMC-8 gain over plain sampling, AIST++', 'tts.smc8.aist.d_f1', 3, True, ('poster_md', 'paper_tex')),
     ('SMC-8 gain over plain sampling, FineDance-12', 'tts.smc8.fd.d_f1', 3, True, ('poster_md', 'paper_tex')),
-    ('Human raw-mocap F1@100', 'human_raw.aist.f1', 3, False, ALL),
+    ('Human raw-mocap F1@100', 'human_raw.aist.f1', 3, False, ALL2),
     ('Random-phase floor (Frozen phase null)', 'frozen.aist.null', 3, False, ALL),
     ('Largest F1 - null among trained N=1 policies', 'n1.aist.max_gain', 3, False, ALL),
     ('Human phase-locking over 105 clips', 'human_vq.adapt.gain', 3, False, ALL),
@@ -84,7 +86,7 @@ REQUIRED = [
     ('BC FineDance p-value', 'bc_only.fd.f1.p', 3, False, ALL),
     ('Spearman rho, FineDance gain vs human NLL', 'corr.fd.nll.rho', 2, False, ('poster_md', 'pitch_md', 'poster_tex', 'paper_tex')),
     ('Total compute (USD)', 'ledger.total', 2, False, ALL),
-    ('SMC-8 GPU seconds per dance', 'tts.smc8.aist.gpu_s', 1, False, ALL),
+    ('SMC-8 GPU seconds per dance', 'tts.smc8.aist.gpu_s', 1, False, ALL2),
     ('Lookahead vs strict-causal SMC, AIST++', 'tts.look_vs_strict.aist', 3, True, ('poster_md', 'pitch_md', 'poster_tex', 'paper_tex')),
     ('Accent metric effect size on held-out humans (VQ)', 'accent.heldout.vq.d', 2, False, ('pitch_md', 'paper_tex')),
     ('AWR FineDance F1 gain', 'awr_expanded.fd.f1.delta', 3, True, ('paper_tex',)),
@@ -93,6 +95,18 @@ REQUIRED = [
     ('SMC-8 teacher buffer F1 - null', 'exit.teacher.gain', 3, True, ('pitch_md', 'paper_tex')),
     ('Alt-detector transfer, AIST++ (%)', 'tts.smc8.aist.alt_transfer', -2, False, ('pitch_md', 'paper_tex')),
     ('Demo-only share of the accent gain (%)', 'mus.demo_share', -2, False, ('paper_tex',)),
+    # why Best-of-N works and RL does not (reports/rl_vs_search); carried by the Q&A sheet
+    ('Between-draw SD of Frozen F1@100, AIST++', 'rlvs.aist.sd_within', 3, False, ('pitch_md',)),
+    ('Best-of-8 gain predicted from sampling noise, AIST++', 'rlvs.aist.bon8.pred', 3, True, ('pitch_md',)),
+    ('PPO in-sample gain on training songs', 'rlvs.ppo.gain', 3, True, ('pitch_md',)),
+    ('Best-of-8 headroom inside PPO training batches', 'rlvs.ppo.headroom', 3, True, ('pitch_md',)),
+    ('PPO share of the in-batch best-of-8 headroom (%)', 'rlvs.ppo.share', -2, False, ('pitch_md',)),
+    # single-context PPO overfit control (reports/overfit_control)
+    ('Single-context PPO, study2 settings: F1 on its training context', 'oc.study2.late_f1', 3, False, ('pitch_md', 'paper_tex')),
+    ('Single-context PPO, study2 settings: beat-lock gain', 'oc.study2.gain', 3, True, ('pitch_md', 'paper_tex')),
+    ('Single-context PPO, unanchored: F1 on its training context', 'oc.loose.late_f1', 3, False, ('pitch_md', 'paper_tex')),
+    ('Unanchored single-context policy under a 250 ms music delay', 'oc.loose.delay_f1', 3, False, ('pitch_md', 'paper_tex')),
+    ('Unanchored single-context policy on held-out songs', 'oc.loose.heldout_gain', 3, True, ('pitch_md', 'paper_tex')),
 ]
 WINS = [('SMC-8 wins on AIST++', 'tts.smc8.aist.wins', 'tts.smc8.aist.n', ALL),
         ('SMC-8 wins on FineDance-12', 'tts.smc8.fd.wins', 'tts.smc8.fd.n', ALL)]
@@ -114,7 +128,10 @@ CITED = [re.compile(pattern) for pattern in (
     r'^exit43\.sft_head\.(seen|aist|fd)\.gain$',
     r'^accent\.(human_raw|human_vq|frozen|bc_only|awr_expanded|dpo_gated|gap)$', r'^accent\.heldout\.(raw|vq)\.(d|p)$',
     r'^mus\.mt_mus_demo\.(fd|aist)\.accent(\.lo|\.hi|\.p)?$', r'^mus\.mt_demo_only\.fd\.accent$', r'^mus\.(demo_share|gap_closed)$',
-    r'^mus\.dpo_effect\.fd\.accent(\.p)?$', r'^ledger\.', r'^decoder\.', r'^smc\.',
+    r'^mus\.dpo_effect\.fd\.accent(\.p)?$', r'^ledger\.', r'^decoder\.', r'^smc\.', r'^rlvs\.',
+    r'^oc\.(primary\.frozen_f1|cost_usd)$',
+    r'^oc\.study2\.(late_f1|late_null|gain|gain_lo|gain_hi|songs_gain_(min|max|mean)|k8_gain|k8_heldout_gain|heldout_gain)$',
+    r'^oc\.loose\.(late_f1|seed2_late_f1|songs_gain_(min|max)|delay_f1|delay_f1_vs_delayed|other_gain|heldout_gain)$',
 )]
 
 

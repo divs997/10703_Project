@@ -1,0 +1,40 @@
+% Backup figures for poster Q&A: one figure per page, titled by the question it answers.
+% Compile from this directory:  pdflatex qa_backup_figures.tex   (keep it open on the laptop or print it letter-size)
+% The page order matches the index in presentation_pitch_and_qa.md, section 4.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,landscape,margin=0.55in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\definecolor{muted}{HTML}{5F6368}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+
+% \backup{page number}{question}{one-line answer}{figure path}
+\newcommand{\backup}[4]{%
+  \clearpage
+  {\color{muted}\large #1}\quad{\LARGE\bfseries #2}\par\vspace{4pt}
+  {\large #3}\par\vspace{8pt}
+  \begin{center}\includegraphics[width=\linewidth,height=0.76\textheight,keepaspectratio]{#4}\end{center}}
+
+\begin{document}
+\backup{B1}{How does the method work in detail?}{Bailando++ pipeline, the 220-frame credit delay, the six trained families and causal SMC.}{../figures/fig1_method_overview.pdf}
+\backup{B2}{Why does best-of-N work when RL does not?}{Best-of-N is selection on sampling noise that is specific to each song; PPO keeps 6\% of it in-sample.}{../../reports/rl_vs_search/fig_where_the_gain_goes.pdf}
+\backup{B3}{What happens if PPO gets one song for a whole run?}{It locks to that song, as one memorized dance, and transfers nothing.}{../../reports/overfit_control/fig_overfit_control.pdf}
+\backup{B4}{Do distilled students generalize?}{They lock to their training songs, with or without an unfrozen music encoder, and to no unseen song.}{../figures/fig3_exit_generalization_bottleneck.pdf}
+\backup{B5}{Which explanations did you rule out?}{Five hypotheses with their tests and verdicts, and the keyframe strip.}{../figures/fig6_hypothesis_elimination_summary.pdf}
+\backup{B6}{Why did the early RL gains vanish?}{Everything sat near a chance level of about 0.405; 3-draw differences were sampling noise.}{../figures/fig2_evaluation_illusion_and_ceiling.pdf}
+\backup{B7}{Is the steering gain real, and what does it cost?}{Compute scaling against best-of-N, held-out metrics, motion quality and diversity.}{../figures/fig4_smc_scaling_and_guardrails.pdf}
+\backup{B8}{Is it musical? Did anything trained help?}{Accent coupling separates humans from every model; only human demonstrations transfer out of domain.}{../figures/fig5_musicality_and_ood_mechanism.pdf}
+
+\clearpage
+{\color{muted}\large B9}\quad{\LARGE\bfseries What are the exact numbers?}\par\vspace{4pt}
+{\large Beat F1@100 on held-out music. Trained rows: 16-draw CRN. Search rows: 3 independent runs, vs plain sampling on the same slots.}\par
+\vspace{0.8cm}
+\begin{center}\Large\setlength{\tabcolsep}{9pt}\renewcommand{\arraystretch}{1.25}
+\input{../tables/tab_poster_master.tex}
+\end{center}
+\end{document}
