@@ -1,0 +1,222 @@
+{
+ "best_of_n": {
+  "aist": {
+   "sd_within": 0.08211170510712856,
+   "sd_between": 0.053722341098541855,
+   "slots": 16,
+   "draws": 8,
+   "rows": [
+    {
+     "panel": "aist",
+     "n": 2,
+     "predicted_gaussian": 0.046326568708787035,
+     "predicted_resampled": 0.04681341015977593,
+     "predicted_resampled_lo": 0.04302248752134869,
+     "predicted_resampled_hi": 0.05204604439207876,
+     "observed": 0.04186,
+     "observed_lo": 0.02923,
+     "observed_hi": 0.05953
+    },
+    {
+     "panel": "aist",
+     "n": 4,
+     "predicted_gaussian": 0.08452376707264196,
+     "predicted_resampled": 0.0845091041979613,
+     "predicted_resampled_lo": 0.07512105319228993,
+     "predicted_resampled_hi": 0.0980711723010038,
+     "observed": 0.07187,
+     "observed_lo": 0.05172,
+     "observed_hi": 0.09028
+    },
+    {
+     "panel": "aist",
+     "n": 8,
+     "predicted_gaussian": 0.11689424852040782,
+     "predicted_resampled": 0.1157343439282609,
+     "predicted_resampled_lo": 0.09431891170353007,
+     "predicted_resampled_hi": 0.1441265237788101,
+     "observed": 0.10131,
+     "observed_lo": 0.08564,
+     "observed_hi": 0.11507
+    },
+    {
+     "panel": "aist",
+     "n": 16,
+     "predicted_gaussian": 0.14500856448824195,
+     "predicted_resampled": null,
+     "predicted_resampled_lo": null,
+     "predicted_resampled_hi": null,
+     "observed": 0.13104,
+     "observed_lo": 0.11091,
+     "observed_hi": 0.15168
+    }
+   ]
+  },
+  "fd": {
+   "sd_within": 0.09404369927459486,
+   "sd_between": 0.048465538936312995,
+   "slots": 24,
+   "draws": 8,
+   "rows": [
+    {
+     "panel": "fd",
+     "n": 2,
+     "predicted_gaussian": 0.0530584755290241,
+     "predicted_resampled": 0.052219318249653986,
+     "predicted_resampled_lo": 0.04808769685705972,
+     "predicted_resampled_hi": 0.05696026461418449,
+     "observed": 0.03644,
+     "observed_lo": 0.01722,
+     "observed_hi": 0.05824
+    },
+    {
+     "panel": "fd",
+     "n": 4,
+     "predicted_gaussian": 0.0968062680194587,
+     "predicted_resampled": 0.0950975839550453,
+     "predicted_resampled_lo": 0.0870294872758918,
+     "predicted_resampled_hi": 0.10324176425145767,
+     "observed": 0.06805,
+     "observed_lo": 0.04837,
+     "observed_hi": 0.08902
+    },
+    {
+     "panel": "fd",
+     "n": 8,
+     "predicted_gaussian": 0.1338806390689433,
+     "predicted_resampled": 0.1311419908178384,
+     "predicted_resampled_lo": 0.11585459844905178,
+     "predicted_resampled_hi": 0.14665643848079496,
+     "observed": 0.11012,
+     "observed_lo": 0.0894,
+     "observed_hi": 0.13272
+    },
+    {
+     "panel": "fd",
+     "n": 16,
+     "predicted_gaussian": 0.16608036348996735,
+     "predicted_resampled": null,
+     "predicted_resampled_lo": null,
+     "predicted_resampled_hi": null,
+     "observed": 0.15359,
+     "observed_lo": 0.13084,
+     "observed_hi": 0.17814
+    }
+   ]
+  }
+ },
+ "luck": {
+  "aist": {
+   "slots": 16,
+   "draws": 8,
+   "frames": [
+    8,
+    1208
+   ],
+   "split_half_r": 0.02903963998462022,
+   "split_half_r_lo": -0.10844966009882927,
+   "split_half_r_hi": 0.17517488665463238,
+   "quarter_r_mean": -0.0038817818556185026,
+   "quarter_r_max_abs": 0.16185642785592322,
+   "slot_mean_f1": 0.4072102218820285,
+   "winner_own_f1": 0.5253849395926826,
+   "winner_other_songs_f1": 0.399813527124708,
+   "any_draw_other_songs_f1": 0.40516251855758845,
+   "winner_other_minus_any": -0.005348991432880423,
+   "quarter_mean_f1": 0.402045348750273,
+   "quarter_best_of_8_f1": 0.642333928449142,
+   "smc8_f1": 0.63204
+  },
+  "fd": {
+   "slots": 24,
+   "draws": 8,
+   "frames": [
+    8,
+    712
+   ],
+   "split_half_r": -0.1464526277072963,
+   "split_half_r_lo": -0.28844670459126853,
+   "split_half_r_hi": 0.008565646995533482,
+   "quarter_r_mean": -0.05334077307258131,
+   "quarter_r_max_abs": 0.09822413464344493,
+   "slot_mean_f1": 0.3781081682728527,
+   "winner_own_f1": 0.5106390479795799,
+   "winner_other_songs_f1": 0.3875855184982389,
+   "any_draw_other_songs_f1": 0.38675071777967124,
+   "winner_other_minus_any": 0.0008348007185676742,
+   "quarter_mean_f1": 0.36979853403336865,
+   "quarter_best_of_8_f1": 0.6540241587116588,
+   "smc8_f1": 0.64863
+  }
+ },
+ "ppo_in_sample": {
+  "runs": 6,
+  "gain": 0.0067242763976195115,
+  "gain_se": 0.0006639012965714358,
+  "gain_runs_positive": 6,
+  "gain_p_ttest": 0.00016079474558294734,
+  "last_minus_first_visit": 0.0027381752234641506,
+  "best_of_8_headroom": 0.10747814057894767,
+  "share_of_headroom": 0.06256413035616502,
+  "within_group_sd": 0.07960980967169332,
+  "trajectories_per_run": 1536,
+  "conditions_per_run": 76,
+  "trajectories_per_condition": 20.210526315789473,
+  "gain_all_8_runs": 0.007722817369132759,
+  "kl3": {
+   "kl_seq_nats": 0.9517325000000001,
+   "within_group_sd": 0.07889732870524918,
+   "gain": 0.0060470927696954,
+   "kl_allowed_gain": 0.10885158243240223,
+   "useful_kl_nats": 0.0029372348234360324,
+   "useful_kl_share": 0.0030861978795890988,
+   "share_of_allowed": 0.055553558658191275
+  }
+ },
+ "track_b_training": {
+  "runs": 12,
+  "arms": [
+   "ac_causal_gae",
+   "awr_expanded",
+   "dpo_curated_demos",
+   "dpo_gated",
+   "dpo_gated_v2",
+   "filtered_bc"
+  ],
+  "f1_first_third": 0.3878791154929679,
+  "f1_middle_third": 0.3974197433600208,
+  "f1_last_third": 0.3883837797855408,
+  "last_minus_first_third": 0.000504664292572829,
+  "last_minus_first_third_se": 0.003412134467779263,
+  "last_minus_first_runs_positive": 5,
+  "fitted_change": 0.005388573507660094,
+  "fitted_change_se": 0.003746776740567095,
+  "dpo_runs": 6,
+  "dpo_pair_accuracy_pre_update": 0.5218277651467306,
+  "dpo_pair_accuracy_se": 0.0166135575147133
+ },
+ "recovered": {
+  "exit_sft_head": {
+   "seen_gain": 0.0501847,
+   "unseen_gain": -0.00770421,
+   "teacher_gain": 0.230453,
+   "seen_share": 0.21776544458089067,
+   "unseen_share": -0.033430721231661124
+  },
+  "exit_sft_repr": {
+   "seen_gain": 0.0506116,
+   "unseen_gain": -0.00325087,
+   "teacher_gain": 0.230453,
+   "seen_share": 0.21961788303905785,
+   "unseen_share": -0.014106433849852247
+  }
+ },
+ "protocol": {
+  "frozen_rollouts": "runs/diagnostics/diag_v1-20261130T083338Z/frozen: 8 Gumbel-max CRN draws per (song, start); 8 AIST++ reserved-test songs x 2 starts, 12 FineDance tracks x 2 starts",
+  "observed_best_of_n": "reports/test_time_search/paired_differences.csv (3 independent runs, nested subsets of 16)",
+  "ppo": "runs/track_a/study2: 24 rounds x 8 conditions x 8 draws; return = 0.45 F1@100 + 0.30 F1@50 + 0.25 BAS - guards",
+  "track_b": "runs/track_b/track_b_final_locked-20261128T235729Z: 6 arms x 2 seeds, 30 to 40 rounds each",
+  "bootstrap": 10000,
+  "seed": 10703
+ }
+}
