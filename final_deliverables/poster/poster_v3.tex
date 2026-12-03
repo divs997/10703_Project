@@ -14,7 +14,8 @@
 % ---- CMU brand typefaces: Open Sans (static instances in ./fonts), Source Serif Pro for the title
 \setsansfont[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-Regular,BoldFont=OpenSans-Bold,ItalicFont=OpenSans-ItalicRegular,BoldItalicFont=OpenSans-ItalicBold]{OpenSans}
 \setmainfont[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-Regular,BoldFont=OpenSans-Bold,ItalicFont=OpenSans-ItalicRegular,BoldItalicFont=OpenSans-ItalicBold]{OpenSans}
-\newfontfamily\stripfont{Liberation Sans}
+% The strip figure is set in Arial; Liberation Sans is its metric-compatible stand-in where Arial is not installed.
+\IfFontExistsTF{Liberation Sans}{\newfontfamily\stripfont{Liberation Sans}}{\newfontfamily\stripfont{Arial}}
 \newfontfamily\titlefont[Path=./fonts/,Extension=.ttf,UprightFont=SourceSerifPro-Bold]{SourceSerifPro}
 \renewcommand{\familydefault}{\sfdefault}
 
@@ -190,12 +191,12 @@ Search only has to find a lucky rollout for one excerpt. Training has to general
 \begin{column}{0.415\textwidth}
 \begin{notebox}{\rowthree}
 \notehead{Evaluation Protocol and Notes}
-{\raggedright\fontsize{24}{29}\selectfont
+{\raggedright\fontsize{24}{27.5}\selectfont
 \begin{itemize}\setlength{\itemsep}{1pt}
 \item \textbf{Metrics:} BAS is the mean Gaussian proximity of each music beat to its nearest motion beat. Chance: 0.405 (AIST++), 0.380 (FineDance).
 \item \textbf{Diversity:} RL policies keep 97--102\% of frozen speed diversity (AIST++, 8 draws per start); BC 92\% (energy level only). SMC-8 pose diversity is within noise of Best-of-8.
 \item \textbf{Baselines:} frozen F1@100 is 0.407/0.378 (16-draw protocol) vs.\ 0.417/0.408 (3-run search protocol), AIST++/FineDance; gains are paired within each protocol.
-\item \textbf{Reward:} search ranks by 0.7\,F1@100 + 0.3\,BAS; PPO's return is 0.45\,F1@100 + 0.30\,F1@50 + 0.25\,BAS minus guards.
+\item \textbf{Reward:} search ranks by 0.7\,F1@100 + 0.3\,BAS; online DPO ranks pairs by 0.65\,F1@100 + 0.25\,BAS + 0.10\,F1@50; PPO's return is 0.45\,F1@100 + 0.30\,F1@50 + 0.25\,BAS minus guards.
 \item \textbf{Compute:} \$49.26 of T4 time for the whole project (\$3.34 for the SMC study).
 \end{itemize}}
 \end{notebox}

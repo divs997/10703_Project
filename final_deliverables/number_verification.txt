@@ -47,7 +47,7 @@
   pitch_md      96 numbers:  cited statistic   92 | constant   0 | labelled 3-draw  0 | review: other statistic   4, source cell   0, report prose   0 | untraced  0
   poster_tex    53 numbers:  cited statistic   52 | constant   0 | labelled 3-draw  0 | review: other statistic   1, source cell   0, report prose   0 | untraced  0
   poster_v2_tex    5 numbers:  cited statistic    5 | constant   0 | labelled 3-draw  0 | review: other statistic   0, source cell   0, report prose   0 | untraced  0
-  paper_tex    391 numbers:  cited statistic  379 | constant   5 | labelled 3-draw  3 | review: other statistic   2, source cell   2, report prose   0 | untraced  0
+  paper_tex    394 numbers:  cited statistic  382 | constant   5 | labelled 3-draw  3 | review: other statistic   2, source cell   2, report prose   0 | untraced  0
 
 == 3. Deliverable inventory ==
   16 expected files checked
