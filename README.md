@@ -3,7 +3,8 @@
 Bailando++ policy/reward exploration and RL replication for 10-703.
 
 **Start here:** [AGENTS.md](AGENTS.md) (status, file map, rules for agents and teammates),
-[final deliverables](final_deliverables/) ([poster](final_deliverables/poster/poster.pdf),
+[final deliverables](final_deliverables/) ([poster](final_deliverables/poster/poster_v2.pdf),
+[talk and Q&A](final_deliverables/poster/presentation_pitch_and_qa.md),
 [paper draft](final_deliverables/paper/main.pdf)), and the
 [teammate handoff](docs/TEAMMATE_HANDOFF.md) with a copyable agent prompt.
 

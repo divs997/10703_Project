@@ -6,8 +6,9 @@ built, and the rules for adding new work without breaking the evidence chain.
 
 ## 1. Status in one paragraph
 
-All ten experimental phases are finished and the GPU budget is spent
-($49.26 of $50 on Modal). The project asked whether deep RL can fine-tune
+All ten experimental phases are finished; they used $49.26 of the original $50
+Modal budget. One follow-up control ran on 2 December 2026 after the cap was
+lifted (section 4): `reports/overfit_control/`, cost $27.60. The project asked whether deep RL can fine-tune
 Bailando++ to dance on the beat of unseen music. Under a 16-draw
 common-random-numbers (CRN) evaluation with a shifted-beat phase null, **no
 trained policy phase-locks to unseen music**. Early 3-draw "wins" were sampling
@@ -16,7 +17,11 @@ lock to their *training* songs, so the bottleneck is cross-song generalization
 from 38 songs. In contrast, **test-time causal SMC on the frozen model**
 (K = 8 particles) raises beat F1@100 from 0.417 to 0.632 on AIST++ (8/8 songs)
 and from 0.408 to 0.649 zero-shot on FineDance-12 (12/12), with no weight
-updates. The poster and a 13-page paper draft are built; the human audiovisual
+updates. The follow-up control shows that PPO does lock when one (song, start)
+gets a whole run's 1,536 rollouts, but as one memorised dance that does not
+transfer to the same music shifted by 250 ms, to another excerpt of the song or
+to held-out songs: the policy-gradient gap is sample cost, and generalization is
+still the binding limit. The poster and a 14-page paper draft are built; the human audiovisual
 study and author names are the open items.
 
 ## 2. Where things are
@@ -25,8 +30,10 @@ study and author names are the open items.
 |---|---|
 | `final_deliverables/` | Poster, paper draft, six figures, tables, number verification. Start here for the story. |
 | `final_deliverables/paper/main.pdf` (`main.tex`, `references.bib`) | Paper draft. Section 5.5 holds the human-evaluation TBD. |
-| `final_deliverables/poster/poster.pdf` (`poster.tex`) | 48 x 36 in poster. `poster_layout_and_content.md` is its blueprint. |
-| `final_deliverables/poster/presentation_pitch_and_qa.md` | Two-minute script, demo clip order, Q&A. |
+| `final_deliverables/poster/poster_v2.pdf` (`poster_v2.tex`) | **The poster to present:** 40 x 30 in, one message, five single-idea visuals. `poster_v2_plan.md` is its blueprint. |
+| `final_deliverables/poster/poster.pdf` (`poster.tex`) | Earlier, detailed 48 x 36 in poster. `poster_layout_and_content.md` is its blueprint. |
+| `final_deliverables/poster/presentation_pitch_and_qa.md` | Five-minute talk (with 2-minute and 30-second versions), demo clip order, 19 Q&A items. |
+| `final_deliverables/poster/qa_backup_figures.pdf` | Backup figures for Q&A, one per page (pages B1 to B9, indexed in the Q&A sheet). |
 | `final_deliverables/headline_numbers.json` | Every named statistic the documents cite, with its value. |
 | `reports/SYNTHESIS_AND_NEXT_STEPS.md` | Cross-phase synthesis and compute ledger. |
 | `reports/<phase>/REPORT.md` + CSV/JSON | Per-phase write-ups and the raw evaluation tables everything is computed from. |
@@ -42,7 +49,15 @@ Use these for any claim (most recent and highest-powered first):
 2. `reports/test_time_search/REPORT.md`: Best-of-N and causal SMC.
 3. `reports/expert_iteration/REPORT.md`: SMC-8 distillation, seen vs unseen songs.
 4. `reports/musicality_rl/REPORT.md`: accent-coupling metric and the FineDance OOD gain.
-5. `reports/SYNTHESIS_AND_NEXT_STEPS.md`: the summary across all of the above.
+5. `reports/rl_vs_search/REPORT.md`: why Best-of-N works and RL does not (zero-training checks on existing
+   logs: Best-of-N as selection on noise, PPO in-sample learning curve, the two generalization gaps).
+6. `reports/overfit_control/REPORT.md`: the single-context PPO overfit control that item 5 proposed
+   (18 Modal T4 runs: two settings, four songs, a second seed, a dose series and a 36-round extension). It
+   answers item 5's open confound: sample thinness, not within-song credit assignment.
+7. `reports/SYNTHESIS_AND_NEXT_STEPS.md`: the summary across all of the above. Its hypothesis 3 ("noisy RL
+   gradients: ruled out") is qualified by `reports/rl_vs_search/REPORT.md` section 6 and by
+   `reports/overfit_control/REPORT.md` section 6; Figure 6 and the paper say "partly true". Its compute
+   ledger covers the ten phases only; the control's cost is in `reports/overfit_control/billing.json`.
 
 **Superseded:** the 3-draw "locked" results in `reports/track_b/` and
 `reports/track_a/study2/` (for example DPO 0.425 vs Frozen 0.410, and the
@@ -63,6 +78,8 @@ python scripts/final_figures.py fig1 fig2 fig3 fig4 fig5   # fig6 needs local da
 python scripts/final_tables.py
 (cd final_deliverables/paper && latexmk -pdf main.tex)
 (cd final_deliverables/poster && pdflatex poster.tex)
+python scripts/final_poster_figures.py        # pv1-pv5 for poster_v2; pv5 needs local data, like fig6
+(cd final_deliverables/poster && pdflatex poster_v2.tex && pdflatex qa_backup_figures.tex)
 python scripts/verify_final_numbers.py        # must print PASSED
 python scripts/verify_final_numbers.py --selftest
 ```
@@ -73,10 +90,23 @@ FineDance beat track under `data/track_b/finedance_test/`. Those are not in git
 (size and dataset licensing); the committed `fig6_*` files are the reference.
 LaTeX needs a TeX distribution with `beamerposter`, `tcolorbox`, `newtx` and `natbib`.
 
+`reports/rl_vs_search/` is rebuilt by `python scripts/rl_vs_search_analysis.py` (CPU, about a minute). Like
+Figure 6 it reads logs under `runs/` that are not in git; the committed `summary.json` is what the pipeline reads.
+
+`reports/overfit_control/` is rebuilt by `python scripts/overfit_control_analysis.py` (CPU, about a minute) from
+`runs/overfit_control/<run>/{training.json, eval_final.json}`, which are not in git. The pipeline reads only
+`reports/overfit_control/headline.json` (keys with the `oc.` prefix). Rerunning the experiment itself needs Modal:
+see `infra/modal_overfit_control.py` and section 8 of that report. Figure 6 now cites two `oc.` keys.
+
 ## 4. Rules
 
 - **No new Modal GPU jobs** unless the team explicitly agrees on a new budget.
-  The ledger is in `reports/SYNTHESIS_AND_NEXT_STEPS.md` section 4.
+  The ledger is in `reports/SYNTHESIS_AND_NEXT_STEPS.md` section 4. On 2 December 2026 the account
+  owner lifted the $50 cap for well-motivated runs (the overfit control was the first). The working rule
+  since then: state the expected cost before launching, give every launch an explicit cap
+  (`--cap-usd` has no default in `infra/modal_overfit_control.py`), and record billed cost from
+  `modal billing report`, filtered by app name because the workspace also hosts unrelated apps. Modal
+  runs at most 10 GPU containers at once on this workspace; larger launches queue.
 - **Do not hand-type numbers into the poster or paper.** Add the source to
   `scripts/final_data.py` (`SOURCES`, then a named key in `headline()`), cite that
   value, and rerun `scripts/verify_final_numbers.py`. If the verifier flags a
@@ -114,6 +144,10 @@ LaTeX needs a TeX distribution with `beamerposter`, `tcolorbox`, `newtx` and `na
   marked `[TBD: Insert Human Evaluation Results]`; poster section 8 has an "Open"
   bullet to replace. The clips to rate are listed in
   `reports/SYNTHESIS_AND_NEXT_STEPS.md` section 5.
-- **Author names:** `[Team member names]` in `main.tex` and `poster.tex`.
+- **Author names:** `[Team member names]` in `main.tex`, `poster_v2.tex` and `poster.tex`.
+- **Q&A item 19 ("Who did what?")** in `presentation_pitch_and_qa.md` is a placeholder for the team.
+- **Song-scaling experiment:** the remaining direct test of the generalization diagnosis (vary the
+  number of training songs for Expert Iteration or PPO). Not run. The single-song PPO overfit control
+  that used to be listed here is done: `reports/overfit_control/REPORT.md`.
 - **Bibliography:** entries in `references.bib` should be checked against the
   published versions before submission.
