@@ -1,0 +1,245 @@
+{
+  "queried_utc": "2026-12-02T23:35:30.851752+00:00",
+  "source": "modal billing report --for today (UTC day 2026-12-02)",
+  "app": "bailandopp-overfit-control",
+  "app_ids": [
+    "ap-1UClxGaKnI2t6rvOXwmg7k",
+    "ap-7u2NdEaviSBYaENjLvIPIy",
+    "ap-GaN0XiJFVCIFeSNn1BUrVM",
+    "ap-mveu5ltnmBzbdRcC2Zs6I8",
+    "ap-qJsOS7P8N34gTuCGDeZaG2"
+  ],
+  "all_resources_usd": "27.59808642",
+  "runs": 18,
+  "run_names": [
+    "loose",
+    "loose_k2",
+    "loose_k4",
+    "loose_k8",
+    "loose_long36",
+    "loose_mJB1",
+    "loose_mLO1",
+    "loose_mMH4",
+    "loose_s43",
+    "study2",
+    "study2_k2",
+    "study2_k4",
+    "study2_k8",
+    "study2_long36",
+    "study2_mJB1",
+    "study2_mLO1",
+    "study2_mMH4",
+    "study2_s43"
+  ],
+  "reserved_usd": 39.14,
+  "note": "Billed cost of every launch of the app, including two one-round smoke tests and one evaluation-only relaunch after the study2-settings primary arm hit its time limit during evaluation.",
+  "rows": [
+    {
+      "object_id": "ap-1UClxGaKnI2t6rvOXwmg7k",
+      "description": "bailandopp-overfit-control",
+      "environment": "main",
+      "interval_start": "2026-12-02T00:00:00",
+      "cost": "0.17508937"
+    },
+    {
+      "object_id": "ap-7u2NdEaviSBYaENjLvIPIy",
+      "description": "bailandopp-overfit-control",
+      "environment": "main",
+      "interval_start": "2026-12-02T00:00:00",
+      "cost": "24.00987465"
+    },
+    {
+      "object_id": "ap-GaN0XiJFVCIFeSNn1BUrVM",
+      "description": "bailandopp-overfit-control",
+      "environment": "main",
+      "interval_start": "2026-12-02T00:00:00",
+      "cost": "0.08481939"
+    },
+    {
+      "object_id": "ap-mveu5ltnmBzbdRcC2Zs6I8",
+      "description": "bailandopp-overfit-control",
+      "environment": "main",
+      "interval_start": "2026-12-02T00:00:00",
+      "cost": "0.09981342"
+    },
+    {
+      "object_id": "ap-qJsOS7P8N34gTuCGDeZaG2",
+      "description": "bailandopp-overfit-control",
+      "environment": "main",
+      "interval_start": "2026-12-02T00:00:00",
+      "cost": "3.22848959"
+    }
+  ],
+  "launches": [
+    {
+      "file": "modal_launch_20261202T184523Z.json",
+      "app_id": "ap-GaN0XiJFVCIFeSNn1BUrVM",
+      "smoke": true,
+      "reserved_usd": 0.2125,
+      "cap_usd": 0.3,
+      "jobs": {
+        "smoke_gpu": {
+          "rounds": 1,
+          "timeout": 900,
+          "seconds": 391.241597945,
+          "usd": 0.10672573895045194
+        }
+      }
+    },
+    {
+      "file": "modal_launch_20261202T185306Z.json",
+      "app_id": "ap-qJsOS7P8N34gTuCGDeZaG2",
+      "smoke": false,
+      "reserved_usd": 3.5442,
+      "cap_usd": 3.6,
+      "jobs": {
+        "study2": {
+          "rounds": 24,
+          "timeout": 8400,
+          "error": "FunctionTimeoutError(\"Task's current input in-01M8W1MVWZEQT1DFKKT5J7T68N:1796237586355-0 hit its timeout of 8400s\")"
+        },
+        "loose": {
+          "rounds": 24,
+          "timeout": 8400,
+          "seconds": 7073.798300038,
+          "usd": 1.4963262798356798
+        }
+      }
+    },
+    {
+      "file": "modal_launch_20261202T190442Z.json",
+      "app_id": "ap-mveu5ltnmBzbdRcC2Zs6I8",
+      "smoke": true,
+      "reserved_usd": 0.2125,
+      "cap_usd": 0.3,
+      "jobs": {
+        "smoke_gpu_study2_k4": {
+          "rounds": 1,
+          "timeout": 900,
+          "seconds": 467.008107148,
+          "usd": 0.12248096361416468
+        }
+      }
+    },
+    {
+      "file": "modal_launch_20261202T191306Z.json",
+      "app_id": "ap-7u2NdEaviSBYaENjLvIPIy",
+      "smoke": false,
+      "reserved_usd": 33.3942,
+      "cap_usd": 34.0,
+      "jobs": {
+        "study2_long36": {
+          "rounds": 36,
+          "timeout": 13380,
+          "seconds": 10141.759074396,
+          "usd": 2.134291678636902
+        },
+        "loose_long36": {
+          "rounds": 36,
+          "timeout": 13380,
+          "seconds": 9893.271875327,
+          "usd": 2.0826201460749423
+        },
+        "study2_mLO1": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 7005.8944425,
+          "usd": 1.4822060499043055
+        },
+        "loose_mLO1": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 7096.663508781,
+          "usd": 1.501080972964849
+        },
+        "study2_mMH4": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 7070.153445656,
+          "usd": 1.4955683526161339
+        },
+        "loose_mMH4": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 5628.64652169,
+          "usd": 1.1958149961492037
+        },
+        "study2_mJB1": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 8180.231777834,
+          "usd": 1.7264029746907037
+        },
+        "loose_mJB1": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 6451.699560313,
+          "usd": 1.3669643030139758
+        },
+        "study2_s43": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 7332.408975087999,
+          "usd": 1.5501029329863547
+        },
+        "loose_s43": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 5015.655397231,
+          "usd": 1.0683468973242018
+        },
+        "study2_k2": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 8995.164466058,
+          "usd": 1.895863699803061
+        },
+        "loose_k2": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 5439.386095154001,
+          "usd": 1.156459341897857
+        },
+        "study2_k4": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 7083.9499988570005,
+          "usd": 1.4984372692067642
+        },
+        "loose_k4": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 7321.580627159001,
+          "usd": 1.5478512381920078
+        },
+        "study2_k8": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 6867.182548185,
+          "usd": 1.4533616821031365
+        },
+        "loose_k8": {
+          "rounds": 24,
+          "timeout": 9420,
+          "seconds": 5811.875161066,
+          "usd": 1.2339163737705579
+        }
+      }
+    },
+    {
+      "file": "modal_launch_20261202T211617Z.json",
+      "app_id": "ap-1UClxGaKnI2t6rvOXwmg7k",
+      "smoke": false,
+      "reserved_usd": 1.7721,
+      "cap_usd": 1.8,
+      "jobs": {
+        "study2": {
+          "rounds": 24,
+          "timeout": 8400,
+          "seconds": 834.699807834,
+          "usd": 0.1989404100401479
+        }
+      }
+    }
+  ]
+}

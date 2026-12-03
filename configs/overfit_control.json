@@ -1,0 +1,335 @@
+{
+  "study": "single-condition PPO overfit control",
+  "question": "Study2 PPO recovered about 6% of its in-batch best-of-8 gain on its own training songs, with about 20 rollouts per (song, start). Is that because rollouts were spread thin (sample thinness) or because the policy-gradient signal cannot be extracted even with many rollouts on one context?",
+  "base_config": "configs/track_a_study2.json",
+  "condition_rule": "first (song, start) of round 1 in the study2 seed-42 schedule; fixed before any training round of this control",
+  "condition": [
+    "mKR1",
+    1
+  ],
+  "seed": 42,
+  "group_size": 8,
+  "groups_per_round": 8,
+  "rounds": 24,
+  "checkpoint_every": 6,
+  "design_note": "Identical to study2 in batch and update: 24 rounds, 64 rollouts per round in 8 leave-one-out groups of 8, 4 minibatches of 16, 3 epochs. The only change is the schedule: all 8 groups of every round are the same (song, start), so the condition receives 1,536 rollouts instead of about 20. Fixed after a one-round smoke showed that 8 rollouts per round (minibatches of 2) trips the PPO early stop at step 5, which study2 did not do.",
+  "arms": {
+    "study2": {
+      "note": "study2 ppo_causal, unchanged; only the schedule is concentrated on one condition",
+      "credit": "causal",
+      "forward_kl": 0.12,
+      "entropy": 0.025,
+      "learning_rate": 2e-05
+    },
+    "loose": {
+      "note": "PPO given every chance to overfit: no anchor to the frozen head, no entropy bonus, 5x learning rate",
+      "credit": "causal",
+      "forward_kl": 0.0,
+      "entropy": 0.0,
+      "learning_rate": 0.0001
+    }
+  },
+  "phase_null_shifts": [
+    -60,
+    61,
+    4
+  ],
+  "eval": {
+    "draws": 64,
+    "noise_base": 70301,
+    "delay_frames": 15,
+    "batch": 8
+  },
+  "decision_rule": {
+    "written": "before the first training round",
+    "primary_outcome": "on-policy beat-lock = F1@100 minus the shifted-beat phase null, on the 64 fresh rollouts each round samples before its update",
+    "baseline": "the same quantity for the frozen policy on the same condition (CRN evaluation, 64 draws; round 1 of training is a second, independent frozen sample of 64)",
+    "locks": "mean beat-lock over the last quarter of rounds exceeds the frozen baseline by at least +0.05 F1 (about half of the best-of-8 gain) with a 95% interval above zero, and the CRN evaluation of the final actor agrees in sign",
+    "does_not_lock": "the 95% interval of that difference lies below +0.05",
+    "otherwise": "inconclusive",
+    "follow_up_if_locks": "250 ms music delay (does the timing follow the music or a memorised sequence), the other start of the same song, and the 8 reserved test songs"
+  },
+  "jobs": {
+    "study2_mLO1": {
+      "arm": "study2",
+      "conditions": [
+        [
+          "mLO1",
+          1
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "replication: another single condition"
+    },
+    "study2_mMH4": {
+      "arm": "study2",
+      "conditions": [
+        [
+          "mMH4",
+          0
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "replication: another single condition"
+    },
+    "study2_mJB1": {
+      "arm": "study2",
+      "conditions": [
+        [
+          "mJB1",
+          0
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "replication: another single condition"
+    },
+    "study2_s43": {
+      "arm": "study2",
+      "conditions": [
+        [
+          "mKR1",
+          1
+        ]
+      ],
+      "seed": 43,
+      "rounds": 24,
+      "role": "replication: second seed on the primary condition"
+    },
+    "study2_k2": {
+      "arm": "study2",
+      "conditions": [
+        [
+          "mKR1",
+          1
+        ],
+        [
+          "mLO1",
+          1
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "dose: 2 conditions share each round, 768 rollouts per condition in total"
+    },
+    "study2_k4": {
+      "arm": "study2",
+      "conditions": [
+        [
+          "mKR1",
+          1
+        ],
+        [
+          "mLO1",
+          1
+        ],
+        [
+          "mMH4",
+          0
+        ],
+        [
+          "mJB1",
+          0
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "dose: 4 conditions share each round, 384 rollouts per condition in total"
+    },
+    "study2_k8": {
+      "arm": "study2",
+      "conditions": [
+        [
+          "mKR1",
+          1
+        ],
+        [
+          "mLO1",
+          1
+        ],
+        [
+          "mMH4",
+          0
+        ],
+        [
+          "mJB1",
+          0
+        ],
+        [
+          "mLH0",
+          0
+        ],
+        [
+          "mPO5",
+          0
+        ],
+        [
+          "mHO0",
+          1
+        ],
+        [
+          "mBR5",
+          0
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "dose: 8 conditions share each round, 192 rollouts per condition in total"
+    },
+    "study2_long36": {
+      "arm": "study2",
+      "conditions": [
+        [
+          "mKR1",
+          1
+        ]
+      ],
+      "seed": 42,
+      "rounds": 36,
+      "role": "extension: the primary run continued to 36 rounds (same seed, so rounds 1-24 repeat it)"
+    },
+    "loose_mLO1": {
+      "arm": "loose",
+      "conditions": [
+        [
+          "mLO1",
+          1
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "replication: another single condition"
+    },
+    "loose_mMH4": {
+      "arm": "loose",
+      "conditions": [
+        [
+          "mMH4",
+          0
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "replication: another single condition"
+    },
+    "loose_mJB1": {
+      "arm": "loose",
+      "conditions": [
+        [
+          "mJB1",
+          0
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "replication: another single condition"
+    },
+    "loose_s43": {
+      "arm": "loose",
+      "conditions": [
+        [
+          "mKR1",
+          1
+        ]
+      ],
+      "seed": 43,
+      "rounds": 24,
+      "role": "replication: second seed on the primary condition"
+    },
+    "loose_k2": {
+      "arm": "loose",
+      "conditions": [
+        [
+          "mKR1",
+          1
+        ],
+        [
+          "mLO1",
+          1
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "dose: 2 conditions share each round, 768 rollouts per condition in total"
+    },
+    "loose_k4": {
+      "arm": "loose",
+      "conditions": [
+        [
+          "mKR1",
+          1
+        ],
+        [
+          "mLO1",
+          1
+        ],
+        [
+          "mMH4",
+          0
+        ],
+        [
+          "mJB1",
+          0
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "dose: 4 conditions share each round, 384 rollouts per condition in total"
+    },
+    "loose_k8": {
+      "arm": "loose",
+      "conditions": [
+        [
+          "mKR1",
+          1
+        ],
+        [
+          "mLO1",
+          1
+        ],
+        [
+          "mMH4",
+          0
+        ],
+        [
+          "mJB1",
+          0
+        ],
+        [
+          "mLH0",
+          0
+        ],
+        [
+          "mPO5",
+          0
+        ],
+        [
+          "mHO0",
+          1
+        ],
+        [
+          "mBR5",
+          0
+        ]
+      ],
+      "seed": 42,
+      "rounds": 24,
+      "role": "dose: 8 conditions share each round, 192 rollouts per condition in total"
+    },
+    "loose_long36": {
+      "arm": "loose",
+      "conditions": [
+        [
+          "mKR1",
+          1
+        ]
+      ],
+      "seed": 42,
+      "rounds": 36,
+      "role": "extension: the primary run continued to 36 rounds (same seed, so rounds 1-24 repeat it)"
+    }
+  },
+  "jobs_note": "Secondary arms, designed and written on 2026-12-02 while the two primary arms were at rounds 2-3 of 24 (their round 2-3 log lines were seen just after this block was written and before launch; nothing later). Conditions are the first 8 (song, start) pairs of round 1 of the study2 seed-42 schedule, taken in order. The decision rule above applies to the primary arms; these arms are reported as replication, dose-response and extension."
+}
