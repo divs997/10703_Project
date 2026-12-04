@@ -58,73 +58,79 @@ def pv1_beats():
 
 
 def pv1_solvers():
-    fig = plt.figure(figsize=(10.9, 8.25))
+    # A and B share BOX_W, wide enough that the bold 6-methods line sits fully inside A.
+    BOX_W = 146.0
+    fig = plt.figure(figsize=(10.9 * BOX_W / 109.0, 8.25))
     ax = fig.add_axes([0, 0, 1, 1])
-    ax.set_xlim(0, 109)
+    ax.set_xlim(0, BOX_W)
     ax.set_ylim(-8.2, 74.6)
     ax.axis('off')
     K, Hc = int(H['smc.K']), int(H['smc.H'])
+    sx = BOX_W / 109.0
+
+    def X(x):
+        return x * sx
 
     top = 73.2
-    card(ax, 0, top - 31.0, 109, 31.0, BLUE_WASH, BLUE)
-    ax.text(3.5, top - 4.4, 'A', fontsize=40, fontweight='bold', color=BLUE, va='center')
-    ax.text(10.5, top - 4.4, 'Train an Online RL Policy', fontsize=26, fontweight='bold', color=BLUE, va='center')
+    card(ax, 0, top - 31.0, BOX_W, 31.0, BLUE_WASH, BLUE)
+    ax.text(X(3.5), top - 4.4, 'A', fontsize=40, fontweight='bold', color=BLUE, va='center')
+    ax.text(X(10.5), top - 4.4, 'Train an Online RL Policy', fontsize=26, fontweight='bold', color=BLUE, va='center')
     ny = top - 18.2
-    node(ax, 3.5, ny, 17, 8, 'music', ec=MUTED)
-    node(ax, 29, ny, 27, 8, 'policy $\\pi_\\theta$', ec=BLUE, color=BLUE)
-    node(ax, 65, ny, 17, 8, 'dance', ec=MUTED)
-    node(ax, 91, ny, 14, 8, 'R', ec=INK, fc='#FFF4D6')
+    node(ax, X(3.5), ny, X(17), 8, 'music', ec=MUTED)
+    node(ax, X(29), ny, X(27), 8, r'policy $\pi_\theta$', ec=BLUE, color=BLUE)
+    node(ax, X(65), ny, X(17), 8, 'dance', ec=MUTED)
+    node(ax, X(91), ny, X(14), 8, 'R', ec=INK, fc='#FFF4D6')
     for x0, x1 in ((20.5, 29), (56, 65), (82, 91)):
-        arrow(ax, (x0, ny + 4), (x1 - 0.4, ny + 4))
-    arrow(ax, (98, ny + 8), (44, ny + 8.3), color=BLUE, rad=0.15, lw=3.4)
-    ax.text(105.5, top - 3.8, 'policy gradient: update $\\theta$', fontsize=SMALL-1, color=BLUE, ha='right', va='center', fontweight='bold')
-    ax.text(3.5, ny - 4.4, r'$\max_\theta\ \ \mathrm{E}_{x\sim\pi_\theta}[\,R(x)\,]\ -\ \beta\,\mathrm{KL}(\pi_0\,\|\,\pi_\theta)$',
+        arrow(ax, (X(x0), ny + 4), (X(x1 - 0.4), ny + 4))
+    arrow(ax, (X(98), ny + 8), (X(44), ny + 8.3), color=BLUE, rad=0.15, lw=3.4)
+    ax.text(X(105.5), top - 3.8, r'policy gradient: update $\theta$', fontsize=SMALL-1, color=BLUE, ha='right', va='center', fontweight='bold')
+    ax.text(X(3.5), ny - 4.4, r'$\max_\theta\ \ \mathrm{E}_{x\sim\pi_\theta}[\,R(x)\,]\ -\ \beta\,\mathrm{KL}(\pi_0\,\|\,\pi_\theta)$',
             fontsize=26, va='center', color=BLUE)
-    ax.text(105.5, ny - 4.4, 'forward-KL anchor', fontsize=SMALL - 1, color=INK, va='center', ha='right')
-    ax.text(3.5, ny - 9.8, '6 methods: PPO, actor-critic (GAE), AWR, DPO, Expert Iteration, musicality RL',
+    ax.text(X(105.5), ny - 4.4, 'forward-KL anchor', fontsize=SMALL - 1, color=INK, va='center', ha='right')
+    ax.text(X(3.5), ny - 9.8, '6 methods: PPO, actor-critic (GAE), AWR, DPO, Expert Iteration, musicality RL',
             fontsize=SMALL, fontweight='bold', color=INK, va='center')
 
     bt = top - 31.0 - 2.2
     bh = 46.2
-    card(ax, 0, bt - bh, 109, bh, RED_WASH, RED)
-    ax.text(3.5, bt - 4.4, 'B', fontsize=40, fontweight='bold', color=RED, va='center')
-    ax.text(10.5, bt - 4.4, 'Steering the Frozen Policy', fontsize=28, fontweight='bold', color=RED, va='center')
+    card(ax, 0, bt - bh, BOX_W, bh, RED_WASH, RED)
+    ax.text(X(3.5), bt - 4.4, 'B', fontsize=40, fontweight='bold', color=RED, va='center')
+    ax.text(X(10.5), bt - 4.4, 'Steering the Frozen Policy', fontsize=28, fontweight='bold', color=RED, va='center')
     cy = bt - 17.6
-    node(ax, 3.5, cy, 23, 10, 'frozen\npolicy $\\pi_0$', ec=MUTED, color=INK, size=23)
+    node(ax, X(3.5), cy, X(23), 10, 'frozen\npolicy $\\pi_0$', ec=MUTED, color=INK, size=23)
     rows = np.linspace(cy + 9.6, cy + 0.4, 8)
-    x0, xa, xb, x1 = 30, 49, 68, 86
+    x0, xa, xb, x1 = X(30), X(49), X(68), X(86)
     dead_a, dead_b = {2: 1, 5: 4, 7: 6}, {0: 1, 3: 4, 6: 4}
     for i, y in enumerate(rows):
         ax.plot([x0, xa], [y, y], color=RED, lw=3.0, solid_capstyle='round', zorder=3)
         if i in dead_a:
             ax.plot(xa, y, 'x', ms=14, mew=3.2, color=INK, zorder=6)
-            ax.plot([xa, xa + 4.5], [rows[dead_a[i]], y], color=RED, lw=3.0, zorder=3)
-            ax.plot([xa + 4.5, xb], [y, y], color=RED, lw=3.0, zorder=3)
+            ax.plot([xa, xa + X(4.5)], [rows[dead_a[i]], y], color=RED, lw=3.0, zorder=3)
+            ax.plot([xa + X(4.5), xb], [y, y], color=RED, lw=3.0, zorder=3)
         else:
             ax.plot([xa, xb], [y, y], color=RED, lw=3.0, zorder=3)
         if i in dead_b:
             ax.plot(xb, y, 'x', ms=14, mew=3.2, color=INK, zorder=6)
-            ax.plot([xb, xb + 4.5], [rows[dead_b[i]], y], color=RED, lw=3.0, zorder=3)
-            ax.plot([xb + 4.5, x1], [y, y], color=RED, lw=3.0, zorder=3)
+            ax.plot([xb, xb + X(4.5)], [rows[dead_b[i]], y], color=RED, lw=3.0, zorder=3)
+            ax.plot([xb + X(4.5), x1], [y, y], color=RED, lw=3.0, zorder=3)
         else:
             ax.plot([xb, x1], [y, y], color=RED, lw=3.0, zorder=3)
     mid = cy + 5.0
-    arrow(ax, (26.5, mid), (29.6, mid))
-    node(ax, 91, cy, 14, 10, 'R', ec=INK, fc='#FFF4D6')
-    arrow(ax, (86.4, mid), (90.6, mid))
-    ax.text(3.5, cy - 3.6, f'{K} particles. Every {Hc} tokens: reweight by $e^{{\\eta\\,\\Delta R}}$, resample (×) if ESS < K/2',
+    arrow(ax, (X(26.5), mid), (X(29.6), mid))
+    node(ax, X(91), cy, X(14), 10, 'R', ec=INK, fc='#FFF4D6')
+    arrow(ax, (X(86.4), mid), (X(90.6), mid))
+    ax.text(X(3.5), cy - 3.6, f'{K} particles. Every {Hc} tokens: reweight by $e^{{\\eta\\,\\Delta R}}$, resample (×) if ESS < K/2',
             fontsize=SMALL, va='center', color=INK)
-    ax.text(3.5, cy - 8.4, r'targets  $\pi^*(x)\ \propto\ \pi_0(x)\,e^{\eta R(x)}$', fontsize=26, va='center', color=RED)
-    ax.text(105.5, cy - 8.4, 'frozen weights, no training', fontsize=SMALL, va='center', ha='right', color=INK)
-    ax.text(3.5, cy - 12.6, r'the maximizer of $\mathrm{E}_{\pi}[R]-\frac{1}{\eta}\mathrm{KL}(\pi\,\|\,\pi_0)$ (reverse KL)',
+    ax.text(X(3.5), cy - 8.4, r'targets  $\pi^*(x)\ \propto\ \pi_0(x)\,e^{\eta R(x)}$', fontsize=26, va='center', color=RED)
+    ax.text(X(105.5), cy - 8.4, 'frozen weights, no training', fontsize=SMALL, va='center', ha='right', color=INK)
+    ax.text(X(3.5), cy - 12.6, r'the maximizer of $\mathrm{E}_{\pi}[R]-\frac{1}{\eta}\mathrm{KL}(\pi\,\|\,\pi_0)$ (reverse KL)',
             fontsize=SMALL, va='center', color=INK)
     delay = int(H['decoder.delay_frames'])
     gain = sig(H['tts.look_vs_strict.aist'])
-    ax.text(3.5, cy - 17.4, f'Our lookahead twist: a beat is final only {delay} frames after it is',
+    ax.text(X(3.5), cy - 17.4, f'Our lookahead twist: a beat is final only {delay} frames after it is',
             fontsize=SMALL, fontweight='bold', color=INK, va='center')
-    ax.text(3.5, cy - 21.4, f'generated, so score each new chunk right away:  {gain} F1 (AIST++)',
+    ax.text(X(3.5), cy - 21.4, f'generated, so score each new chunk right away:  {gain} F1 (AIST++)',
             fontsize=SMALL, fontweight='bold', color=INK, va='center')
-    ax.text(3.5, cy - 25.4, 'Returns the best particle.',
+    ax.text(X(3.5), cy - 25.4, 'Returns the best particle.',
             fontsize=SMALL, fontweight='bold', color=INK, va='center')
     save_local(fig, 'v4_pv1_solvers')
 
