@@ -1,0 +1,120 @@
+% 10-703 video: one 16:9 slide that builds in four steps, styled after poster_v4_60x36.tex.
+% Compile from this directory with LuaLaTeX:   lualatex video_slide.tex
+% Output: video_slide.pdf, four pages = four builds (1 question, 2 method, 3 result, 4 why + takeaway).
+% Figures and every number are reused unchanged from poster v4.
+\documentclass[aspectratio=169,10pt]{beamer}
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins}
+
+\setsansfont[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-Regular,BoldFont=OpenSans-Bold,ItalicFont=OpenSans-ItalicRegular,BoldItalicFont=OpenSans-ItalicBold]{OpenSans}
+\setmainfont[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-Regular,BoldFont=OpenSans-Bold,ItalicFont=OpenSans-ItalicRegular,BoldItalicFont=OpenSans-ItalicBold]{OpenSans}
+\newfontfamily\titlefont[Path=./fonts/,Extension=.ttf,UprightFont=SourceSerifPro-Bold]{SourceSerifPro}
+\newfontfamily\opensemibold[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-SemiBold]{OpenSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{red}{HTML}{C41230}      % Carnegie Red
+\definecolor{ink}{HTML}{000000}
+\definecolor{muted}{HTML}{6D6E71}    % Iron Gray
+\definecolor{steel}{HTML}{E0E0E0}    % Steel Gray
+\definecolor{oiblue}{HTML}{0072B2}   % trained policies
+\definecolor{oired}{HTML}{D55E00}    % steering
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamersize{text margin left=0.25cm,text margin right=0.25cm}
+\setbeamertemplate{itemize item}{\raisebox{0.18em}{\rule{0.38em}{0.38em}}}
+\setbeamercolor{itemize item}{fg=red}
+\setlength{\leftmargini}{0.9em}
+\graphicspath{{../figures/}{./}}
+
+\newcommand{\key}[1]{\textbf{\textcolor{red}{#1}}}
+\newcommand{\lead}{\fontsize{6.3}{7.7}\selectfont\bfseries\color{red}}
+\newcommand{\txt}{\fontsize{5.4}{6.6}\selectfont}
+\newcommand{\fine}{\fontsize{5}{6}\selectfont\color{muted}}
+\newcommand{\panelh}{6.3cm}
+
+% Panel with a Carnegie Red title bar, as on the poster.
+\newtcolorbox{panel}[2]{enhanced, colback=white, colframe=red, colbacktitle=red, coltitle=white,
+  fonttitle=\bfseries\fontsize{7}{8.4}\selectfont, title={#1}, boxrule=0.5pt, arc=1.6pt, height=#2,
+  halign=flush left, left=4pt, right=4pt, top=3pt, bottom=3pt, toptitle=1.6pt, bottomtitle=1.6pt,
+  before skip=0pt, after skip=0pt}
+
+\begin{document}
+\begin{frame}[t,plain]
+\vspace{0.12cm}
+% ---------------------------------------------------------------- title band
+\begin{tcolorbox}[enhanced, colback=red, colframe=red, arc=1.6pt, boxrule=0pt, left=6pt, right=6pt, top=3pt, bottom=3pt, after skip=0.14cm]
+\centering
+{\color{white}\titlefont\fontsize{11.2}{13}\selectfont Test-Time Steering vs.\ RL Fine-Tuning for Beat-Aligned Dance Generation\par}
+\vspace{1pt}
+{\color{white}\fontsize{5.6}{7}\selectfont\textbf{Zhengfei (Alex) Li, Divya Gupta}\enspace·\enspace Carnegie Mellon University\enspace·\enspace 10-703 Deep RL and Control, Fall 2026\par}
+\end{tcolorbox}
+
+% ---------------------------------------------------------------- three panels
+\begin{columns}[t,totalwidth=\textwidth]
+% ===== 1: question (build 1) and method (build 2)
+\begin{column}{0.305\textwidth}
+\begin{panel}{1\quad Question and Approach}{\panelh}
+\begin{minipage}[t][5.5cm][s]{\linewidth}\raggedright
+\begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=1pt, boxrule=0pt, borderline west={1.4pt}{0pt}{red}, left=3pt, right=2pt, top=2pt, bottom=2pt, before skip=0pt, after skip=0pt]
+{\fontsize{6}{7.3}\selectfont\raggedright\bfseries\textcolor{red}{Question:} Can RL fine-tuning make a pretrained dance model follow the beat of music it has never heard?\par}
+\end{tcolorbox}
+\vfill
+\vspace{2pt}{\txt Bailando++\textsuperscript{[1]}: F1 \key{0.407} vs chance \key{0.405}\par}
+\vspace{2pt}
+\centering\includegraphics[width=0.8\linewidth]{v4_pv1_beats.pdf}\par
+\vfill
+\onslide<2->{%
+\raggedright
+{\fontsize{5.8}{7}\selectfont\bfseries\textcolor{red}{Method:} one KL-regularized objective, two solvers:\par}
+\vspace{2pt}
+\centering\includegraphics[width=\linewidth]{v4_pv1_solvers.pdf}\par}
+\end{minipage}
+\end{panel}
+\end{column}
+% ===== 2: result (build 3)
+\begin{column}{0.375\textwidth}
+\onslide<3->{%
+\begin{panel}{2\quad Result on New Music}{\panelh}
+\begin{minipage}[t][5.5cm][s]{\linewidth}\raggedright
+{\lead Steering the frozen model (SMC, 8 particles) locks to the beat; no trained policy beats noise.\par}
+\vfill
+\centering\includegraphics[height=3.8cm]{v4_pv2_hero.pdf}\par
+\vfill
+\raggedright
+{\txt SMC-8: \key{0.417}$\rightarrow$\key{0.632} on 8/8 held-out AIST++ songs; \key{0.408}$\rightarrow$\key{0.649} on 12/12 FineDance tracks (unseen dataset). No weight updates.\par}
+\end{minipage}
+\end{panel}}
+\end{column}
+% ===== 3: why (build 4)
+\begin{column}{0.305\textwidth}
+\onslide<4->{%
+\begin{panel}{3\quad Why RL Falls Short}{\panelh}
+\begin{minipage}[t][5.5cm][s]{\linewidth}\raggedright
+{\lead RL learns the beat only for the music it trained on.\par}
+\vfill
+\centering\includegraphics[width=\linewidth]{v3_pv3_seen_unseen.pdf}\par
+\vfill
+\raggedright
+{\txt
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{0pt}
+\item Real runs: about \key{20} rollouts per excerpt, too few to lock on.
+\item \key{1,536} rollouts on one excerpt: PPO locks on (\key{+0.182}) but memorizes one dance.
+\item Delay that music 250\,ms or change songs: the gain is gone.
+\end{itemize}\par}
+\end{minipage}
+\end{panel}}
+\end{column}
+\end{columns}
+
+% ---------------------------------------------------------------- takeaway (build 4)
+\vspace{0.14cm}
+\onslide<4->{%
+\begin{tcolorbox}[enhanced, colback=red!6, colframe=red, boxrule=0.5pt, arc=1.6pt, left=5pt, right=5pt, top=2pt, bottom=2pt, before skip=0pt, after skip=0pt]
+{\fontsize{6.3}{7.7}\selectfont\bfseries\textcolor{red}{Takeaway:} with a cheap verifier, steer the frozen model before retraining it, and check every RL gain against chance.\par}
+\end{tcolorbox}}
+\end{frame}
+\end{document}

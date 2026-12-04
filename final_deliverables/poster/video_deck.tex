@@ -1,0 +1,316 @@
+% 10-703 video deck: 8 slides, 16:9, CMU poster style. Story: motivation -> method -> results -> impact.
+% Compile from this directory with LuaLaTeX:   lualatex video_deck.tex
+% Figures and every number are reused from poster v4 (and its v3 figures); nothing new is computed here.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usefonttheme{professionalfonts}
+\usepackage{fontspec}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\tcbuselibrary{skins}
+
+\setsansfont[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-Regular,BoldFont=OpenSans-Bold,ItalicFont=OpenSans-ItalicRegular,BoldItalicFont=OpenSans-ItalicBold]{OpenSans}
+\setmainfont[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-Regular,BoldFont=OpenSans-Bold,ItalicFont=OpenSans-ItalicRegular,BoldItalicFont=OpenSans-ItalicBold]{OpenSans}
+\newfontfamily\titlefont[Path=./fonts/,Extension=.ttf,UprightFont=SourceSerifPro-Bold]{SourceSerifPro}
+\newfontfamily\semibold[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-SemiBold]{OpenSans}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{red}{HTML}{C41230}      % Carnegie Red
+\definecolor{ink}{HTML}{000000}
+\definecolor{muted}{HTML}{6D6E71}    % Iron Gray
+\definecolor{steel}{HTML}{E0E0E0}    % Steel Gray
+\definecolor{oiblue}{HTML}{0072B2}   % trained policies
+\definecolor{oired}{HTML}{D55E00}    % steering
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamersize{text margin left=0.7cm,text margin right=0.7cm}
+\setbeamertemplate{itemize item}{\raisebox{0.2em}{\rule{0.4em}{0.4em}}}
+\setbeamertemplate{itemize subitem}{\textendash}
+\setbeamercolor{itemize item}{fg=red}
+\setbeamercolor{itemize subitem}{fg=muted}
+\setlength{\leftmargini}{1.1em}
+\graphicspath{{../figures/}{./}}
+
+\newcommand{\key}[1]{\textbf{\textcolor{red}{#1}}}
+\newcommand{\blue}[1]{\textbf{\textcolor{oiblue}{#1}}}
+\newcommand{\orange}[1]{\textbf{\textcolor{oired}{#1}}}
+\newcommand{\fn}[1]{{\fontsize{7}{8.5}\selectfont\color{muted}#1\par}}
+\newcommand{\rf}[1]{\textsuperscript{\color{muted}[#1]}}
+
+% ---- headline: a red band with the slide's one-sentence claim
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{tcolorbox}[enhanced, colback=red, colframe=red, sharp corners, boxrule=0pt, left=0.7cm, right=0.7cm,
+    top=5pt, bottom=5pt, before skip=0pt, after skip=0pt, width=\paperwidth, enlarge left by=-0.7cm]
+  {\color{white}\titlefont\fontsize{13.5}{16}\selectfont\raggedright\insertframetitle\par}
+  \end{tcolorbox}}
+
+% ---- footer: where we are in the story, plus the slide number
+\newcommand{\stage}{0}
+\newcommand{\stagelabel}[2]{\ifnum\stage=#1\textcolor{red}{\bfseries #2}\else\textcolor{muted!60}{#2}\fi}
+\setbeamertemplate{footline}{%
+  \ifnum\stage>0
+  \hspace{0.7cm}{\fontsize{7}{8}\selectfont
+    \stagelabel{1}{Motivation}\enspace\textcolor{muted!60}{›}\enspace
+    \stagelabel{2}{Method}\enspace\textcolor{muted!60}{›}\enspace
+    \stagelabel{3}{Results}\enspace\textcolor{muted!60}{›}\enspace
+    \stagelabel{4}{Impact}\hfill
+    \textcolor{muted}{Li \& Gupta · 10-703 · \insertframenumber}}\hspace{0.7cm}\par\vspace{0.25cm}
+  \fi}
+
+\hyphenpenalty=10000\exhyphenpenalty=10000
+\begin{document}
+
+% =================================================================== 1. title
+\renewcommand{\stage}{0}
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[red] ([yshift=0.3cm,xshift=-0.3cm]current page.north west) rectangle ([yshift=-5.3cm,xshift=0.3cm]current page.north east);
+\end{tikzpicture}
+\vspace{1.0cm}
+\begin{center}
+{\color{white}\titlefont\fontsize{24}{29}\selectfont Test-Time Steering vs.\ RL Fine-Tuning\\for Beat-Aligned Dance Generation\par}
+\vspace{0.45cm}
+{\color{white}\fontsize{11}{14}\selectfont Can deep RL teach a dance model to follow the beat of new music?\par}
+\vspace{1.45cm}
+{\bfseries\fontsize{12}{15}\selectfont Zhengfei (Alex) Li \quad Divya Gupta\par}
+\vspace{0.12cm}
+{\color{muted}\fontsize{10}{13}\selectfont Carnegie Mellon University · 10-703 Deep Reinforcement Learning and Control, Fall 2026\par}
+\end{center}
+\end{frame}
+
+% =================================================================== 2. motivation
+\renewcommand{\stage}{1}
+\begin{frame}[t]{Goal: dance on the beat. Bailando++ is at chance on new music}
+\vspace{0.05cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.47\textwidth}
+{\fontsize{9.6}{12}\selectfont \textbf{Task:} generate 3D dance from music, with its accents on the beat.\par\vspace{0.25cm}
+\textbf{Bailando++}\rf{1}: a GPT that writes dance as tokens from a learned VQ-VAE pose dictionary, conditioned on the music.\par}
+\vspace{0.3cm}
+\centering\includegraphics[width=0.95\linewidth,trim=0 112 0 0,clip]{v4_pv1_beats.pdf}\par
+\vspace{0.05cm}
+{\fontsize{8}{10}\selectfont\color{muted}Here 5 of 7 beats hit: F1 $=0.71$\par}
+\end{column}
+\begin{column}{0.49\textwidth}
+\begin{tcolorbox}[enhanced, colback=white, colframe=red, boxrule=0.8pt, arc=2pt, left=7pt, right=7pt, top=4pt, bottom=5pt,
+  colbacktitle=red, coltitle=white, fonttitle=\bfseries\fontsize{10}{12}\selectfont, title={Beat F1@100: what we optimize}, before skip=0pt]
+{\fontsize{10.4}{13.2}\selectfont\raggedright F1 of matching the dance's \textbf{motion beats} (moments the body pauses) to the music's \textbf{beats}, within \key{$\pm$100\,ms}.\par}
+\end{tcolorbox}
+\vspace{0.12cm}
+{\fontsize{9.6}{12}\selectfont\raggedright
+\begin{tabular}{@{}l@{\hspace{8pt}}r@{}}
+Bailando++ on held-out songs & \key{0.407}\\
+Chance (same dance, shifted beats) & \key{0.405}\\
+\end{tabular}\par}
+\end{column}
+\end{columns}
+\vfill
+\begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=2pt, boxrule=0pt, borderline west={2.5pt}{0pt}{red}, left=8pt, top=5pt, bottom=5pt]
+{\fontsize{9.9}{12}\selectfont\raggedright\bfseries\textcolor{red}{Question:} can RL fine-tuning make it dance on the beat of music it has never heard?\par}
+\end{tcolorbox}
+\vspace{0.1cm}
+\end{frame}
+
+% =================================================================== 3. method: RL formulation
+\renewcommand{\stage}{2}
+\begin{frame}[t]{We frame dance generation as KL-regularized RL}
+\vspace{0.25cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.47\textwidth}
+{\semibold\color{red}\fontsize{11}{13}\selectfont MDP\par}\vspace{0.15cm}
+{\fontsize{10}{13}\selectfont\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l@{\hspace{10pt}}>{\raggedright\arraybackslash}p{0.72\linewidth}@{}}
+\textbf{State} & music + dance tokens so far\\
+\textbf{Action} & next pose token (upper $\times$ lower body, 512 codes each)\\
+\textbf{Reward} & beat F1@100 + beat-align score, quality-gated\\
+\textbf{Episode} & 150 tokens = 20\,s of dance\\
+\end{tabular}\par}
+\end{column}
+\begin{column}{0.49\textwidth}
+{\semibold\color{red}\fontsize{11}{13}\selectfont Objective\par}\vspace{0.25cm}
+{\fontsize{11}{14}\selectfont
+\[\max_{\pi}\; \mathbb{E}_{x\sim\pi}\bigl[R(x)\bigr] \;-\; \tfrac{1}{\eta}\,\mathrm{KL}\bigl(\pi\,\|\,\pi_0\bigr)\]
+\vspace{0.05cm}
+\[\pi^{*}(x)\;\propto\;\pi_0(x)\,e^{\eta R(x)}\]}
+{\fontsize{9.5}{12}\selectfont\noindent More beat, but stay close to the pretrained dancer $\pi_0$ so the motion stays natural.\par}
+\end{column}
+\end{columns}
+\vfill
+\begin{tcolorbox}[enhanced, colback=white, colframe=steel, boxrule=1pt, arc=2pt, left=8pt, top=5pt, bottom=5pt]
+{\fontsize{9.5}{12}\selectfont\raggedright\textbf{Credit assignment:} we measured that a beat is final only \key{220 frames} (3.7\,s) after the token that made it (decoder receptive field + beat-detector smoothing).\par}
+\end{tcolorbox}
+\vspace{0.1cm}
+\end{frame}
+
+% =================================================================== 4. method: two solvers
+\tikzset{blk/.style={draw=muted, rounded corners=2pt, minimum height=0.62cm, minimum width=1.15cm, align=center,
+  font=\fontsize{8.5}{9.5}\selectfont, fill=white},
+  flow/.style={-{Stealth[length=4pt]}, line width=0.7pt, color=muted}}
+\newtcolorbox{solver}[2]{enhanced, colback=white, colframe=#1, colbacktitle=#1, coltitle=white, boxrule=0.8pt, arc=2pt,
+  fonttitle=\bfseries\fontsize{10}{12}\selectfont, title={#2}, left=6pt, right=6pt, top=5pt, bottom=5pt, height=4.75cm,
+  before skip=0pt, after skip=0pt}
+\begin{frame}[t]{Two ways to reach one target: train, or steer at test time}
+\vspace{0.15cm}
+\begin{columns}[T,totalwidth=\textwidth]
+% ---------------- A: train
+\begin{column}{0.485\textwidth}
+\begin{solver}{oiblue}{A\quad Train: update the weights}
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}
+  \useasboundingbox (-0.65,-1.15) rectangle (6.2,1.5);
+  \node[blk, fill=steel!50] (m) at (0,0) {music};
+  \node[blk, draw=oiblue, line width=0.9pt, fill=oiblue!10, minimum width=1.5cm] (p) at (1.85,0) {policy $\pi_\theta$};
+  \node[blk] (d) at (3.75,0) {dance};
+  \node[blk, minimum width=0.7cm] (r) at (5.3,0) {$R$};
+  \draw[flow] (m) -- (p); \draw[flow] (p) -- (d); \draw[flow] (d) -- (r);
+  \draw[-{Stealth[length=5pt]}, line width=1.1pt, oiblue] (r.north) to[out=125, in=55] node[above, font=\fontsize{8}{9}\selectfont\bfseries]{update $\theta$} (p.north);
+  \node[font=\fontsize{8}{9}\selectfont, text=muted] at (2.8,-0.85) {train on 38 songs, then one sample per new song};
+\end{tikzpicture}}\par
+\vfill\raggedright
+{\fontsize{9.4}{11.8}\selectfont 6 RL methods, from PPO and actor-critic to DPO and Expert Iteration\rf{5}.\par}
+\end{solver}
+\end{column}
+% ---------------- B: steer
+\begin{column}{0.485\textwidth}
+\begin{solver}{oired}{B\quad Steer: search at test time}
+\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}
+  \useasboundingbox (-0.65,-1.15) rectangle (6.2,1.5);
+  \node[blk, fill=steel!50] (m) at (0,0) {music};
+  \node[blk, fill=steel!50, minimum width=1.3cm] (p) at (1.55,0) {frozen $\pi_0$};
+  \node[blk, minimum width=1.1cm] (b) at (5.55,0) {best\\[-1pt]dance};
+  \draw[flow] (m) -- (p);
+  % checkpoints: score with R and resample
+  \foreach \x in {3.25,4.15} {\draw[muted!70, dashed, line width=0.5pt] (\x,-0.72) -- (\x,0.72);}
+  \node[font=\fontsize{8}{9}\selectfont\bfseries, text=oired] at (3.7,0.95) {score with $R$, resample};
+  % 8 particles; four off-beat ones are cut at a checkpoint
+  \foreach \y/\e in {0.63/4.9, 0.45/3.25, 0.27/4.9, 0.09/4.15, -0.09/4.9, -0.27/3.25, -0.45/4.9, -0.63/4.15} {
+    \draw[oired, line width=0.8pt] (2.3,0) .. controls (2.5,\y) .. (2.75,\y) -- (\e,\y);
+    \ifdim \e pt<4.5pt \node[text=ink, font=\fontsize{9}{9}\selectfont\bfseries] at (\e+0.1,\y) {$\times$};\fi
+  }
+  \draw[flow] (4.9,0) -- (b);
+  \node[font=\fontsize{8}{9}\selectfont, text=muted] at (2.8,-0.98) {8 particles, frozen weights, on each new song};
+\end{tikzpicture}}\par
+\vfill\raggedright
+{\fontsize{9.4}{11.8}\selectfont SMC\rf{4}: every 5 tokens, keep the on-beat particles. \textbf{Our lookahead twist} scores each new chunk at once: \key{+0.065} F1.\par}
+\end{solver}
+\end{column}
+\end{columns}
+\vfill
+\begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=2pt, boxrule=0pt, borderline west={2.5pt}{0pt}{red}, left=8pt, top=5pt, bottom=5pt, before skip=0pt]
+{\fontsize{10}{12.5}\selectfont\raggedright\bfseries Same goal, more beat while staying close to $\pi_0$: \textcolor{oiblue}{A} learns it once in the weights; \textcolor{oired}{B} searches for it again on every song.\par}
+\end{tcolorbox}
+\vspace{0.1cm}
+\end{frame}
+
+% =================================================================== 5. results: main
+\renewcommand{\stage}{3}
+\begin{frame}[t]{Steering locks to the beat; no trained policy beats noise}
+\vspace{0.15cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.55\textwidth}
+\centering\includegraphics[height=5.75cm]{v4_pv2_hero.pdf}\par
+\end{column}
+\begin{column}{0.42\textwidth}
+\vspace{0.3cm}
+{\fontsize{9.6}{12}\selectfont
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item \blue{Trained (7 policies):} best \blue{+0.007}, inside sampling noise
+\item \textbf{Best-of-8 samples:} +0.101 (AIST++), +0.110 (FineDance)
+\item \orange{Steered SMC-8:} \key{0.417}\,$\rightarrow$\,\key{0.632} on \key{8/8} held-out AIST++ songs; \key{0.408}\,$\rightarrow$\,\key{0.649} on \key{12/12} FineDance tracks, a dataset the model never saw
+\item No weight updates
+\end{itemize}\par}
+\vspace{0.3cm}
+\fn{16-draw common-random-numbers evaluation against the frozen model on the same seeds.}
+\end{column}
+\end{columns}
+\end{frame}
+
+% =================================================================== 6. results: see it
+\begin{frame}[t]{Same music, one sample each: steering hits more beats}
+\vspace{0.7cm}
+\centering\includegraphics[width=\linewidth]{pv5_strip.pdf}\par
+\vspace{0.5cm}
+{\fontsize{10}{13}\selectfont Nine music beats of one FineDance clip. Frozen \textbf{5/9}, RL fine-tuned \blue{3/9}, steered \orange{7/9}.\par}
+\vspace{0.15cm}
+\fn{One draw per generator, for illustration; the evidence is the 8/8 and 12/12 song-level result. [Play the video clip here.]}
+\end{frame}
+
+% =================================================================== 7. results: why RL falls short
+\begin{frame}[t]{Why RL falls short: when it learns the beat, it memorizes the song}
+\vspace{0.3cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.56\textwidth}
+\centering\includegraphics[width=\linewidth]{v3_pv3_seen_unseen.pdf}\par
+\end{column}
+\begin{column}{0.41\textwidth}
+{\fontsize{9.6}{12}\selectfont
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item \textbf{Our real runs:} about \key{20} rollouts per excerpt; PPO learned almost nothing, even on its training songs.
+\item \textbf{Control:} all \key{1,536} rollouts on one excerpt. PPO locks on: \key{+0.182}.
+\item Same music \textbf{250\,ms late}: +0.012. \textbf{New songs}: $-$0.015.
+\item \textbf{Students distilled from SMC:} +0.050 on training songs, $-$0.008 on new ones.
+\end{itemize}\par}
+\end{column}
+\end{columns}
+\vfill
+{\fontsize{10}{12.5}\selectfont\bfseries It learns one dance per song, not a rule that moves with the beat. Search sidesteps this: it solves each new song again.\par}
+\vspace{0.1cm}
+\fn{Tested with 38 training songs and this reward; far more songs, or beat-relative inputs, remain untested.}
+\vspace{0.1cm}
+\end{frame}
+
+% =================================================================== 8. impact
+\renewcommand{\stage}{4}
+\begin{frame}[t]{Takeaway: with a cheap verifier, steer before you retrain}
+\vspace{0.2cm}
+{\fontsize{10.5}{13.5}\selectfont
+\begin{enumerate}\setlength{\itemsep}{4pt}
+\item[\key{1}] \textbf{Evaluation.} Measured against a shifted-beat chance level, no RL method follows unseen music. Our own early ``wins'' were sampling noise.
+\item[\key{2}] \textbf{Algorithm.} Lookahead-twisted SMC on the frozen model: F1 \key{0.417}\,$\rightarrow$\,\key{0.632}, better on 8/8 AIST++ and 12/12 FineDance songs, with no training.
+\item[\key{3}] \textbf{Diagnosis.} RL locks on only with hundreds of rollouts per song, and then it memorizes that dance: generalization across songs is the limit.
+\end{enumerate}\par}
+\vfill
+\begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=2pt, boxrule=0pt, borderline west={2.5pt}{0pt}{red}, left=8pt, top=5pt, bottom=5pt]
+{\fontsize{10}{13}\selectfont\raggedright\textbf{For anyone fine-tuning a generator against a verifier:} test-time steering is the baseline to beat, and every RL gain needs a check against chance.\par}
+\end{tcolorbox}
+\vspace{0.15cm}
+{\fontsize{9.5}{12}\selectfont\textbf{\textcolor{red}{Open:}} steered dances score 0.632, human dancers 0.436. Musical, or metronomic?\par}
+\vspace{0.1cm}
+\fn{[1] Siyao et al., Bailando++, TPAMI 2023. [4] Zhao et al., Twisted SMC, ICML 2024. [5] Anthony et al., Expert Iteration, NeurIPS 2017. [6] Levine, RL as Inference, 2018.}
+\vspace{0.05cm}
+\end{frame}
+
+% =================================================================== 9. backup (Q&A): sample cost
+\renewcommand{\stage}{5}
+\begin{frame}[t]{Backup: 20 rollouts per excerpt is too few to learn}
+\vspace{0.2cm}
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.55\textwidth}
+\centering\includegraphics[width=\linewidth]{v3_pv4_sample_cost.pdf}\par
+\end{column}
+\begin{column}{0.42\textwidth}
+{\fontsize{9.2}{11.6}\selectfont
+\textbf{Headroom:} in every batch the best of 8 rollouts scored \key{+0.107} above the batch mean. Best-of-8 gets that for free.\par\vspace{0.2cm}
+\textbf{Y-axis:} share of that gain PPO's average return captured on its training contexts. Every run: 1,536 rollouts.\par\vspace{0.2cm}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item 20 per excerpt: \key{6\%}
+\item 192 to 768: 67--69\%
+\item 1,536: about 100\% (song mean)
+\end{itemize}\par}
+\end{column}
+\end{columns}
+\vfill
+{\fontsize{9.6}{12}\selectfont\bfseries More rollouts turn ``learns nothing'' into ``memorizes''; they do not produce a rule that transfers.\par}
+\vspace{0.1cm}
+\fn{Training return, not F1 above chance. The 20-rollout point is from the original runs; nothing was run between 20 and 192.}
+\vspace{0.1cm}
+\end{frame}
+
+\end{document}
