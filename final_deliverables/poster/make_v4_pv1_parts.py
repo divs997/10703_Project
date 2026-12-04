@@ -10,7 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from scripts import final_figures as ff  # noqa: E402
 from scripts.final_poster_figures_v3 import (  # noqa: E402
     BASE, SMALL, BLUE, RED, MUTED, INK, GREEN, BLUE_WASH, RED_WASH,
-    card, node, arrow, H, plt, Rectangle, np,
+    card, node, arrow, H, plt, Rectangle, np, sig,
 )
 
 OUT = Path(__file__).resolve().parent
@@ -58,10 +58,10 @@ def pv1_beats():
 
 
 def pv1_solvers():
-    fig = plt.figure(figsize=(10.9, 6.55))
+    fig = plt.figure(figsize=(10.9, 8.25))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, 109)
-    ax.set_ylim(6.8, 74.6)
+    ax.set_ylim(-8.2, 74.6)
     ax.axis('off')
     K, Hc = int(H['smc.K']), int(H['smc.H'])
 
@@ -81,11 +81,11 @@ def pv1_solvers():
     ax.text(3.5, ny - 4.4, r'$\max_\theta\ \ \mathrm{E}_{x\sim\pi_\theta}[\,R(x)\,]\ -\ \beta\,\mathrm{KL}(\pi_0\,\|\,\pi_\theta)$',
             fontsize=26, va='center', color=BLUE)
     ax.text(105.5, ny - 4.4, 'forward-KL anchor', fontsize=SMALL - 1, color=INK, va='center', ha='right')
-    ax.text(3.5, ny - 9.8, '6 methods: PPO, actor-critic (GAE), AWR, DPO, Expert Iteration, musicality RL', fontsize=SMALL - 1,
-            color=INK, va='center')
+    ax.text(3.5, ny - 9.8, '6 methods: PPO, actor-critic (GAE), AWR, DPO, Expert Iteration, musicality RL',
+            fontsize=SMALL, fontweight='bold', color=INK, va='center')
 
     bt = top - 31.0 - 2.2
-    bh = 32.5
+    bh = 46.2
     card(ax, 0, bt - bh, 109, bh, RED_WASH, RED)
     ax.text(3.5, bt - 4.4, 'B', fontsize=40, fontweight='bold', color=RED, va='center')
     ax.text(10.5, bt - 4.4, 'Steering the Frozen Policy', fontsize=28, fontweight='bold', color=RED, va='center')
@@ -118,6 +118,14 @@ def pv1_solvers():
     ax.text(105.5, cy - 8.4, 'frozen weights, no training', fontsize=SMALL, va='center', ha='right', color=INK)
     ax.text(3.5, cy - 12.6, r'the maximizer of $\mathrm{E}_{\pi}[R]-\frac{1}{\eta}\mathrm{KL}(\pi\,\|\,\pi_0)$ (reverse KL)',
             fontsize=SMALL, va='center', color=INK)
+    delay = int(H['decoder.delay_frames'])
+    gain = sig(H['tts.look_vs_strict.aist'])
+    ax.text(3.5, cy - 17.4, f'Our lookahead twist: a beat is final only {delay} frames after it is',
+            fontsize=SMALL, fontweight='bold', color=INK, va='center')
+    ax.text(3.5, cy - 21.4, f'generated, so score each new chunk right away:  {gain} F1 (AIST++)',
+            fontsize=SMALL, fontweight='bold', color=INK, va='center')
+    ax.text(3.5, cy - 25.4, 'Returns the best particle.',
+            fontsize=SMALL, fontweight='bold', color=INK, va='center')
     save_local(fig, 'v4_pv1_solvers')
 
 
