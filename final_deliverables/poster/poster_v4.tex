@@ -79,7 +79,7 @@
 
 % ------------------------------------------------------------------ row 1: question and approach | results | analysis
 \begin{columns}[t,totalwidth=\textwidth]
-\begin{column}{0.315\textwidth}\body
+\begin{column}{0.3144\textwidth}\body
 \begin{panel}{1\quad Question and Approach}{\rowone}
 \begin{minipage}[t][\innerone][s]{\linewidth}\raggedright
 % Prominent question callout: "Question:" inline with the question
@@ -91,10 +91,13 @@
 {\fontsize{25}{31}\selectfont
 \begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
 \item Pretrained music-to-dance GPT over a VQ-VAE dictionary \textsuperscript{[1]}
-\item Unseen-music F1@100 is at chance
+\item Pitfall: on unseen music, beat F1 $\approx$ chance (0.407 vs 0.405)
 \end{itemize}}
 \vspace{3pt}
-\centering\includegraphics[width=0.78\linewidth]{v4_pv1_beats.pdf}\par
+\raggedright
+{\fontsize{23}{28}\selectfont\color{muted}How beat F1 is scored:\par}
+\vspace{2pt}
+\centering\includegraphics[width=0.88\linewidth]{v4_pv1_beats.pdf}\par
 \panelgap
 \raggedright
 \minihead{MDP}
@@ -108,47 +111,27 @@
 \panelgap
 {\fontsize{28}{34}\selectfont\bfseries{\textcolor{red}{Goal:}} maximize beat alignment, stay close to \textit{π}\textsubscript{0} (KL-regularized), on unseen music.\par}
 \panelgap
-\minihead{Six trained RL families}
-{\fontsize{25}{31}\selectfont
-\renewcommand{\arraystretch}{1.08}
-\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
-\mnum{1}Actor-critic with causal GAE & \mnum{4}Quality-gated online DPO\\
-\mnum{2}Critic-free PPO (leave-one-out baseline) & \mnum{5}Musicality RL\\
-\mnum{3}Advantage-weighted regression (AWR) & \mnum{6}Expert Iteration\\
-\end{tabular}\par\vspace{2pt}
-{\fontsize{23}{28}\selectfont\color{muted}Baseline: behaviour cloning (BC) on human demonstrations, not RL.}\par}
-\panelgap
-\centering\includegraphics[width=0.70\linewidth]{v4_pv1_solvers.pdf}\par
-\panelgap
-\raggedright
-\begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=6pt, boxrule=0pt, borderline west={7pt}{0pt}{red}, left=16pt, right=12pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
-{\fontsize{28}{34}\selectfont\bfseries \textcolor{red}{Contribution: Lookahead-Twisted SMC}\par}
-\vspace{2pt}
-{\fontsize{25}{31}\selectfont Score each new chunk now, not after the 220-frame delay. \key{+0.065} F1 vs strict causal SMC. Returns the best particle.\par}
-\end{tcolorbox}
+\centering\includegraphics[width=0.98\linewidth]{v4_pv1_solvers.pdf}\par
 \end{minipage}
 \end{panel}
 \end{column}
-\begin{column}{0.375\textwidth}\body
+\begin{column}{0.3742\textwidth}\body
 \begin{panel}{2\quad Results on Unseen Music}{\rowone}
 \begin{minipage}[t][\innerone][s]{\linewidth}\raggedright
 {\lead Steering the frozen model: beat-aligned on every unseen test song (8 AIST++, 12 FineDance). No trained policy comes close.\par}
 \panelgap
-\centering\includegraphics[width=0.98\linewidth]{v3_pv2_hero.pdf}\par
+\centering\includegraphics[width=0.98\linewidth]{v4_pv2_hero.pdf}\par
 \panelgap
 \raggedright
 {\fontsize{28}{36}\selectfont
 \begin{itemize}\setlength{\itemsep}{7pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
 \item SMC-8: \key{0.417}$\rightarrow$\key{0.632} on 8/8 AIST++ songs; \key{0.408}$\rightarrow$\key{0.649} on 12/12 FineDance tracks.
 \item Best trained policy: \key{+0.007}, which is noise; Best-of-8: \key{+0.101} (AIST++), \key{+0.110} (FineDance).
-\item $\approx$\key{60\%} of the gain holds on an unused end-effector beat detector. \key{7.3} GPU-s per 20\,s dance.
 \end{itemize}}
-\vspace{6pt}
-{\fine *ExIt student, seed 42; seed 43: −0.004.\par}
 \end{minipage}
 \end{panel}
 \end{column}
-\begin{column}{0.295\textwidth}\body
+\begin{column}{0.2944\textwidth}\body
 \begin{panel}{3\quad Analysis: Generalization Across Songs}{\rowone}
 \begin{minipage}[t][\innerone][s]{\linewidth}\raggedright
 {\lead RL fine-tuning does not generalize across songs: at best it memorizes the training music.\par}
@@ -156,21 +139,16 @@
 \centering\includegraphics[width=0.90\linewidth]{v3_pv3_seen_unseen.pdf}\par
 \panelgap
 \raggedright
-\minihead{Control: one excerpt}
+\minihead{Single-song control: memorization}
 {\fontsize{26}{33}\selectfont
 \begin{itemize}\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
 \item No KL anchor, 5$\times$ step: 64/64 draws identical (agreement 1.00 vs 0.22 frozen; 0.49 with anchor)
 \item Music shifted 250\,ms $\rightarrow$ chance (0.370): memorized, not listening
 \end{itemize}}
 \panelgap
-\centering\includegraphics[width=0.96\linewidth]{v4_pv4_phase_null.pdf}\par
-\panelgap
 \raggedright
-\minihead{Phase null}
-{\fontsize{26}{33}\selectfont
-\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
-\item Every trained policy within \key{+0.008} of its own null. Humans \key{+0.055}; SMC-8 \key{+0.230}.
-\end{itemize}}
+\minihead{Beat-lock above chance (music shifted)}
+\centering\includegraphics[width=0.96\linewidth]{v4_pv4_phase_null.pdf}\par
 \end{minipage}
 \end{panel}
 \end{column}
@@ -180,7 +158,7 @@
 
 % ------------------------------------------------------------------ row 2: qualitative comparison | contributions
 \begin{columns}[t,totalwidth=\textwidth]
-\begin{column}{0.655\textwidth}\body
+\begin{column}{0.6971\textwidth}\body
 \begin{panel}{Qualitative Comparison on an Unseen FineDance Track}{\rowtwo}
 \begin{minipage}[t][\innertwo][s]{\linewidth}\raggedright
 \vfill
@@ -197,18 +175,18 @@
 \end{minipage}
 \end{panel}
 \end{column}
-\begin{column}{0.33\textwidth}\body
+\begin{column}{0.2944\textwidth}\body
 \begin{panel}{Contributions and Conclusions}{\rowtwo}
-\begin{minipage}[t][\innertwo][s]{\linewidth}\raggedright\fontsize{30}{39}\selectfont
-\begin{itemize}\setlength{\itemsep}{10pt}
-\item[\cnum{1}] \textbf{Evaluation.} No RL method beats chance on unseen music; early 3-draw ``wins'' were noise.
-\item[\cnum{2}] \textbf{Algorithm.} Lookahead-twisted causal SMC: every test song, no training.
-\item[\cnum{3}] \textbf{Diagnosis.} RL does not generalize; at best it memorizes (by elimination).
+\begin{minipage}[t][\innertwo][s]{\linewidth}\raggedright\fontsize{28}{35}\selectfont
+\begin{itemize}\setlength{\itemsep}{6pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
+\item[\cnum{1}] \textbf{Evaluation.} Against a chance baseline, no RL method follows unseen music.
+\item[\cnum{2}] \textbf{Algorithm.} Lookahead-twisted causal SMC on the frozen model, with no training: F1 \key{0.417} $\rightarrow$ \key{0.632} (AIST++), improving 8/8 AIST++ and 12/12 FineDance songs.
+\item[\cnum{3}] \textbf{Diagnosis.} RL gets about 20 rollouts per excerpt, too few to lock on. Given 1{,}536 on one excerpt, PPO locks on but memorizes that dance; delay the music or change songs and the gain is gone.
 \end{itemize}
 \vfill
-\begin{itemize}\setlength{\itemsep}{10pt}
-\item \textbf{Takeaway:} cheap verifier $\rightarrow$ steer the frozen model before retraining.
-\item \textbf{Open:} more beat-locked than humans (\key{0.632} vs \key{0.436}). Musical or metronomic?
+\begin{itemize}\setlength{\itemsep}{6pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
+\item \textbf{Takeaway:} with a cheap verifier, steer the frozen model before retraining it, and check any RL gain against chance.
+\item \textbf{Open:} steered dances are more beat-locked than humans (\key{0.632} vs \key{0.436}). A better dance choreography framework like ``hierarchical beat'' tracking is a future study.
 \end{itemize}
 \end{minipage}
 \end{panel}
