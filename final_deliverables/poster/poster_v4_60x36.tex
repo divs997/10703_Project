@@ -1,0 +1,240 @@
+% 10-703 poster v4, 60 x 36 in landscape (wide version of poster_v4.tex). Content, wording and numbers match v4.
+% CMU brand: Carnegie Red #C41230, Iron Gray #6D6E71, Steel Gray #E0E0E0, Open Sans body, Source Serif Pro title.
+% Compile from this directory with LuaLaTeX:   lualatex poster_v4_60x36.tex
+% Figures: scripts/final_poster_figures_v3.py -> ../figures/v3_pv1..pv4 (pv5, the keyframe strip, is reused from v2).
+% Every number is traced by hand to reports/ or final_deliverables/headline_numbers.json.
+\documentclass[final,t]{beamer}
+\usepackage[size=custom,width=152.4,height=91.44,scale=1.0]{beamerposter}   % 60 in x 36 in
+\usepackage{fontspec}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\tcbuselibrary{skins}
+
+% ---- CMU brand typefaces: Open Sans (static instances in ./fonts), Source Serif Pro for the title
+\setsansfont[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-Regular,BoldFont=OpenSans-Bold,ItalicFont=OpenSans-ItalicRegular,BoldItalicFont=OpenSans-ItalicBold]{OpenSans}
+\setmainfont[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-Regular,BoldFont=OpenSans-Bold,ItalicFont=OpenSans-ItalicRegular,BoldItalicFont=OpenSans-ItalicBold]{OpenSans}
+% The strip figure is set in Arial; Liberation Sans is its metric-compatible stand-in where Arial is not installed.
+\IfFontExistsTF{Liberation Sans}{\newfontfamily\stripfont{Liberation Sans}}{\newfontfamily\stripfont{Arial}}
+\newfontfamily\titlefont[Path=./fonts/,Extension=.ttf,UprightFont=SourceSerifPro-Bold]{SourceSerifPro}
+\renewcommand{\familydefault}{\sfdefault}
+
+\definecolor{red}{HTML}{C41230}      % Carnegie Red
+\definecolor{ink}{HTML}{000000}      % Black
+\definecolor{muted}{HTML}{6D6E71}    % Iron Gray
+\definecolor{steel}{HTML}{E0E0E0}    % Steel Gray
+\definecolor{oiblue}{HTML}{0072B2}   % data colour: trained policies (as in the figures)
+\definecolor{oired}{HTML}{D55E00}    % data colour: steering (as in the figures)
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{background canvas}{bg=white}
+\setbeamercolor{normal text}{fg=ink}
+\setbeamersize{text margin left=2.5cm,text margin right=2.5cm}
+\setbeamertemplate{itemize item}{\raisebox{0.2em}{\rule{0.42em}{0.42em}}}
+\setbeamercolor{itemize item}{fg=red}
+\setlength{\leftmargini}{1.1em}
+\graphicspath{{../figures/}{./}}
+
+\newcommand{\body}{\fontsize{34}{44}\selectfont}
+\newcommand{\lead}{\fontsize{33}{42}\selectfont\bfseries\color{red}}
+\newcommand{\fine}{\fontsize{24}{30}\selectfont\color{muted}}
+\newcommand{\mdp}{\fontsize{30}{38}\selectfont}
+\newcommand{\cnum}[1]{\textbf{\textcolor{red}{#1}}}
+\newcommand{\key}[1]{\textbf{\textcolor{red}{#1}}}
+
+% Panel: Carnegie Red title bar with a section heading; the body is figures plus short text.
+\newtcolorbox{panel}[3][red]{enhanced, colback=white, colframe=#1, colbacktitle=#1, coltitle=white,
+  fonttitle=\bfseries\fontsize{48}{56}\selectfont, title={#2}, boxrule=2.4pt, arc=8pt, height=#3, valign=top, halign=flush left, halign title=flush left,
+  left=26pt, right=26pt, top=16pt, bottom=12pt, toptitle=12pt, bottomtitle=12pt, before skip=0pt, after skip=0pt}
+
+% Footer note box: Steel Gray frame, Carnegie Red run-in heading.
+\newtcolorbox{notebox}[2][]{enhanced, colback=white, colframe=steel, boxrule=3pt, arc=8pt, height=#2, valign=top, halign=flush left,
+  left=22pt, right=22pt, top=12pt, bottom=10pt, before skip=0pt, after skip=0pt, #1}
+\newcommand{\notehead}[1]{{\fontsize{34}{40}\selectfont\bfseries\color{red}#1}\par\vspace{5pt}}
+\newcommand{\rowone}{53.6cm}\newcommand{\innerone}{49.6cm}
+\newcommand{\rowtwo}{21.6cm}\newcommand{\innertwo}{17.6cm}
+\newcommand{\rowthree}{5.0cm}
+
+% v4: square-bullet mini-heading inside a panel, and the flexible gap between blocks
+\newfontfamily\opensemibold[Path=./fonts/,Extension=.ttf,UprightFont=OpenSans-SemiBold]{OpenSans}
+\newcommand{\minihead}[1]{{\fontsize{35}{43}\selectfont\opensemibold\textcolor{red}{\raisebox{0.12em}{\rule{0.50em}{0.50em}}}\hspace{0.5em}#1}\par\vspace{7pt}}
+\newcommand{\panelgap}{\par\vfill}
+\newcommand{\mnum}[1]{\textbf{\textcolor{oiblue}{#1}}\hspace{0.45em}}
+
+\newlength{\stripw}
+\begin{document}
+\begin{frame}[t]
+\vspace{0.2cm}
+
+% ------------------------------------------------------------------ header (Carnegie Red band, everything centered)
+\begin{tcolorbox}[enhanced, colback=red, colframe=red, arc=8pt, boxrule=0pt, left=48pt, right=48pt, top=11pt, bottom=11pt, after skip=0.4cm]
+\centering
+{\color{white}\titlefont\fontsize{84}{90}\selectfont Test-Time Steering vs.\ RL Fine-Tuning for Beat-Aligned Dance Generation\par}
+\vspace{0.3cm}
+{\color{white}\bfseries\fontsize{42}{48}\selectfont Zhengfei (Alex) Li, Divya Gupta\par}
+\vspace{0.08cm}
+{\color{white}\fontsize{34}{40}\selectfont Carnegie Mellon University\par}
+{\color{white}\fontsize{31}{37}\selectfont 10-703 Deep Reinforcement Learning and Control, Fall 2026\par}
+\end{tcolorbox}
+
+% ------------------------------------------------------------------ row 1: question and approach | results | analysis
+\begin{columns}[t,totalwidth=\textwidth]
+\begin{column}{0.312\textwidth}\body
+\begin{panel}{1\quad Question and Approach}{\rowone}
+\begin{minipage}[t][\innerone][s]{\linewidth}\raggedright
+% Prominent question callout: "Question:" inline with the question
+\begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=6pt, boxrule=0pt, borderline west={7pt}{0pt}{red}, left=18pt, right=14pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+{\fontsize{32}{40}\selectfont\bfseries \textcolor{red}{Question:} Can RL fine-tuning make a pretrained dance model follow the beat of music it has never heard?\par}
+\end{tcolorbox}
+\panelgap
+\minihead{Bailando++ (frozen policy \textit{π}\textsubscript{0})}
+{\fontsize{25}{31}\selectfont
+\begin{itemize}\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
+\item Pretrained music-to-dance GPT over a VQ-VAE dictionary \textsuperscript{[1]}
+\item Unseen-music F1@100 is at chance
+\end{itemize}}
+\vspace{3pt}
+\centering\includegraphics[width=0.65\linewidth]{v4_pv1_beats.pdf}\par
+\panelgap
+\raggedright
+\minihead{MDP}
+{\fontsize{26}{32}\selectfont
+\begin{tabular}{@{}l@{\hspace{10pt}}p{0.70\linewidth}@{}}
+\textbf{State} & music + dance tokens so far\\
+\textbf{Action} & next pose tokens: 512 upper-body $\times$ 512 lower-body codes (1 token = 8 frames)\\
+\textbf{Reward} & beat F1@100 + BAS of decoded dance, quality-gated\\
+\textbf{Episode} & 150 actions = 20\,s\\
+\end{tabular}\par}
+\panelgap
+{\fontsize{28}{34}\selectfont\bfseries{\textcolor{red}{Goal:}} maximize beat alignment, stay close to \textit{π}\textsubscript{0} (KL-regularized), on unseen music.\par}
+\panelgap
+\minihead{Six trained RL families}
+{\fontsize{25}{31}\selectfont
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}l@{\hspace{1.2em}}l@{}}
+\mnum{1}Actor-critic with causal GAE & \mnum{4}Quality-gated online DPO\\
+\mnum{2}Critic-free PPO (leave-one-out baseline) & \mnum{5}Musicality RL\\
+\mnum{3}Advantage-weighted regression (AWR) & \mnum{6}Expert Iteration\\
+\end{tabular}\par\vspace{2pt}
+{\fontsize{23}{28}\selectfont\color{muted}Baseline: behaviour cloning (BC) on human demonstrations, not RL.}\par}
+\panelgap
+\centering\includegraphics[width=0.56\linewidth]{v4_pv1_solvers.pdf}\par
+\panelgap
+\raggedright
+\begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=6pt, boxrule=0pt, borderline west={7pt}{0pt}{red}, left=16pt, right=12pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+{\fontsize{28}{34}\selectfont\bfseries \textcolor{red}{Contribution: Lookahead-Twisted SMC}\par}
+\vspace{2pt}
+{\fontsize{25}{31}\selectfont Score each new chunk now, not after the 220-frame delay. \key{+0.065} F1 vs strict causal SMC. Returns the best particle.\par}
+\end{tcolorbox}
+\end{minipage}
+\end{panel}
+\end{column}
+\begin{column}{0.368\textwidth}\body
+\begin{panel}{2\quad Results on Unseen Music}{\rowone}
+\begin{minipage}[t][\innerone][s]{\linewidth}\raggedright
+{\lead Steering the frozen model: beat-aligned on every unseen test song (8 AIST++, 12 FineDance). No trained policy comes close.\par}
+\panelgap
+\centering\includegraphics[width=0.86\linewidth]{v3_pv2_hero.pdf}\par
+\panelgap
+\raggedright
+{\fontsize{30}{38}\selectfont
+\begin{itemize}\setlength{\itemsep}{7pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}\setlength{\partopsep}{0pt}
+\item SMC-8: \key{0.417}$\rightarrow$\key{0.632} on 8/8 AIST++ songs; \key{0.408}$\rightarrow$\key{0.649} on 12/12 FineDance tracks.
+\item Best trained policy: \key{+0.007}, which is noise; Best-of-8: \key{+0.101} (AIST++), \key{+0.110} (FineDance).
+\item $\approx$\key{60\%} of the gain holds on an unused end-effector beat detector. \key{7.3} GPU-s per 20\,s dance.
+\end{itemize}}
+\vspace{6pt}
+{\fine *ExIt student, seed 42; seed 43: −0.004.\par}
+\end{minipage}
+\end{panel}
+\end{column}
+\begin{column}{0.292\textwidth}\body
+\begin{panel}{3\quad Analysis: Generalization Across Songs}{\rowone}
+\begin{minipage}[t][\innerone][s]{\linewidth}\raggedright
+{\lead RL fine-tuning does not generalize across songs: at best it memorizes the training music.\par}
+\panelgap
+\centering\includegraphics[width=0.77\linewidth]{v3_pv3_seen_unseen.pdf}\par
+\panelgap
+\raggedright
+\minihead{Control: one excerpt}
+{\fontsize{28}{35}\selectfont
+\begin{itemize}\setlength{\itemsep}{4pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
+\item No KL anchor, 5$\times$ step: 64/64 draws identical (agreement 1.00 vs 0.22 frozen; 0.49 with anchor)
+\item Music shifted 250\,ms $\rightarrow$ chance (0.370): memorized, not listening
+\end{itemize}}
+\panelgap
+\centering\includegraphics[width=0.82\linewidth]{v4_pv4_phase_null.pdf}\par
+\panelgap
+\raggedright
+\minihead{Phase null}
+{\fontsize{28}{35}\selectfont
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\parsep}{0pt}\setlength{\topsep}{1pt}\setlength{\partopsep}{0pt}
+\item Every trained policy within \key{+0.008} of its own null. Humans \key{+0.055}; SMC-8 \key{+0.230}.
+\end{itemize}}
+\end{minipage}
+\end{panel}
+\end{column}
+\end{columns}
+
+\vspace{0.4cm}
+
+% ------------------------------------------------------------------ row 2: qualitative comparison | contributions
+\begin{columns}[t,totalwidth=\textwidth]
+\begin{column}{0.648\textwidth}\body
+\begin{panel}{Qualitative Comparison on an Unseen FineDance Track}{\rowtwo}
+\begin{minipage}[t][\innertwo][s]{\linewidth}\raggedright
+\vfill
+\centering\setlength{\stripw}{0.66\linewidth}%
+\begin{tikzpicture}[x=\stripw/1850.4, y=-\stripw/1850.4]
+\node[anchor=north west, inner sep=0] at (0,0) {\includegraphics[width=\stripw]{pv5_strip.pdf}};
+\fill[white] (4,182) rectangle (232,227);
+\pgfmathsetmacro{\stripfs}{\stripw/1850.4*31/1pt}
+\node[anchor=base west, inner sep=0, text=oiblue] at (7.4,214.5) {\stripfont\bfseries\fontsize{\stripfs}{\stripfs}\selectfont Online DPO};
+\end{tikzpicture}\par
+\vfill
+\raggedright
+{\fine Nine music beats of one zero-shot FineDance clip, one draw per generator. Illustration only; the evidence is the 8/8 and 12/12 song-level wins.\par}
+\end{minipage}
+\end{panel}
+\end{column}
+\begin{column}{0.322\textwidth}\body
+\begin{panel}{Contributions and Conclusions}{\rowtwo}
+\begin{minipage}[t][\innertwo][s]{\linewidth}\raggedright\fontsize{32}{42}\selectfont
+\begin{itemize}\setlength{\itemsep}{10pt}
+\item[\cnum{1}] \textbf{Evaluation.} No RL method beats chance on unseen music; early 3-draw ``wins'' were noise.
+\item[\cnum{2}] \textbf{Algorithm.} Lookahead-twisted causal SMC: every test song, no training.
+\item[\cnum{3}] \textbf{Diagnosis.} RL does not generalize; at best it memorizes (by elimination).
+\end{itemize}
+\vfill
+\begin{itemize}\setlength{\itemsep}{10pt}
+\item \textbf{Takeaway:} cheap verifier $\rightarrow$ steer the frozen model before retraining.
+\item \textbf{Open:} more beat-locked than humans (\key{0.632} vs \key{0.436}). Musical or metronomic?
+\end{itemize}
+\end{minipage}
+\end{panel}
+\end{column}
+\end{columns}
+
+\vspace{0.4cm}
+
+% ------------------------------------------------------------------ footer: references only (full width, two columns)
+\begin{notebox}{\rowthree}
+\notehead{References}
+{\raggedright\fontsize{22}{26}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\begin{tabular}{@{}p{0.495\linewidth}@{\hspace{0.02\linewidth}}p{0.485\linewidth}@{}}
+[1] L.\ Siyao et al. Bailando++: 3D Dance GPT With Choreographic Memory. \textit{IEEE TPAMI}, 45(12), 2023.
+&
+[4] S.\ Zhao et al. Probabilistic Inference in Language Models via Twisted Sequential Monte Carlo. \textit{ICML}, 2024.
+\\[3pt]
+[2] R.\ Li et al. AI Choreographer: Music Conditioned 3D Dance Generation with AIST++. \textit{ICCV}, 2021.
+&
+[5] T.\ Anthony, Z.\ Tian and D.\ Barber. Thinking Fast and Slow with Deep Learning and Tree Search. \textit{NeurIPS}, 2017.
+\\[3pt]
+[3] R.\ Li et al. FineDance: A Fine-grained Choreography Dataset for 3D Full Body Dance Generation. \textit{ICCV}, 2023.
+&
+[6] S.\ Levine. Reinforcement Learning and Control as Probabilistic Inference: Tutorial and Review. arXiv:1805.00909, 2018.
+\end{tabular}\par}
+\end{notebox}
+\end{frame}
+\end{document}
