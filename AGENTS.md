@@ -29,7 +29,8 @@ study and author names are the open items.
 | Path | What it is |
 |---|---|
 | `final_deliverables/` | Poster, paper draft, six figures, tables, number verification. Start here for the story. |
-| `final_deliverables/paper/main.pdf` (`main.tex`, `references.bib`) | Paper draft. Section 5.5 holds the human-evaluation TBD. |
+| `final_deliverables/report/main.pdf` (`main.tex`) | **The final report to submit:** NeurIPS 2024 style, 9-page main text, appendix after the references. Reuses `../figures`, `../tables` and two figures from `reports/overfit_control` and `reports/rl_vs_search`. No human study; AIST++ test songs are described as held out from fine-tuning only. |
+| `final_deliverables/paper/main.pdf` (`main.tex`, `references.bib`) | Long (14-page) paper draft. Section 5.5 holds the human-evaluation TBD. |
 | `final_deliverables/poster/poster_v2.pdf` (`poster_v2.tex`) | **The poster to present:** 40 x 30 in, one message, five single-idea visuals. `poster_v2_plan.md` is its blueprint. |
 | `final_deliverables/poster/poster.pdf` (`poster.tex`) | Earlier, detailed 48 x 36 in poster. `poster_layout_and_content.md` is its blueprint. |
 | `final_deliverables/poster/presentation_pitch_and_qa.md` | Five-minute talk (with 2-minute and 30-second versions), demo clip order, 19 Q&A items. |
@@ -77,6 +78,7 @@ python scripts/final_data.py                  # writes final_deliverables/headli
 python scripts/final_figures.py fig1 fig2 fig3 fig4 fig5   # fig6 needs local data, see below
 python scripts/final_tables.py
 (cd final_deliverables/paper && latexmk -pdf main.tex)
+(cd final_deliverables/report && latexmk -pdf main.tex)   # final report; main text must end on page 9
 (cd final_deliverables/poster && pdflatex poster.tex)
 python scripts/final_poster_figures.py        # pv1-pv5 for poster_v2; pv5 needs local data, like fig6
 (cd final_deliverables/poster && pdflatex poster_v2.tex && pdflatex qa_backup_figures.tex)

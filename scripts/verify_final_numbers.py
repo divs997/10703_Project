@@ -40,6 +40,7 @@ DOCS = {
     'poster_tex': OUT / 'poster/poster.tex',
     'poster_v2_tex': OUT / 'poster/poster_v2.tex',      # simplified 40 x 30 in poster; most of its numbers are in figures
     'paper_tex': OUT / 'paper/main.tex',
+    'report_tex': OUT / 'report/main.tex',             # 9-page NeurIPS-format final report; same claims as the paper
 }
 TABLES = sorted((OUT / 'tables').glob('*.tex'))
 REPORT_PROSE = ['SYNTHESIS_AND_NEXT_STEPS.md', 'diagnostics/REPORT.md', 'test_time_search/REPORT.md',
@@ -108,8 +109,9 @@ REQUIRED = [
     ('Unanchored single-context policy under a 250 ms music delay', 'oc.loose.delay_f1', 3, False, ('pitch_md', 'paper_tex')),
     ('Unanchored single-context policy on held-out songs', 'oc.loose.heldout_gain', 3, True, ('pitch_md', 'paper_tex')),
 ]
-WINS = [('SMC-8 wins on AIST++', 'tts.smc8.aist.wins', 'tts.smc8.aist.n', ALL),
-        ('SMC-8 wins on FineDance-12', 'tts.smc8.fd.wins', 'tts.smc8.fd.n', ALL)]
+REQUIRED = [(c, k, d, sg, docs + ('report_tex',) if 'paper_tex' in docs else docs) for c, k, d, sg, docs in REQUIRED]
+WINS = [('SMC-8 wins on AIST++', 'tts.smc8.aist.wins', 'tts.smc8.aist.n', ALL + ('report_tex',)),
+        ('SMC-8 wins on FineDance-12', 'tts.smc8.fd.wins', 'tts.smc8.fd.n', ALL + ('report_tex',))]
 
 _P = r'(bc_only|ppo_causal_kl3|dpo_gated|dpo_curated_demos|awr_expanded)'
 _E = r'(frozen|exit_(sft|dpo)_(head|repr))'
@@ -253,6 +255,7 @@ def main(overrides=None, quiet=False):
     own = dict(documents)        # check 1 reads each document's own wording, not the generated tables
     # tables are \input into the paper and poster, so check 2 scans their content with those documents
     documents['paper_tex'] += '\n\n' + '\n\n'.join(table_text[n] for n in table_text if n != 'tab_poster_master.tex')
+    documents['report_tex'] += '\n\n' + '\n\n'.join(table_text[n] for n in table_text if n != 'tab_poster_master.tex')
     documents['poster_tex'] += '\n\n' + table_text.get('tab_poster_master.tex', '')
 
     # ---- 1. required claims -------------------------------------------------------------------------------------
@@ -342,7 +345,8 @@ def main(overrides=None, quiet=False):
     for path in expected_files:
         if not path.exists():
             failures.append(f'MISSING  {path.relative_to(fd.ROOT)}')
-    for built, source in ((OUT / 'poster/poster.pdf', DOCS['poster_tex']), (OUT / 'paper/main.pdf', DOCS['paper_tex'])):
+    for built, source in ((OUT / 'poster/poster.pdf', DOCS['poster_tex']), (OUT / 'paper/main.pdf', DOCS['paper_tex']),
+                           (OUT / 'report/main.pdf', DOCS['report_tex'])):
         if built.exists() and built.stat().st_mtime < source.stat().st_mtime:
             lines.append(f'  note: {built.name} is older than {source.name}; recompile')
     lines.append(f'  {len(expected_files)} expected files checked')
