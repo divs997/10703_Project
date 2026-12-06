@@ -149,64 +149,28 @@ Chance (same dance, shifted beats) & \key{0.405}\\
 \end{frame}
 
 % =================================================================== 4. method: two solvers
-\tikzset{blk/.style={draw=muted, rounded corners=2pt, minimum height=0.62cm, minimum width=1.15cm, align=center,
-  font=\fontsize{8.5}{9.5}\selectfont, fill=white},
-  flow/.style={-{Stealth[length=4pt]}, line width=0.7pt, color=muted}}
-\newtcolorbox{solver}[2]{enhanced, colback=white, colframe=#1, colbacktitle=#1, coltitle=white, boxrule=0.8pt, arc=2pt,
-  fonttitle=\bfseries\fontsize{10}{12}\selectfont, title={#2}, left=6pt, right=6pt, top=5pt, bottom=5pt, height=4.75cm,
-  before skip=0pt, after skip=0pt}
 \begin{frame}[t]{Two ways to reach one target: train, or steer at test time}
-\vspace{0.15cm}
-\begin{columns}[T,totalwidth=\textwidth]
-% ---------------- A: train
-\begin{column}{0.485\textwidth}
-\begin{solver}{oiblue}{A\quad Train: update the weights}
-\centering
-\resizebox{\linewidth}{!}{\begin{tikzpicture}
-  \useasboundingbox (-0.65,-1.15) rectangle (6.2,1.5);
-  \node[blk, fill=steel!50] (m) at (0,0) {music};
-  \node[blk, draw=oiblue, line width=0.9pt, fill=oiblue!10, minimum width=1.5cm] (p) at (1.85,0) {policy $\pi_\theta$};
-  \node[blk] (d) at (3.75,0) {dance};
-  \node[blk, minimum width=0.7cm] (r) at (5.3,0) {$R$};
-  \draw[flow] (m) -- (p); \draw[flow] (p) -- (d); \draw[flow] (d) -- (r);
-  \draw[-{Stealth[length=5pt]}, line width=1.1pt, oiblue] (r.north) to[out=125, in=55] node[above, font=\fontsize{8}{9}\selectfont\bfseries]{update $\theta$} (p.north);
-  \node[font=\fontsize{8}{9}\selectfont, text=muted] at (2.8,-0.85) {train on 38 songs, then one sample per new song};
-\end{tikzpicture}}\par
-\vfill\raggedright
-{\fontsize{9.4}{11.8}\selectfont 6 RL methods, from PPO and actor-critic to DPO and Expert Iteration\rf{5}.\par}
-\end{solver}
+\vspace{0.3cm}
+\begin{columns}[c,totalwidth=\textwidth]
+\begin{column}{0.52\textwidth}
+\centering\includegraphics[width=\linewidth]{v4_pv1_solvers.pdf}\par
 \end{column}
-% ---------------- B: steer
-\begin{column}{0.485\textwidth}
-\begin{solver}{oired}{B\quad Steer: search at test time}
-\centering
-\resizebox{\linewidth}{!}{\begin{tikzpicture}
-  \useasboundingbox (-0.65,-1.15) rectangle (6.2,1.5);
-  \node[blk, fill=steel!50] (m) at (0,0) {music};
-  \node[blk, fill=steel!50, minimum width=1.3cm] (p) at (1.55,0) {frozen $\pi_0$};
-  \node[blk, minimum width=1.1cm] (b) at (5.55,0) {best\\[-1pt]dance};
-  \draw[flow] (m) -- (p);
-  % checkpoints: score with R and resample
-  \foreach \x in {3.25,4.15} {\draw[muted!70, dashed, line width=0.5pt] (\x,-0.72) -- (\x,0.72);}
-  \node[font=\fontsize{8}{9}\selectfont\bfseries, text=oired] at (3.7,0.95) {score with $R$, resample};
-  % 8 particles; four off-beat ones are cut at a checkpoint
-  \foreach \y/\e in {0.63/4.9, 0.45/3.25, 0.27/4.9, 0.09/4.15, -0.09/4.9, -0.27/3.25, -0.45/4.9, -0.63/4.15} {
-    \draw[oired, line width=0.8pt] (2.3,0) .. controls (2.5,\y) .. (2.75,\y) -- (\e,\y);
-    \ifdim \e pt<4.5pt \node[text=ink, font=\fontsize{9}{9}\selectfont\bfseries] at (\e+0.1,\y) {$\times$};\fi
-  }
-  \draw[flow] (4.9,0) -- (b);
-  \node[font=\fontsize{8}{9}\selectfont, text=muted] at (2.8,-0.98) {8 particles, frozen weights, on each new song};
-\end{tikzpicture}}\par
-\vfill\raggedright
-{\fontsize{9.4}{11.8}\selectfont SMC\rf{4}: every 5 tokens, keep the on-beat particles. \textbf{Our lookahead twist} scores each new chunk at once: \key{+0.065} F1.\par}
-\end{solver}
+\begin{column}{0.45\textwidth}
+{\fontsize{9.8}{12.4}\selectfont
+{\semibold\color{oiblue}A\quad Train: update the weights $\theta$\par}\vspace{0.1cm}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item 6 methods: PPO, actor-critic (GAE), AWR, online DPO, Expert Iteration\rf{5}, musicality RL
+\item Then sample once per song
+\end{itemize}
+\vspace{0.3cm}
+{\semibold\color{oired}B\quad Steer: frozen weights, no training\par}\vspace{0.1cm}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Sequential Monte Carlo with 8 particles: every 5 tokens, reweight by $e^{\eta\Delta R}$ and resample
+\item Targets $\pi^{*}$ directly\rf{4,6}
+\item \textbf{Our lookahead twist:} score each new chunk now instead of waiting 220 frames: \key{+0.065} F1
+\end{itemize}\par}
 \end{column}
 \end{columns}
-\vfill
-\begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=2pt, boxrule=0pt, borderline west={2.5pt}{0pt}{red}, left=8pt, top=5pt, bottom=5pt, before skip=0pt]
-{\fontsize{10}{12.5}\selectfont\raggedright\bfseries Same goal, more beat while staying close to $\pi_0$: \textcolor{oiblue}{A} learns it once in the weights; \textcolor{oired}{B} searches for it again on every song.\par}
-\end{tcolorbox}
-\vspace{0.1cm}
 \end{frame}
 
 % =================================================================== 5. results: main
