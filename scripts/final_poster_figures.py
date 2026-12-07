@@ -283,12 +283,14 @@ def pv4_sample_cost():
 STRIP_NAMES = ('Frozen model', 'RL fine-tuned', 'Steered (SMC-8)')
 
 
-def pv5_strip():
+def pv5_strip(first=None, out='pv5_strip'):
+    """first: index of the first of the nine music beats shown; default is the poster's fixed rule."""
     meta, music, stop, tracks = ff._clip_tracks()
     fig = plt.figure(figsize=(25.6, 6.85))
     ax = fig.add_axes([0.0, 0.085, 1.0, 0.915])
     ax.axis('off')
-    first = int(np.searchsorted(music, 8 + 120))     # same fixed rule as Figure 6: the first 9 beats after 2 s
+    if first is None:
+        first = int(np.searchsorted(music, 8 + 120))  # same fixed rule as Figure 6: the first 9 beats after 2 s
     window = music[first:first + 9]
     t0, t1 = window[0] - 11, window[-1] + 11
     left = 47
@@ -328,10 +330,13 @@ def pv5_strip():
     fig.legend(handles=handles, loc='lower center', bbox_to_anchor=(0.56, -0.012), ncol=3, fontsize=SMALL, columnspacing=2.4,
                handletextpad=0.5, frameon=False)
     fig.text(0.0, 0.03, 'One draw each, unseen FineDance track', fontsize=SMALL, color=MUTED, va='center')
-    save(fig, 'pv5_strip')
+    save(fig, out)
 
 
-FIGS = {'pv1': pv1_method, 'pv2': pv2_hero, 'pv3': pv3_seen_unseen, 'pv4': pv4_sample_cost, 'pv5': pv5_strip}
+FIGS = {'pv1': pv1_method, 'pv2': pv2_hero, 'pv3': pv3_seen_unseen, 'pv4': pv4_sample_cost, 'pv5': pv5_strip,
+        # Video deck (slide 6): same clip and draws, beats 3-11, where frozen and RL hit equally often (4 and 4 of 9),
+        # closer to their near-equal 16-draw means than the poster window (5 vs 3).
+        'pv5v': lambda: pv5_strip(first=2, out='pv5_strip_video')}
 
 if __name__ == '__main__':
     for key in sys.argv[1:] or list(FIGS):

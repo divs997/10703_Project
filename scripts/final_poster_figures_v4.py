@@ -94,11 +94,12 @@ def pv4_phase_null():
 
 
 
-def pv2_hero():
-    """Same hero as v3_pv2, plus a short in-figure ExIt note (no poster footnote)."""
+def pv2_hero(aist_what='unseen songs', out='v4_pv2_hero'):
+    """Same hero as v3_pv2, plus a short in-figure ExIt note (no poster footnote).
+    The video deck uses aist_what='held-out songs': AIST++ test songs are in Bailando++'s pretraining split."""
     fig, axes = plt.subplots(1, 2, figsize=(14.2, 11.55), sharey=True)
     fig.subplots_adjust(left=0.115, right=0.995, top=0.80, bottom=0.18, wspace=0.07)
-    facets = (('aist', 'AIST++', f'{int(H["tts.smc8.aist.n"])} unseen songs'),
+    facets = (('aist', 'AIST++', f'{int(H["tts.smc8.aist.n"])} {aist_what}'),
               ('fd', 'FineDance', f'{int(H["tts.smc8.fd.n"])} tracks, unseen dataset'))
     for ax, (panel, name, what) in zip(axes, facets):
         gains = trained_gains(panel)
@@ -142,7 +143,7 @@ def pv2_hero():
     axes[0].set_ylabel('Gain in beat F1 over the frozen policy', fontsize=27, labelpad=14)
     fig.text(0.99, 0.015, '*ExIt student, seed 42; seed 43: \u22120.004.', ha='right', va='bottom',
              fontsize=16, color=MUTED)
-    save_local(fig, 'v4_pv2_hero')
+    save_local(fig, out)
 
 
 if __name__ == '__main__':
