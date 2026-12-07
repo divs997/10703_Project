@@ -57,13 +57,15 @@ def pv1_beats():
     save_local(fig, 'v4_pv1_beats')
 
 
-def pv1_solvers():
+def pv1_solvers(b_title='Steering the Frozen Policy', out='v4_pv1_solvers', simple=False):
+    """simple=True: video-deck version. Plain-language SMC text, no lookahead twist, shorter B box."""
     # A and B share BOX_W, wide enough that the bold 6-methods line sits fully inside A.
     BOX_W = 146.0
-    fig = plt.figure(figsize=(10.9 * BOX_W / 109.0, 8.25))
+    ylo = 2.6 if simple else -8.2
+    fig = plt.figure(figsize=(10.9 * BOX_W / 109.0, 8.25 * (74.6 - ylo) / 82.8))
     ax = fig.add_axes([0, 0, 1, 1])
     ax.set_xlim(0, BOX_W)
-    ax.set_ylim(-8.2, 74.6)
+    ax.set_ylim(ylo, 74.6)
     ax.axis('off')
     K, Hc = int(H['smc.K']), int(H['smc.H'])
     sx = BOX_W / 109.0
@@ -91,10 +93,10 @@ def pv1_solvers():
             fontsize=SMALL, fontweight='bold', color=INK, va='center')
 
     bt = top - 31.0 - 2.2
-    bh = 46.2
+    bh = 36.0 if simple else 46.2
     card(ax, 0, bt - bh, BOX_W, bh, RED_WASH, RED)
     ax.text(X(3.5), bt - 4.4, 'B', fontsize=40, fontweight='bold', color=RED, va='center')
-    ax.text(X(10.5), bt - 4.4, 'Steering the Frozen Policy', fontsize=28, fontweight='bold', color=RED, va='center')
+    ax.text(X(10.5), bt - 4.4, b_title, fontsize=28, fontweight='bold', color=RED, va='center')
     cy = bt - 17.6
     node(ax, X(3.5), cy, X(23), 10, 'frozen\npolicy $\\pi_0$', ec=MUTED, color=INK, size=23)
     rows = np.linspace(cy + 9.6, cy + 0.4, 8)
@@ -118,23 +120,33 @@ def pv1_solvers():
     arrow(ax, (X(26.5), mid), (X(29.6), mid))
     node(ax, X(91), cy, X(14), 10, 'R', ec=INK, fc='#FFF4D6')
     arrow(ax, (X(86.4), mid), (X(90.6), mid))
-    ax.text(X(3.5), cy - 3.6, f'{K} particles. Every {Hc} tokens: reweight by $e^{{\\eta\\,\\Delta R}}$, resample (×) if ESS < K/2',
-            fontsize=SMALL, va='center', color=INK)
-    ax.text(X(3.5), cy - 8.4, r'targets  $\pi^*(x)\ \propto\ \pi_0(x)\,e^{\eta R(x)}$', fontsize=26, va='center', color=RED)
-    ax.text(X(105.5), cy - 8.4, 'frozen weights, no training', fontsize=SMALL, va='center', ha='right', color=INK)
-    ax.text(X(3.5), cy - 12.6, r'the maximizer of $\mathrm{E}_{\pi}[R]-\frac{1}{\eta}\mathrm{KL}(\pi\,\|\,\pi_0)$ (reverse KL)',
-            fontsize=SMALL, va='center', color=INK)
-    delay = int(H['decoder.delay_frames'])
-    gain = sig(H['tts.look_vs_strict.aist'])
-    ax.text(X(3.5), cy - 17.4, f'Our lookahead twist: a beat is final only {delay} frames after it is',
-            fontsize=SMALL, fontweight='bold', color=INK, va='center')
-    ax.text(X(3.5), cy - 21.4, f'generated, so score each new chunk right away:  {gain} F1 (AIST++)',
-            fontsize=SMALL, fontweight='bold', color=INK, va='center')
-    ax.text(X(3.5), cy - 25.4, 'Returns the best particle.',
-            fontsize=SMALL, fontweight='bold', color=INK, va='center')
-    save_local(fig, 'v4_pv1_solvers')
+    if simple:
+        ax.text(X(3.5), cy - 3.8, f'{K} dances grow in parallel. Every {Hc} tokens: score each with R,',
+                fontsize=SMALL, va='center', color=INK)
+        ax.text(X(3.5), cy - 8.2, 'copy the on-beat ones, drop the off-beat ones (×). Keep the best one.',
+                fontsize=SMALL, va='center', color=INK)
+        ax.text(X(3.5), cy - 13.2, r'targets  $\pi^*(x)\ \propto\ \pi_0(x)\,e^{\eta R(x)}$', fontsize=26, va='center', color=RED)
+        ax.text(X(105.5), cy - 13.2, 'frozen weights, no training', fontsize=SMALL, va='center', ha='right', color=INK)
+    else:
+        ax.text(X(3.5), cy - 3.6, f'{K} particles. Every {Hc} tokens: reweight by $e^{{\\eta\\,\\Delta R}}$, resample (×) if ESS < K/2',
+                fontsize=SMALL, va='center', color=INK)
+        ax.text(X(3.5), cy - 8.4, r'targets  $\pi^*(x)\ \propto\ \pi_0(x)\,e^{\eta R(x)}$', fontsize=26, va='center', color=RED)
+        ax.text(X(105.5), cy - 8.4, 'frozen weights, no training', fontsize=SMALL, va='center', ha='right', color=INK)
+        ax.text(X(3.5), cy - 12.6, r'the maximizer of $\mathrm{E}_{\pi}[R]-\frac{1}{\eta}\mathrm{KL}(\pi\,\|\,\pi_0)$ (reverse KL)',
+                fontsize=SMALL, va='center', color=INK)
+        delay = int(H['decoder.delay_frames'])
+        gain = sig(H['tts.look_vs_strict.aist'])
+        ax.text(X(3.5), cy - 17.4, f'Our lookahead twist: a beat is final only {delay} frames after it is',
+                fontsize=SMALL, fontweight='bold', color=INK, va='center')
+        ax.text(X(3.5), cy - 21.4, f'generated, so score each new chunk right away:  {gain} F1 (AIST++)',
+                fontsize=SMALL, fontweight='bold', color=INK, va='center')
+        ax.text(X(3.5), cy - 25.4, 'Returns the best particle.',
+                fontsize=SMALL, fontweight='bold', color=INK, va='center')
+    save_local(fig, out)
 
 
 if __name__ == '__main__':
     pv1_beats()
     pv1_solvers()
+    # Video deck (slide 4): same figure, with B named as SMC.
+    pv1_solvers('Steering the Frozen Policy with Sequential Monte Carlo (SMC)', 'v4_pv1_solvers_video', simple=True)

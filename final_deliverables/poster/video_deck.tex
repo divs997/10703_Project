@@ -86,40 +86,46 @@
 
 % =================================================================== 2. motivation
 \renewcommand{\stage}{1}
-\begin{frame}[t]{Goal: dance on the beat. Bailando++ is at chance on new music}
-\vspace{0.05cm}
+\begin{frame}[t]{Question / Motivation}
+\vspace{-0.05cm}
 \begin{columns}[T,totalwidth=\textwidth]
 \begin{column}{0.47\textwidth}
-{\fontsize{9.6}{12}\selectfont \textbf{Task:} generate 3D dance from music, with its accents on the beat.\par\vspace{0.25cm}
-\textbf{Bailando++}\rf{1}: a GPT that writes dance as tokens from a learned VQ-VAE pose dictionary, conditioned on the music.\par}
-\vspace{0.3cm}
-\centering\includegraphics[width=0.95\linewidth,trim=0 112 0 0,clip]{v4_pv1_beats.pdf}\par
-\vspace{0.05cm}
-{\fontsize{8}{10}\selectfont\color{muted}Here 5 of 7 beats hit: F1 $=0.71$\par}
+{\fontsize{9.6}{12}\selectfont \textbf{Task:} generate 3D dance from music, with its accents on the beat.\par\vspace{0.3cm}
+\textbf{Bailando++}\rf{1} (TPAMI 2023): a GPT over a learned VQ-VAE pose dictionary\par}
+{\fontsize{8.8}{10.8}\selectfont
+\begin{itemize}\setlength{\itemsep}{3pt}\setlength{\topsep}{2pt}
+\item \textbf{In}, per 60\,Hz frame: 55 music features: MFCCs from the mel spectrogram, chroma, onset strength and a \textbf{beat flag}
+\item \textbf{Out}, per 8 frames (133\,ms): an upper- and a lower-body pose token
+\item A frozen VQ-VAE decoder turns tokens into 3D joints
+\end{itemize}\par}
 \end{column}
 \begin{column}{0.49\textwidth}
 \begin{tcolorbox}[enhanced, colback=white, colframe=red, boxrule=0.8pt, arc=2pt, left=7pt, right=7pt, top=4pt, bottom=5pt,
   colbacktitle=red, coltitle=white, fonttitle=\bfseries\fontsize{10}{12}\selectfont, title={Beat F1@100: what we optimize}, before skip=0pt]
 {\fontsize{10.4}{13.2}\selectfont\raggedright F1 of matching the dance's \textbf{motion beats} (moments the body pauses) to the music's \textbf{beats}, within \key{$\pm$100\,ms}.\par}
 \end{tcolorbox}
-\vspace{0.12cm}
+\vspace{0.08cm}
 {\fontsize{9.6}{12}\selectfont\raggedright
 \begin{tabular}{@{}l@{\hspace{8pt}}r@{}}
 Bailando++ on held-out songs & \key{0.407}\\
 Chance (same dance, shifted beats) & \key{0.405}\\
 \end{tabular}\par}
+\vspace{0.12cm}
+\centering\includegraphics[width=0.88\linewidth,trim=0 112 0 0,clip]{v4_pv1_beats.pdf}\par
+\vspace{0cm}
+{\fontsize{8}{10}\selectfont\color{muted}Here 5 of 7 beats hit: F1 $=0.71$\par}
 \end{column}
 \end{columns}
 \vfill
 \begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=2pt, boxrule=0pt, borderline west={2.5pt}{0pt}{red}, left=8pt, top=5pt, bottom=5pt]
-{\fontsize{9.9}{12}\selectfont\raggedright\bfseries\textcolor{red}{Question:} can RL fine-tuning make it dance on the beat of music it has never heard?\par}
+{\fontsize{9.4}{11.5}\selectfont\raggedright\bfseries\textcolor{red}{Question:} can RL fine-tuning make it dance on the beat of music it has never heard?\par}
 \end{tcolorbox}
 \vspace{0.1cm}
 \end{frame}
 
 % =================================================================== 3. method: RL formulation
 \renewcommand{\stage}{2}
-\begin{frame}[t]{We frame dance generation as KL-regularized RL}
+\begin{frame}[t]{MDP / Objective}
 \vspace{0.25cm}
 \begin{columns}[T,totalwidth=\textwidth]
 \begin{column}{0.47\textwidth}
@@ -149,46 +155,29 @@ Chance (same dance, shifted beats) & \key{0.405}\\
 \end{frame}
 
 % =================================================================== 4. method: two solvers
-\begin{frame}[t]{Two ways to reach one target: train, or steer at test time}
-\vspace{0.3cm}
-\begin{columns}[c,totalwidth=\textwidth]
-\begin{column}{0.52\textwidth}
-\centering\includegraphics[width=\linewidth]{v4_pv1_solvers.pdf}\par
-\end{column}
-\begin{column}{0.45\textwidth}
-{\fontsize{9.8}{12.4}\selectfont
-{\semibold\color{oiblue}A\quad Train: update the weights $\theta$\par}\vspace{0.1cm}
-\begin{itemize}\setlength{\itemsep}{1pt}
-\item 6 methods: PPO, actor-critic (GAE), AWR, online DPO, Expert Iteration\rf{5}, musicality RL
-\item Then sample once per song
-\end{itemize}
-\vspace{0.3cm}
-{\semibold\color{oired}B\quad Steer: frozen weights, no training\par}\vspace{0.1cm}
-\begin{itemize}\setlength{\itemsep}{1pt}
-\item Sequential Monte Carlo with 8 particles: every 5 tokens, reweight by $e^{\eta\Delta R}$ and resample
-\item Targets $\pi^{*}$ directly\rf{4,6}
-\item \textbf{Our lookahead twist:} score each new chunk now instead of waiting 220 frames: \key{+0.065} F1
-\end{itemize}\par}
-\end{column}
-\end{columns}
+\begin{frame}[t]{Approach}
+\vspace{0.2cm}
+\centering\includegraphics[height=6.5cm]{v4_pv1_solvers_video.pdf}\par
 \end{frame}
 
 % =================================================================== 5. results: main
 \renewcommand{\stage}{3}
-\begin{frame}[t]{Steering locks to the beat; no trained policy beats noise}
+\begin{frame}[t]{Results}
 \vspace{0.15cm}
 \begin{columns}[T,totalwidth=\textwidth]
 \begin{column}{0.55\textwidth}
-\centering\includegraphics[height=5.75cm]{v4_pv2_hero.pdf}\par
+\centering\includegraphics[height=5.75cm]{v4_pv2_hero_video.pdf}\par
 \end{column}
 \begin{column}{0.42\textwidth}
-\vspace{0.3cm}
-{\fontsize{9.6}{12}\selectfont
-\begin{itemize}\setlength{\itemsep}{5pt}
-\item \blue{Trained (7 policies):} best \blue{+0.007}, inside sampling noise
-\item \textbf{Best-of-8 samples:} +0.101 (AIST++), +0.110 (FineDance)
-\item \orange{Steered SMC-8:} \key{0.417}\,$\rightarrow$\,\key{0.632} on \key{8/8} held-out AIST++ songs; \key{0.408}\,$\rightarrow$\,\key{0.649} on \key{12/12} FineDance tracks, a dataset the model never saw
-\item No weight updates
+\vspace{0.2cm}
+{\fontsize{10}{12.5}\selectfont
+\begin{itemize}\setlength{\itemsep}{6pt}\setlength{\topsep}{0pt}
+\item \textbf{Two test sets:}
+  \begin{itemize}\setlength{\itemsep}{3pt}
+  \item \textbf{AIST++}: in Bailando++'s pretraining, yet at chance on the beat
+  \item \textbf{FineDance}: never seen
+  \end{itemize}
+\item \textbf{Takeaway:} steering wins on every song (\key{0.417}\,$\rightarrow$\,\key{0.632}, \key{0.408}\,$\rightarrow$\,\key{0.649}); best trained policy \blue{+0.007}.
 \end{itemize}\par}
 \vspace{0.3cm}
 \fn{16-draw common-random-numbers evaluation against the frozen model on the same seeds.}
@@ -197,56 +186,56 @@ Chance (same dance, shifted beats) & \key{0.405}\\
 \end{frame}
 
 % =================================================================== 6. results: see it
-\begin{frame}[t]{Same music, one sample each: steering hits more beats}
+\begin{frame}[t]{Results}
 \vspace{0.7cm}
-\centering\includegraphics[width=\linewidth]{pv5_strip.pdf}\par
+\centering\includegraphics[width=\linewidth]{pv5_strip_video.pdf}\par
 \vspace{0.5cm}
-{\fontsize{10}{13}\selectfont Nine music beats of one FineDance clip. Frozen \textbf{5/9}, RL fine-tuned \blue{3/9}, steered \orange{7/9}.\par}
+{\fontsize{10}{13}\selectfont Nine music beats of one FineDance clip. Frozen \textbf{4/9}, RL fine-tuned \blue{4/9}, steered \orange{7/9}.\par}
 \vspace{0.15cm}
 \fn{One draw per generator, for illustration; the evidence is the 8/8 and 12/12 song-level result. [Play the video clip here.]}
 \end{frame}
 
 % =================================================================== 7. results: why RL falls short
-\begin{frame}[t]{Why RL falls short: when it learns the beat, it memorizes the song}
+\begin{frame}[t]{Analysis}
 \vspace{0.3cm}
 \begin{columns}[T,totalwidth=\textwidth]
 \begin{column}{0.56\textwidth}
 \centering\includegraphics[width=\linewidth]{v3_pv3_seen_unseen.pdf}\par
 \end{column}
 \begin{column}{0.41\textwidth}
-{\fontsize{9.6}{12}\selectfont
-\begin{itemize}\setlength{\itemsep}{5pt}
-\item \textbf{Our real runs:} about \key{20} rollouts per excerpt; PPO learned almost nothing, even on its training songs.
-\item \textbf{Control:} all \key{1,536} rollouts on one excerpt. PPO locks on: \key{+0.182}.
-\item Same music \textbf{250\,ms late}: +0.012. \textbf{New songs}: $-$0.015.
-\item \textbf{Students distilled from SMC:} +0.050 on training songs, $-$0.008 on new ones.
+{\fontsize{10}{12.5}\selectfont
+\begin{itemize}\setlength{\itemsep}{6pt}\setlength{\topsep}{0pt}
+\item \textbf{Is our RL correct?} Yes: with \key{1,536} rollouts on one excerpt, PPO locks on (\key{+0.182}).
+\item \textbf{Same failure to generalize:} 250\,ms late +0.012; new songs $-$0.015.
+\item \textbf{Distilled from SMC-8}\rf{5}: +0.050 on training songs, $-$0.008 on new.
+\item \textbf{Takeaway:} RL memorizes each song; search re-solves every new one.
 \end{itemize}\par}
 \end{column}
 \end{columns}
 \vfill
-{\fontsize{10}{12.5}\selectfont\bfseries It learns one dance per song, not a rule that moves with the beat. Search sidesteps this: it solves each new song again.\par}
-\vspace{0.1cm}
 \fn{Tested with 38 training songs and this reward; far more songs, or beat-relative inputs, remain untested.}
 \vspace{0.1cm}
 \end{frame}
 
 % =================================================================== 8. impact
 \renewcommand{\stage}{4}
-\begin{frame}[t]{Takeaway: with a cheap verifier, steer before you retrain}
-\vspace{0.2cm}
-{\fontsize{10.5}{13.5}\selectfont
-\begin{enumerate}\setlength{\itemsep}{4pt}
-\item[\key{1}] \textbf{Evaluation.} Measured against a shifted-beat chance level, no RL method follows unseen music. Our own early ``wins'' were sampling noise.
-\item[\key{2}] \textbf{Algorithm.} Lookahead-twisted SMC on the frozen model: F1 \key{0.417}\,$\rightarrow$\,\key{0.632}, better on 8/8 AIST++ and 12/12 FineDance songs, with no training.
-\item[\key{3}] \textbf{Diagnosis.} RL locks on only with hundreds of rollouts per song, and then it memorizes that dance: generalization across songs is the limit.
-\end{enumerate}\par}
-\vfill
-\begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=2pt, boxrule=0pt, borderline west={2.5pt}{0pt}{red}, left=8pt, top=5pt, bottom=5pt]
-{\fontsize{10}{13}\selectfont\raggedright\textbf{For anyone fine-tuning a generator against a verifier:} test-time steering is the baseline to beat, and every RL gain needs a check against chance.\par}
-\end{tcolorbox}
+\begin{frame}[t]{Contribution / Takeaway}
 \vspace{0.15cm}
-{\fontsize{9.5}{12}\selectfont\textbf{\textcolor{red}{Open:}} steered dances score 0.632, human dancers 0.436. Musical, or metronomic?\par}
-\vspace{0.1cm}
+\begin{tcolorbox}[enhanced, colback=red!6, colframe=red!6, arc=2pt, boxrule=0pt, borderline west={2.5pt}{0pt}{red}, left=8pt, top=6pt, bottom=6pt]
+{\fontsize{11}{14}\selectfont\raggedright\bfseries RL memorizes its training songs; it learns no beat-alignment rule that generalizes. Test-time steering aligns new songs, with no training.\par}
+\end{tcolorbox}
+\vspace{0.25cm}
+{\fontsize{10.5}{13.5}\selectfont
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item \textbf{Contribution:} beat alignment as KL-regularized RL, solved by training or by test-time steering.
+\item \textbf{Future work:}
+  \begin{itemize}\setlength{\itemsep}{3pt}
+  \item Steered \key{0.632} vs.\ humans \key{0.436}: metronomic, not musical? Reward hierarchical beats and musical accents.
+  \item Beat-alignment experts, with or without RL, to steer or teach the generator.
+  \item More datasets with well-aligned music--dance pairs.
+  \end{itemize}
+\end{itemize}\par}
+\vfill
 \fn{[1] Siyao et al., Bailando++, TPAMI 2023. [4] Zhao et al., Twisted SMC, ICML 2024. [5] Anthony et al., Expert Iteration, NeurIPS 2017. [6] Levine, RL as Inference, 2018.}
 \vspace{0.05cm}
 \end{frame}
