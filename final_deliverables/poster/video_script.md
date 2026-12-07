@@ -16,7 +16,7 @@ The state is the music and the dance so far, the action is the next pose token, 
 
 **[Slide 4 · 1:02–1:38] Approach**
 
-We solve it two ways. A: train. Our six methods fall into four families. Two are policy gradients built on REINFORCE: actor-critic, which learns a critic as a baseline, as Bailando did, and critic-free, which is GRPO-style: sample eight dances for a song and reinforce the ones above the group's average. The other two are preference-based and Expert Iteration, which imitates search. B: steer, with the weights frozen. Eight dances grow in parallel; every five tokens we score them, copy the on-beat ones and drop the rest. This is sequential Monte Carlo.
+We solve it two ways. A: train. Two methods are policy gradients with a PPO clip. Actor-critic learns a value function, as Bailando did. The critic-free one samples eight dances for a song and uses a leave-one-out baseline, the same group-relative idea as GRPO. The others are AWR, online DPO, and Expert Iteration, which imitates the search. B: steer, with the weights frozen. Eight dances grow in parallel; every five tokens we score them, copy the on-beat ones, and drop the rest. This is sequential Monte Carlo.
 
 **[Slide 5 · 1:38–2:01] Results**
 
